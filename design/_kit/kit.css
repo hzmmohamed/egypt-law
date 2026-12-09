@@ -1,0 +1,104 @@
+/* egypt-law design kit — 2026-12-10.
+   Sources: none. The project has no UI yet; this kit is a NEW proposal and
+   becomes the first draft of the app's tokens. Every value here is NEW.
+   Fonts are not embedded: "Noto Naskh Arabic" (law text) and "IBM Plex Sans
+   Arabic" (interface) are named first in the stack, system fallbacks after.
+   Direction: RTL; Arabic-Indic digits are not forced (the sources mix both). */
+.app {
+  --bg: #FBFAF7; --surface: #FFFFFF; --surface-2: #F3F1EC;
+  --ink: #1C1B19; --ink-2: #5C5A55; --ink-3: #8C8981; --line: #E4E1DA;
+  --accent: #0F5C4D; --accent-ink: #FFFFFF; --accent-soft: #E3EFEB;
+  --ins: #1E6B38; --ins-bg: #E2F2E6; --del: #A3322C; --del-bg: #FBE7E5;
+  --amend: #8A5A00; --amend-bg: #FBF0D9;
+  --radius: 8px; --radius-sm: 6px; --radius-pill: 999px;
+  --font-ui: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-text: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+  --shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+  direction: rtl; font: 15px/1.6 var(--font-ui); background: var(--bg); color: var(--ink);
+}
+.app.dark {
+  --bg: #151513; --surface: #1D1D1A; --surface-2: #262622;
+  --ink: #ECEAE4; --ink-2: #ADAAA2; --ink-3: #7D7A73; --line: #34332F;
+  --accent: #5FBFA6; --accent-ink: #0D1F1A; --accent-soft: #17332C;
+  --ins: #7FD49A; --ins-bg: #173322; --del: #F09790; --del-bg: #3A1A18;
+  --amend: #E6B85C; --amend-bg: #33280F;
+}
+.app * { box-sizing: border-box; }
+
+/* Shell: top bar */
+.app .topbar { display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.app .brand { font-weight: 600; font-size: 17px; white-space: nowrap; }
+.app .brand small { color: var(--ink-3); font-weight: 400; font-size: 13px; margin-inline-start: 6px; }
+.app .spacer { flex: 1; }
+
+/* Button */
+.app .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 14px var(--font-ui); white-space: nowrap; }
+.app .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.app .btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+.app .btn-sm { height: 30px; padding: 0 10px; font-size: 13px; }
+.app .btn-icon { width: 36px; padding: 0; justify-content: center; }
+
+/* Input (search) */
+.app .input { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); color: var(--ink-3); font-size: 14px; }
+.app .input b { color: var(--ink); font-weight: 400; }
+.app .input-lg { height: 56px; font-size: 17px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+
+/* Badge */
+.app .badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 500; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.app .badge-amended { background: var(--amend-bg); color: var(--amend); }
+.app .badge-new { background: var(--ins-bg); color: var(--ins); }
+.app .badge-accent { background: var(--accent-soft); color: var(--accent); }
+
+/* Tabs / segmented control */
+.app .tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius); background: var(--surface-2); }
+.app .tabs span { padding: 5px 12px; border-radius: var(--radius-sm); font-size: 13px; color: var(--ink-2); }
+.app .tabs span.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-weight: 500; }
+
+/* Card */
+.app .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+
+/* Table of contents */
+.app .toc { padding: 16px 12px; font-size: 14px; }
+.app .toc .part { color: var(--ink-2); font-weight: 600; font-size: 13px; padding: 10px 8px 4px; }
+.app .toc .item { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: var(--radius-sm); color: var(--ink); }
+.app .toc .item.on { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.app .toc .item small { color: var(--ink-3); }
+.app .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amend); display: inline-block; }
+
+/* Time control: "text in force on" */
+.app .timebar { display: flex; align-items: center; gap: 14px; padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 14px; }
+.app .timebar .label { color: var(--ink-2); white-space: nowrap; }
+.app .timebar .date { font-weight: 600; white-space: nowrap; }
+.app .track { position: relative; flex: 1; height: 28px; }
+.app .track::before { content: ""; position: absolute; inset: 13px 0 auto; height: 2px; background: var(--line); }
+.app .track .fill { position: absolute; top: 13px; height: 2px; background: var(--accent); }
+.app .track .mark { position: absolute; top: 7px; width: 14px; height: 14px; margin-inline-start: -7px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink-3); }
+.app .track .mark.on { border-color: var(--accent); background: var(--accent); }
+.app .track .tick { position: absolute; top: 24px; transform: translateX(50%); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+
+/* Article */
+.app .art { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.app .art-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.app .art-num { font-weight: 600; font-size: 16px; }
+.app .crumb { color: var(--ink-3); font-size: 13px; }
+.app .lawtext { font: 19px/2 var(--font-text); color: var(--ink); margin: 0 0 6px; }
+.app .lawtext-sm { font-size: 17px; line-height: 1.9; }
+
+/* Diff (word level) */
+.app ins { text-decoration: none; background: var(--ins-bg); color: var(--ins); border-radius: 3px; padding: 0 2px; }
+.app del { text-decoration: line-through; text-decoration-color: var(--del); background: var(--del-bg); color: var(--del); border-radius: 3px; padding: 0 2px; }
+
+/* Timeline (list of changes) */
+.app .event { display: grid; grid-template-columns: 84px 18px minmax(0, 1fr); gap: 10px; }
+.app .event .when { color: var(--ink-2); font-size: 13px; padding-top: 2px; text-align: start; }
+.app .event .rail { position: relative; }
+.app .event .rail::before { content: ""; position: absolute; inset: 0 8px; width: 2px; background: var(--line); }
+.app .event .rail i { position: absolute; top: 6px; inset-inline-start: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.app .event h4 { margin: 0 0 4px; font-size: 16px; }
+.app .event p { margin: 0 0 8px; color: var(--ink-2); font-size: 14px; }
+
+/* Phone chrome */
+.app .phone-bar { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.app .sheet { background: var(--surface); border-top: 1px solid var(--line); padding: 10px 16px; }
+.app .muted { color: var(--ink-2); }
+.app .faint { color: var(--ink-3); }
