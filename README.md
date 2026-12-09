@@ -30,6 +30,9 @@ git blame constitution/art-102.md                   # which act wrote each parag
 
 ## Website
 
+**Live: https://hzmmohamed.github.io/egypt-law/**. It's rebuilt from the history on
+every push to `main` (`.github/workflows/pages.yml`).
+
 `site/index.html` is a single self-contained file, so it opens straight from
 disk or from any static host. It has three pages: the reader (the text on any
 date, with marks showing what each amendment changed), the amendments page, and
@@ -70,7 +73,7 @@ python3 -I tools/build.py /tmp/egypt-law-rebuild
 
 ## License
 
-The arrangement, commit messages and tools are CC0 1.0. As we understand it, the texts
+The arrangement, commit messages and tools are CC0 1.0 (see `LICENSE`). As we understand it, the texts
 of laws and court rulings are not protected by copyright in Egypt
 (Law 82/2002 on Intellectual Property, art. 141). This has not yet been checked against
 the text of the law.
