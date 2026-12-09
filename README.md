@@ -28,6 +28,22 @@ python3 tools/on.py 2020-01-01 150-bis
 git blame constitution/art-102.md                   # which act wrote each paragraph
 ```
 
+## Website
+
+`site/index.html` is a single self-contained file, so it opens straight from
+disk or from any static host. It has three pages: the reader (the text on any
+date, with marks showing what each amendment changed), the amendments page, and
+search. Rebuild it after the history changes:
+
+```sh
+python3 tools/site.py            # writes site/index.html
+python3 tools/site.py --offline site/test-build.html   # same page without web fonts, for the test
+chromium --headless --allow-file-access-from-files --virtual-time-budget=6000 \
+  --dump-dom "file://$PWD/site/test.html" | grep -E 'PASS|FAIL'
+```
+
+Design and decisions: `design/reader/` (mockups `reader.html`, `decision.md`).
+
 ## Sources and limits
 
 - **2014 text:** Arabic Wikisource, [دستور جمهورية مصر العربية (2014)](https://ar.wikisource.org/wiki/دستور_جمهورية_مصر_العربية_(2014)).
