@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out">running</pre>
+<iframe id="f" src="test-build.html#/a/140" style="width:1200px;height:800px"></iframe>
+<script>
+const f = document.getElementById("f"), log = [];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const ok = (name, cond) => log.push((cond ? "PASS " : "FAIL ") + name);
+f.onload = async () => {
+  try {
+  const w = f.contentWindow, d = f.contentDocument, $ = s => d.querySelector(s);
+  await wait(200);
+  ok("art 140 selected", $("#art-140.sel") !== null);
+  $('[data-diff="140"]').click(); await wait(100);
+  ok("diff marks shown", $("#art-140 del")?.textContent === "أربع" && $("#art-140 ins")?.textContent === "ست");
+  $('[data-diff="140"]').click(); await wait(100);
+  ok("diff marks hidden again", !$("#art-140 del"));
+  const inp = $("#date"); inp.value = "2016-06-01"; inp.dispatchEvent(new Event("change", { bubbles: true })); await wait(200);
+  ok("date in hash", w.location.hash.includes("d=2016-06-01"));
+  ok("old text on 2016", $("#art-140 .lawtext").textContent.includes("أربع سنوات"));
+  ok("timebar amber + back button", $(".timebar.past") && [...d.querySelectorAll(".timebar a")].some(a => a.textContent.includes("العودة")));
+  w.location.hash = "#/a/248?d=2016-06-01"; await wait(200);
+  ok("art 248 not in force 2016 notice", $(".notice")?.textContent.includes("لم تكن موجودة"));
+  const q = $("#search input"); q.value = "مجلس الشيوخ"; $("#search").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); await wait(200);
+  ok("search keeps date", w.location.hash.includes("/search") && w.location.hash.includes("d=2016-06-01"));
+  const n2016 = d.querySelectorAll(".results .card").length;
+  w.location.hash = "#/search?q=" + encodeURIComponent("مجلس الشيوخ"); await wait(200);
+  const nNow = d.querySelectorAll(".results .card").length;
+  ok(`Senate hits grow after 2019 (${n2016} -> ${nNow})`, nNow > n2016);
+  w.location.hash = "#/search?q=150"; await wait(200);
+  ok("number search finds art 150 first", d.querySelector(".results .card .art-num")?.textContent === "المادة 150");
+  w.location.hash = "#/changes"; await wait(200);
+  ok("changes lists 22 chips", d.querySelectorAll(".chips a").length === 22);
+  $("#theme").click(); await wait(50);
+  ok("theme toggles", $("#app").classList.contains("dark") !== matchMedia("(prefers-color-scheme: dark)").matches);
+  w.location.hash = "#/a/999"; await wait(200);
+  ok("unknown article notice", $(".notice")?.textContent.includes("لا توجد"));
+  } catch (e) { log.push("ERROR " + e.message); }
+  document.getElementById("out").textContent = log.join("\n");
+};
+</script>
