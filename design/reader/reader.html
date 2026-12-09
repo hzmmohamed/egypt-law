@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constitution reader — design review, round 1</title>
+<!--
+  ui-mockups review page (skill v2). Copy this file to design/<feature>/<feature>.html.
+  Keep the structure and the data-* hooks: check.py and the script below read them.
+  Replace everything in CAPITALS and the example content.
+-->
+<style>
+/* kit:start — design/_kit/kit.css, verbatim */
+/* egypt-law design kit — 2026-12-10.
+   Sources: none. The project has no UI yet; this kit is a NEW proposal and
+   becomes the first draft of the app's tokens. Every value here is NEW.
+   Fonts are not embedded: "Noto Naskh Arabic" (law text) and "IBM Plex Sans
+   Arabic" (interface) are named first in the stack, system fallbacks after.
+   Direction: RTL; Arabic-Indic digits are not forced (the sources mix both). */
+.app {
+  --bg: #FBFAF7; --surface: #FFFFFF; --surface-2: #F3F1EC;
+  --ink: #1C1B19; --ink-2: #5C5A55; --ink-3: #8C8981; --line: #E4E1DA;
+  --accent: #0F5C4D; --accent-ink: #FFFFFF; --accent-soft: #E3EFEB;
+  --ins: #1E6B38; --ins-bg: #E2F2E6; --del: #A3322C; --del-bg: #FBE7E5;
+  --amend: #8A5A00; --amend-bg: #FBF0D9;
+  --radius: 8px; --radius-sm: 6px; --radius-pill: 999px;
+  --font-ui: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-text: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+  --shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+  direction: rtl; font: 15px/1.6 var(--font-ui); background: var(--bg); color: var(--ink);
+}
+.app.dark {
+  --bg: #151513; --surface: #1D1D1A; --surface-2: #262622;
+  --ink: #ECEAE4; --ink-2: #ADAAA2; --ink-3: #7D7A73; --line: #34332F;
+  --accent: #5FBFA6; --accent-ink: #0D1F1A; --accent-soft: #17332C;
+  --ins: #7FD49A; --ins-bg: #173322; --del: #F09790; --del-bg: #3A1A18;
+  --amend: #E6B85C; --amend-bg: #33280F;
+}
+.app * { box-sizing: border-box; }
+
+/* Shell: top bar */
+.app .topbar { display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.app .brand { font-weight: 600; font-size: 17px; white-space: nowrap; }
+.app .brand small { color: var(--ink-3); font-weight: 400; font-size: 13px; margin-inline-start: 6px; }
+.app .spacer { flex: 1; }
+
+/* Button */
+.app .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 14px var(--font-ui); white-space: nowrap; }
+.app .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.app .btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+.app .btn-sm { height: 30px; padding: 0 10px; font-size: 13px; }
+.app .btn-icon { width: 36px; padding: 0; justify-content: center; }
+
+/* Input (search) */
+.app .input { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); color: var(--ink-3); font-size: 14px; }
+.app .input b { color: var(--ink); font-weight: 400; }
+.app .input-lg { height: 56px; font-size: 17px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+
+/* Badge */
+.app .badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 500; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.app .badge-amended { background: var(--amend-bg); color: var(--amend); }
+.app .badge-new { background: var(--ins-bg); color: var(--ins); }
+.app .badge-accent { background: var(--accent-soft); color: var(--accent); }
+
+/* Tabs / segmented control */
+.app .tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius); background: var(--surface-2); }
+.app .tabs span { padding: 5px 12px; border-radius: var(--radius-sm); font-size: 13px; color: var(--ink-2); }
+.app .tabs span.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-weight: 500; }
+
+/* Card */
+.app .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+
+/* Table of contents */
+.app .toc { padding: 16px 12px; font-size: 14px; }
+.app .toc .part { color: var(--ink-2); font-weight: 600; font-size: 13px; padding: 10px 8px 4px; }
+.app .toc .item { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: var(--radius-sm); color: var(--ink); }
+.app .toc .item.on { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.app .toc .item small { color: var(--ink-3); }
+.app .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amend); display: inline-block; }
+
+/* Time control: "text in force on" */
+.app .timebar { display: flex; align-items: center; gap: 14px; padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 14px; }
+.app .timebar .label { color: var(--ink-2); white-space: nowrap; }
+.app .timebar .date { font-weight: 600; white-space: nowrap; }
+.app .track { position: relative; flex: 1; height: 28px; }
+.app .track::before { content: ""; position: absolute; inset: 13px 0 auto; height: 2px; background: var(--line); }
+.app .track .fill { position: absolute; top: 13px; height: 2px; background: var(--accent); }
+.app .track .mark { position: absolute; top: 7px; width: 14px; height: 14px; margin-inline-start: -7px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink-3); }
+.app .track .mark.on { border-color: var(--accent); background: var(--accent); }
+.app .track .tick { position: absolute; top: 24px; transform: translateX(50%); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+
+/* Article */
+.app .art { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.app .art-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.app .art-num { font-weight: 600; font-size: 16px; }
+.app .crumb { color: var(--ink-3); font-size: 13px; }
+.app .lawtext { font: 19px/2 var(--font-text); color: var(--ink); margin: 0 0 6px; }
+.app .lawtext-sm { font-size: 17px; line-height: 1.9; }
+
+/* Diff (word level) */
+.app ins { text-decoration: none; background: var(--ins-bg); color: var(--ins); border-radius: 3px; padding: 0 2px; }
+.app del { text-decoration: line-through; text-decoration-color: var(--del); background: var(--del-bg); color: var(--del); border-radius: 3px; padding: 0 2px; }
+
+/* Timeline (list of changes) */
+.app .event { display: grid; grid-template-columns: 84px 18px minmax(0, 1fr); gap: 10px; }
+.app .event .when { color: var(--ink-2); font-size: 13px; padding-top: 2px; text-align: start; }
+.app .event .rail { position: relative; }
+.app .event .rail::before { content: ""; position: absolute; inset: 0 8px; width: 2px; background: var(--line); }
+.app .event .rail i { position: absolute; top: 6px; inset-inline-start: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.app .event h4 { margin: 0 0 4px; font-size: 16px; }
+.app .event p { margin: 0 0 8px; color: var(--ink-2); font-size: 14px; }
+
+/* Phone chrome */
+.app .phone-bar { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.app .sheet { background: var(--surface); border-top: 1px solid var(--line); padding: 10px 16px; }
+.app .muted { color: var(--ink-2); }
+.app .faint { color: var(--ink-3); }
+/* kit:end */
+
+/* review:start — the review chrome. It is not the app: it uses only --rv-*
+   tokens, so nobody mistakes it for a design proposal. */
+:root {
+  color-scheme: light dark;
+  --rv-bg: light-dark(#f6f6f4, #161615); --rv-card: light-dark(#fff, #1f1f1e);
+  --rv-ink: light-dark(#1b1b1a, #ececea); --rv-dim: light-dark(#6b6b68, #a3a39f);
+  --rv-line: light-dark(#dededa, #343432); --rv-mark: light-dark(#0b6e4f, #5fd0a8);
+  --rv-mark-bg: light-dark(#e3f4ec, #12382c); --rv-warn: light-dark(#9a5b00, #e7b25a);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--rv-bg); color: var(--rv-ink); font: 15px/1.45 system-ui, sans-serif; }
+.rv-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px 64px; }
+.rv-top { position: sticky; top: 0; z-index: 10; background: var(--rv-bg); border-bottom: 1px solid var(--rv-line); }
+.rv-top .rv-wrap { padding-bottom: 0; }
+.rv-title { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; padding: 10px 0 4px; }
+.rv-title h1 { font-size: 17px; margin: 0; }
+.rv-title span { color: var(--rv-dim); font-size: 13px; }
+.rv-nav { display: flex; gap: 2px; overflow-x: auto; }
+.rv-nav a { padding: 8px 12px; color: var(--rv-dim); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; font-size: 14px; }
+.rv-nav a[aria-current] { color: var(--rv-ink); border-color: var(--rv-ink); font-weight: 600; }
+.rv-nav a.rec::after { content: " ★"; color: var(--rv-mark); }
+.rv-view { display: none; padding-top: 20px; }
+.rv-view.on, body.all .rv-view { display: block; }
+h2 { font-size: 15px; margin: 24px 0 8px; }
+.rv-lede { color: var(--rv-dim); max-width: 70ch; margin: 0 0 16px; }
+
+/* Decide */
+.rv-q { background: var(--rv-card); border: 1px solid var(--rv-line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+.rv-q h3 { margin: 0 0 10px; font-size: 15px; }
+.rv-q h3 b { color: var(--rv-dim); font-weight: 600; margin-inline-end: 6px; }
+.rv-q[data-status="decided"] { opacity: .65; }
+.rv-q[data-status="agent"] { border-style: dashed; }
+.rv-q[data-status="agent"] h3::after { content: " · picked while you were away"; color: var(--rv-warn); font-weight: 400; font-size: 13px; }
+.rv-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.rv-opts label { display: flex; gap: 8px; align-items: center; border: 1px solid var(--rv-line); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 44px; }
+.rv-opts label:has(input:checked) { border-color: var(--rv-ink); box-shadow: inset 0 0 0 1px var(--rv-ink); }
+.rv-opts label.rec { background: var(--rv-mark-bg); }
+.rv-opts small { color: var(--rv-dim); }
+.rv-tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--rv-mark); }
+.rv-why { margin: 10px 0 0; max-width: 75ch; }
+.rv-why b { color: var(--rv-mark); }
+.rv-principle { display: inline-block; font-size: 12px; border: 1px solid var(--rv-line); border-radius: 99px; padding: 1px 8px; margin-inline-start: 4px; color: var(--rv-dim); }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--rv-dim); font-size: 14px; padding: 4px 0; }
+details[open] > summary { color: var(--rv-ink); }
+.rv-answer { position: sticky; bottom: 0; display: flex; gap: 8px; align-items: center; background: var(--rv-card); border: 1px solid var(--rv-line); border-radius: 10px; padding: 10px 12px; margin-top: 16px; }
+.rv-answer output { flex: 1; font: 14px ui-monospace, monospace; user-select: all; }
+.rv-answer button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--rv-ink); background: var(--rv-ink); color: var(--rv-bg); cursor: pointer; }
+
+/* Compare */
+.rv-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.rv-strip figure { margin: 0; }
+.rv-strip figcaption { font-size: 13px; padding: 6px 2px; }
+.rv-matrix { width: 100%; border-collapse: collapse; background: var(--rv-card); border: 1px solid var(--rv-line); font-size: 14px; }
+.rv-matrix th, .rv-matrix td { text-align: start; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rv-line); }
+.rv-matrix thead th.rec { background: var(--rv-mark-bg); }
+.rv-matrix td.best { font-weight: 600; }
+.rv-matrix td.worst { color: var(--rv-warn); }
+.rv-scroll { overflow-x: auto; }
+
+/* Frames: drawn at real size, scaled down to fit, never scrolled sideways */
+.rv-frame { position: relative; overflow: hidden; border: 1px solid var(--rv-line); border-radius: 8px; background: var(--rv-card); }
+.rv-frame > .app { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; overflow: hidden; }
+.rv-diff { outline: 2px dashed var(--rv-mark); outline-offset: 2px; } /* what differs from Now / from the other variants */
+.rv-states { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.rv-states button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--rv-line); background: none; color: var(--rv-dim); cursor: pointer; }
+.rv-states button[aria-pressed="true"] { background: var(--rv-ink); color: var(--rv-bg); border-color: var(--rv-ink); }
+.rv-state { display: none; } .rv-state.on, body.all .rv-state { display: block; }
+.rv-notes { max-width: 75ch; }
+/* review:end */
+</style>
+</head>
+<body>
+
+<header class="rv-top"><div class="rv-wrap">
+  <div class="rv-title"><h1>Constitution reader</h1><span>Round 1 · 3 decisions open · design system: design/_kit/kit.css (new)</span></div>
+  <nav class="rv-nav">
+    <a href="#decide">Decide</a><a href="#compare">Compare</a>
+    <a href="#1A" class="rec">1A Reader</a><a href="#1B">1B Changes</a><a href="#1C">1C Search</a>
+    <a href="#2A" class="rec">2A Marks</a><a href="#2B">2B Switch</a><a href="#2C">2C Stack</a>
+    <a href="#appendix">Appendix</a>
+  </nav>
+</div></header>
+
+<main class="rv-wrap">
+
+<section class="rv-view" id="decide">
+  <p class="rv-lede">A website for reading the Egyptian Constitution on any date and seeing what each amendment changed. It's built from the egypt-law repository. This is the first round; nothing exists yet.</p>
+
+  <article class="rv-q" data-q="1" data-status="open">
+    <h3><b>1</b>What should the first screen lead with?</h3>
+    <div class="rv-opts">
+      <label class="rec"><input type="radio" name="q1" value="A"><span><b>1A</b> Reader <small>· 3 days</small></span><span class="rv-tag">Recommended</span></label>
+      <label><input type="radio" name="q1" value="B"><span><b>1B</b> Changes <small>· 2 days</small></span></label>
+      <label><input type="radio" name="q1" value="C"><span><b>1C</b> Search <small>· 4 days</small></span></label>
+    </div>
+    <p class="rv-why" data-why><b>Why 1A:</b> people come for the text. One date control shows what text applies, and which articles changed, on every page.
+      <span class="rv-principle">Visibility of system status</span><span class="rv-principle">Information scent</span></p>
+    <details><summary>What 1A gives up, and why not 1B or 1C</summary>
+      <ul class="rv-notes">
+        <li><b>1A gives up:</b> the story of each amendment sits one click away, under "Amendments", not on the front page.</li>
+        <li><b>Not 1B:</b> with only two events, the front page is mostly empty, and reading any article takes an extra step.</li>
+        <li><b>Not 1C:</b> the front door then depends on Arabic search, the hardest part to get right (spelling variants like ى/ي and أ/ا). It also hides the structure.</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="rv-q" data-q="2" data-status="open">
+    <h3><b>2</b>How does an amended article show what changed?</h3>
+    <div class="rv-opts">
+      <label class="rec"><input type="radio" name="q2" value="A"><span><b>2A</b> Marks in the text <small>· 1 day</small></span><span class="rv-tag">Recommended</span></label>
+      <label><input type="radio" name="q2" value="B"><span><b>2B</b> Version switch <small>· 1 day</small></span></label>
+      <label><input type="radio" name="q2" value="C"><span><b>2C</b> Versions stacked <small>· ½ day</small></span></label>
+    </div>
+    <p class="rv-why" data-why><b>Why 2A:</b> "four" crossed out next to "six" shows the change at once. The reader doesn't compare two texts from memory.
+      <span class="rv-principle">Recognition over recall</span></p>
+    <details><summary>What 2A gives up, and why not 2B or 2C</summary>
+      <ul class="rv-notes">
+        <li><b>2A gives up:</b> marks interrupt plain reading, so they're off until the reader taps "Changes".</li>
+        <li><b>Not 2B:</b> switching between whole texts hides which words changed. Spotting it is left to memory.</li>
+        <li><b>Not 2C:</b> long articles are shown twice, and on a phone the one changed phrase gets lost in the scroll.</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="rv-q" data-q="3" data-status="open">
+    <h3><b>3</b>Arabic-only interface for now?</h3>
+    <div class="rv-opts">
+      <label class="rec"><input type="radio" name="q3" value="yes"><span>Yes, Arabic only</span><span class="rv-tag">Recommended</span></label>
+      <label><input type="radio" name="q3" value="no"><span>No, add an English switch</span></label>
+    </div>
+    <p class="rv-why" data-why><b>Why yes:</b> the law text exists only in Arabic, so English menus would surround text an English reader can't use.
+      <span class="rv-principle">Consistency</span></p>
+    <details><summary>What it gives up</summary>
+      <ul class="rv-notes"><li>Foreign researchers can't find their way around. An English switch can come later if an English translation is added.</li></ul>
+    </details>
+  </article>
+
+  <details><summary>Already decided (0)</summary><ul class="rv-notes"></ul></details>
+
+  <div class="rv-answer"><output id="rv-answer">Pick above, then paste this in the chat</output><button id="rv-copy">Copy</button></div>
+</section>
+
+<section class="rv-view" id="compare">
+  <h2>1 · What the first screen leads with</h2>
+  <div class="rv-strip" data-strip="1"></div>
+  <div class="rv-scroll"><table class="rv-matrix">
+    <thead><tr><th></th><th class="rec">1A Reader ★</th><th>1B Changes</th><th>1C Search</th></tr></thead>
+    <tbody>
+      <tr><th>Steps to read an article</th><td class="best">0, text is the page</td><td class="worst">2</td><td>1 search or 2 taps</td></tr>
+      <tr><th>Shows which date's text</th><td class="best">Always, top bar</td><td>Per event only</td><td class="worst">Not until results</td></tr>
+      <tr><th>Tells the amendment story</th><td>One click away</td><td class="best">Front and centre</td><td class="worst">Hidden</td></tr>
+      <tr><th>Depends on Arabic search</th><td class="best">No</td><td class="best">No</td><td class="worst">Entirely</td></tr>
+      <tr><th>Cost</th><td>3 days</td><td class="best">2 days</td><td class="worst">4 days</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>2 · Showing what changed (phone)</h2>
+  <div class="rv-strip" data-strip="2"></div>
+  <div class="rv-scroll"><table class="rv-matrix">
+    <thead><tr><th></th><th class="rec">2A Marks ★</th><th>2B Switch</th><th>2C Stack</th></tr></thead>
+    <tbody>
+      <tr><th>Changed words visible at once</th><td class="best">Yes, marked</td><td class="worst">No, compare by memory</td><td>Side by side, scrolled</td></tr>
+      <tr><th>Plain reading undisturbed</th><td>Marks off by default</td><td class="best">Yes</td><td class="worst">Text shown twice</td></tr>
+      <tr><th>Scroll length, long article</th><td class="best">1×</td><td class="best">1×</td><td class="worst">2× or more</td></tr>
+      <tr><th>Cost</th><td>1 day</td><td>1 day</td><td class="best">½ day</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>3 · Interface language</h2>
+  <p class="rv-notes">Every frame is drawn Arabic-only (yes). "No" adds a language switch to the top bar. It isn't drawn.</p>
+</section>
+
+<!-- ============ 1A READER ============ -->
+<section class="rv-view" id="1A" data-decision="1">
+  <p class="rv-lede"><b>1A Reader</b> · the text itself, with a date control, contents and the article's history · 3 days</p>
+  <div class="rv-states"><button data-state="today">Today</button><button data-state="past">Set to 2016</button><button data-state="dark">Dark</button></div>
+
+  <div class="rv-state" data-state="today">
+    <div class="rv-frame" data-w="1440" data-h="900" data-key data-crop="0,0,1440,560"><div class="app">
+      <div class="topbar">
+        <div class="brand">دستور مصر <small>النص وتاريخه</small></div>
+        <div class="input" style="width:420px">⌕ ابحث في المواد… مثلاً: مدة الرئاسة</div>
+        <div class="spacer"></div>
+        <span class="btn btn-ghost">التعديلات</span><span class="btn btn-ghost">عن المشروع</span><span class="btn btn-icon">◐</span>
+      </div>
+      <div class="timebar rv-diff">
+        <span class="label">النص الساري في</span><span class="date">اليوم · 10 ديسمبر 2026</span>
+        <div class="track">
+          <div class="fill" style="inset-inline-start:0;width:100%"></div>
+          <span class="mark on" style="inset-inline-start:0%"></span><span class="tick" style="inset-inline-start:0%">18 يناير 2014</span>
+          <span class="mark on" style="inset-inline-start:41%"></span><span class="tick" style="inset-inline-start:41%">23 أبريل 2019</span>
+          <span class="mark on" style="inset-inline-start:100%"></span><span class="tick" style="inset-inline-start:100%">اليوم</span>
+        </div>
+        <span class="btn btn-sm">اختر تاريخًا</span>
+      </div>
+      <div style="display:grid;grid-template-columns:290px 1fr 320px;height:780px">
+        <nav class="toc" style="border-inline-end:1px solid var(--line);overflow:hidden">
+          <div class="item"><span>الديباجة</span></div>
+          <div class="item"><span>الباب الأول · الدولة</span><small>1–6</small></div>
+          <div class="item"><span>الباب الثاني · المقومات الأساسية</span><small>7–50</small></div>
+          <div class="item"><span>الباب الثالث · الحقوق والحريات</span><small>51–93</small></div>
+          <div class="item"><span>الباب الرابع · سيادة القانون</span><small>94–100</small></div>
+          <div class="part">الباب الخامس · نظام الحكم</div>
+          <div class="item"><span><i class="dot"></i> السلطة التشريعية</span><small>101–138</small></div>
+          <div class="item on"><span><i class="dot"></i> السلطة التنفيذية</span><small>139–183</small></div>
+          <div class="item"><span><i class="dot"></i> السلطة القضائية</span><small>184–199</small></div>
+          <div class="item"><span><i class="dot"></i> القوات المسلحة والشرطة</span><small>200–207</small></div>
+          <div class="item"><span>الهيئات المستقلة</span><small>208–221</small></div>
+          <div class="item"><span><i class="dot"></i> الباب السادس · الأحكام العامة والانتقالية</span><small>222–247</small></div>
+          <div class="item"><span>الباب السابع · مجلس الشيوخ <span class="badge badge-new">2019</span></span><small>248–254</small></div>
+          <div class="part faint" style="font-weight:400"><i class="dot"></i> فيه مواد عُدّلت</div>
+        </nav>
+        <article style="padding:8px 48px;overflow:hidden">
+          <p class="crumb" style="margin:16px 0 0">الباب الخامس › الفصل الثاني السلطة التنفيذية › الفرع الأول</p>
+          <h2 style="font-size:24px;margin:4px 0 4px">رئيس الجمهورية</h2>
+          <div class="art">
+            <div class="art-head"><span class="art-num">المادة 139</span></div>
+            <p class="lawtext">رئيس الجمهورية هو رئيس الدولة، ورئيس السلطة التنفيذية، يرعى مصالح الشعب ويحافظ على استقلال الوطن ووحدة أراضيه وسلامتها، ويلتزم بأحكام الدستور ويُباشر اختصاصاته على النحو المبين به.</p>
+          </div>
+          <div class="art">
+            <div class="art-head"><span class="art-num">المادة 140</span><span class="badge badge-amended rv-diff">عُدّلت في 2019</span><span class="spacer"></span><span class="btn btn-sm btn-ghost">التغييرات</span></div>
+            <p class="lawtext">يُنتخب رئيس الجمهورية لمدة ست سنوات ميلادية، تبدأ من اليوم التالى لانتهاء مدة سلفه، ولا يجوز أن يتولي لأكثر من مدتين رئاسيتين متتاليتين.</p>
+            <p class="lawtext">وتبدأ إجراءات انتخاب رئيس الجمهورية قبل انتهاء مدة الرئاسة بمائة وعشرين يومًا على الأقل، ويجب أن تعلن النتيجة قبل نهاية هذه المدة بثلاثين يوما على الأقل.</p>
+          </div>
+          <div class="art">
+            <div class="art-head"><span class="art-num">المادة 141</span></div>
+            <p class="lawtext">يشترط فيمن يترشح رئيسًا للجمهورية أن يكون مصريًا من أبوين مصريين، وألا يكون قد حمل، أو أي من والديه أو زوجه جنسية دولة أخرى، وأن يكون متمتعًا بحقوقه المدنية والسياسية…</p>
+          </div>
+        </article>
+        <aside style="border-inline-start:1px solid var(--line);padding:24px 20px;background:var(--surface)" class="rv-diff">
+          <div class="muted" style="font-size:13px;margin-bottom:12px">تاريخ المادة 140</div>
+          <div class="event"><span class="when">23 أبريل 2019</span><span class="rail"><i></i></span><div><h4>تعديل</h4><p>استفتاء 20–22 أبريل 2019<br>المدة من أربع إلى ست سنوات</p></div></div>
+          <div class="event"><span class="when">18 يناير 2014</span><span class="rail"><i style="background:var(--ink-3)"></i></span><div><h4>النص الأصلي</h4><p>دستور 2014</p></div></div>
+          <div class="card" style="margin-top:16px;font-size:13px"><div class="muted">المصدر</div>ويكي مصدر · لم يُطابَق بعد مع الجريدة الرسمية</div>
+        </aside>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="rv-state" data-state="past">
+    <div class="rv-frame" data-w="1440" data-h="600"><div class="app">
+      <div class="topbar"><div class="brand">دستور مصر <small>النص وتاريخه</small></div><div class="input" style="width:420px">⌕ ابحث في المواد…</div><div class="spacer"></div><span class="btn btn-ghost">التعديلات</span><span class="btn btn-icon">◐</span></div>
+      <div class="timebar" style="background:var(--amend-bg)">
+        <span class="label">النص الساري في</span><span class="date">1 يناير 2016</span>
+        <div class="track">
+          <div class="fill" style="inset-inline-start:0;width:16%"></div>
+          <span class="mark on" style="inset-inline-start:0%"></span><span class="tick" style="inset-inline-start:0%">18 يناير 2014</span>
+          <span class="mark on rv-diff" style="inset-inline-start:16%"></span>
+          <span class="mark" style="inset-inline-start:41%"></span><span class="tick" style="inset-inline-start:41%">23 أبريل 2019</span>
+          <span class="mark" style="inset-inline-start:100%"></span><span class="tick" style="inset-inline-start:100%">اليوم</span>
+        </div>
+        <span class="btn btn-sm btn-primary">العودة إلى اليوم</span>
+      </div>
+      <div style="display:grid;grid-template-columns:290px 1fr 320px;height:480px">
+        <nav class="toc" style="border-inline-end:1px solid var(--line)">
+          <div class="part">الباب الخامس · نظام الحكم</div>
+          <div class="item on"><span>السلطة التنفيذية</span><small>139–183</small></div>
+          <div class="item faint"><span>الباب السابع · مجلس الشيوخ</span><small>لم يكن موجودًا</small></div>
+        </nav>
+        <article style="padding:8px 48px">
+          <div class="art">
+            <div class="art-head"><span class="art-num">المادة 140</span><span class="badge">النص قبل تعديل 2019</span></div>
+            <p class="lawtext">يُنتخب رئيس الجمهورية لمدة أربع سنوات ميلادية، تبدأ من اليوم التالى لانتهاء مدة سلفه، ولا يجوز إعادة انتخابه إلا لمرة واحدة.</p>
+          </div>
+        </article>
+        <aside style="border-inline-start:1px solid var(--line);padding:24px 20px;background:var(--surface)">
+          <div class="muted" style="font-size:13px">في هذا التاريخ</div><p>247 مادة سارية · المادة 150 مكرر لم تكن قد أُضيفت.</p>
+        </aside>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="rv-state" data-state="dark">
+    <div class="rv-frame" data-w="1440" data-h="520"><div class="app dark">
+      <div class="topbar"><div class="brand">دستور مصر <small>النص وتاريخه</small></div><div class="input" style="width:420px">⌕ ابحث في المواد…</div><div class="spacer"></div><span class="btn btn-ghost">التعديلات</span><span class="btn btn-icon">◐</span></div>
+      <div style="display:grid;grid-template-columns:290px 1fr 320px;height:460px">
+        <nav class="toc" style="border-inline-end:1px solid var(--line)"><div class="part">الباب الخامس · نظام الحكم</div><div class="item on"><span><i class="dot"></i> السلطة التنفيذية</span><small>139–183</small></div></nav>
+        <article style="padding:8px 48px"><div class="art"><div class="art-head"><span class="art-num">المادة 140</span><span class="badge badge-amended">عُدّلت في 2019</span></div>
+          <p class="lawtext">يُنتخب رئيس الجمهورية لمدة <del>أربع</del> <ins>ست</ins> سنوات ميلادية، تبدأ من اليوم التالى لانتهاء مدة سلفه، ولا يجوز <del>إعادة انتخابه إلا لمرة واحدة.</del> <ins>أن يتولي لأكثر من مدتين رئاسيتين متتاليتين.</ins></p></div></article>
+        <aside style="border-inline-start:1px solid var(--line);padding:24px 20px;background:var(--surface)"><div class="event"><span class="when">23 أبريل 2019</span><span class="rail"><i></i></span><div><h4>تعديل</h4></div></div></aside>
+      </div>
+    </div></div>
+  </div>
+  <details><summary>Notes (3)</summary><ul class="rv-notes">
+    <li>On a phone the contents list and history become sheets opened from the top bar, and the date control shrinks to a chip.</li>
+    <li>When the date isn't today, the bar turns amber and offers "Back to today", so nobody quotes an old text by mistake.</li>
+    <li>Dots in the contents mark the parts that contain amended articles.</li>
+  </ul></details>
+</section>
+
+<!-- ============ 1B CHANGES ============ -->
+<section class="rv-view" id="1B" data-decision="1">
+  <p class="rv-lede"><b>1B Changes</b> · the front page is a timeline of amendments; the text is one step behind it · 2 days</p>
+  <div class="rv-states"><button data-state="home">Home</button></div>
+  <div class="rv-state" data-state="home">
+    <div class="rv-frame" data-w="1440" data-h="900" data-key data-crop="0,0,1440,560"><div class="app">
+      <div class="topbar"><div class="brand">دستور مصر <small>النص وتاريخه</small></div><div class="input" style="width:420px">⌕ ابحث في المواد…</div><div class="spacer"></div><span class="btn btn-primary">تصفح النص الكامل</span></div>
+      <div style="max-width:1040px;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:1fr 300px;gap:40px">
+        <div class="rv-diff">
+          <h1 style="font-size:28px;margin:0 0 4px">كيف تغيّر الدستور</h1>
+          <p class="muted" style="margin:0 0 28px">كل تعديل منذ صدور دستور 2014، بتاريخ سريانه.</p>
+          <div class="event"><span class="when">23 أبريل 2019</span><span class="rail"><i></i></span><div class="card" style="margin-bottom:20px">
+            <h4>تعديلات 2019 <span class="badge badge-accent">استفتاء 20–22 أبريل</span></h4>
+            <p>12 مادة عُدّلت · 10 مواد جديدة · باب جديد: مجلس الشيوخ</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><span class="badge badge-amended">102</span><span class="badge badge-amended">140</span><span class="badge badge-amended">160</span><span class="badge badge-amended">185</span><span class="badge badge-amended">189</span><span class="badge badge-amended">190</span><span class="badge badge-new">150 مكرر</span><span class="badge badge-new">241 مكرر</span><span class="badge badge-new">248–254</span><span class="badge">+6</span></div>
+            <p class="lawtext lawtext-sm" style="color:var(--ink)"><b style="font-family:var(--font-ui);font-size:14px">المادة 140:</b> يُنتخب رئيس الجمهورية لمدة <del>أربع</del> <ins>ست</ins> سنوات ميلادية…</p>
+            <span class="btn btn-sm">كل التغييرات</span>
+          </div></div>
+          <div class="event"><span class="when">18 يناير 2014</span><span class="rail"><i style="background:var(--ink-3)"></i></span><div class="card">
+            <h4>صدور الدستور <span class="badge">استفتاء 14–15 يناير</span></h4><p>247 مادة · 6 أبواب</p><span class="btn btn-sm">قراءة النص الأصلي</span>
+          </div></div>
+        </div>
+        <aside>
+          <div class="card"><div class="muted" style="font-size:13px">اليوم</div><div style="font-size:28px;font-weight:600">257 مادة سارية</div><p class="muted" style="margin:4px 0 0;font-size:14px">آخر تغيير: 23 أبريل 2019</p></div>
+          <div class="card" style="margin-top:12px;font-size:13px"><div class="muted">المصدر</div>ويكي مصدر · لم يُطابَق بعد مع الجريدة الرسمية</div>
+        </aside>
+      </div>
+    </div></div>
+  </div>
+  <p class="rv-notes">Reading an article opens the 1A reader, without the date control on the front page.</p>
+</section>
+
+<!-- ============ 1C SEARCH ============ -->
+<section class="rv-view" id="1C" data-decision="1">
+  <p class="rv-lede"><b>1C Search</b> · a search box first, with browsing by part below it · 4 days</p>
+  <div class="rv-states"><button data-state="home">Home</button></div>
+  <div class="rv-state" data-state="home">
+    <div class="rv-frame" data-w="1440" data-h="900" data-key data-crop="0,0,1440,560"><div class="app">
+      <div class="topbar"><div class="brand">دستور مصر <small>النص وتاريخه</small></div><div class="spacer"></div><span class="btn btn-ghost">التعديلات</span><span class="btn btn-ghost">عن المشروع</span></div>
+      <div style="max-width:760px;margin:0 auto;padding:72px 24px 0;text-align:center">
+        <h1 style="font-size:30px;margin:0 0 20px">ابحث في دستور مصر</h1>
+        <div class="input input-lg rv-diff">⌕ <b>مدة رئاسة الجمهورية</b><span class="spacer"></span><span class="badge">النص الساري اليوم ▾</span></div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 48px"><span class="badge">حقوق المرأة</span><span class="badge">مجلس الشيوخ</span><span class="badge">حرية التعبير</span><span class="badge">القضاء العسكري</span></div>
+      </div>
+      <div style="max-width:1040px;margin:0 auto;padding:0 24px">
+        <div class="muted" style="font-size:13px;margin-bottom:10px">تصفح حسب الباب</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+          <div class="card"><b>الباب الأول</b><div class="muted">الدولة · 1–6</div></div>
+          <div class="card"><b>الباب الثاني</b><div class="muted">المقومات الأساسية · 7–50</div></div>
+          <div class="card"><b>الباب الثالث</b><div class="muted">الحقوق والحريات · 51–93</div></div>
+          <div class="card"><b>الباب الرابع</b><div class="muted">سيادة القانون · 94–100</div></div>
+          <div class="card"><b>الباب الخامس</b> <i class="dot"></i><div class="muted">نظام الحكم · 101–221</div></div>
+          <div class="card"><b>الباب السادس</b> <i class="dot"></i><div class="muted">الأحكام العامة والانتقالية</div></div>
+          <div class="card"><b>الباب السابع</b> <span class="badge badge-new">2019</span><div class="muted">مجلس الشيوخ · 248–254</div></div>
+          <div class="card" style="background:var(--surface-2)"><b>آخر تعديل</b><div class="muted">23 أبريل 2019 · 22 مادة</div></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <p class="rv-notes">Results open in the 1A reader. Search has to treat ى/ي, أ/إ/ا and ة/ه as the same letter, and Arabic and Western digits alike.</p>
+</section>
+
+<!-- ============ 2A MARKS ============ -->
+<section class="rv-view" id="2A" data-decision="2">
+  <p class="rv-lede"><b>2A Marks in the text</b> · a "Changes" toggle marks deleted and added words in place · 1 day</p>
+  <div class="rv-states"><button data-state="on">Changes on</button><button data-state="off">Changes off</button></div>
+  <div class="rv-state" data-state="on">
+    <div class="rv-frame" data-w="390" data-h="844" data-key data-crop="0,56,390,380"><div class="app">
+      <div class="phone-bar"><span>→</span><b>المادة 140</b><span class="spacer"></span><span class="badge">اليوم ▾</span></div>
+      <div style="padding:16px">
+        <p class="crumb" style="margin:0 0 8px">نظام الحكم › السلطة التنفيذية › رئيس الجمهورية</p>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span class="badge badge-amended">عُدّلت في 2019</span><span class="spacer"></span><span class="tabs rv-diff"><span>النص</span><span class="on">التغييرات</span></span></div>
+        <p class="lawtext lawtext-sm">يُنتخب رئيس الجمهورية لمدة <del>أربع</del> <ins>ست</ins> سنوات ميلادية، تبدأ من اليوم التالى لانتهاء مدة سلفه، ولا يجوز <del>إعادة انتخابه إلا لمرة واحدة.</del> <ins>أن يتولي لأكثر من مدتين رئاسيتين متتاليتين.</ins></p>
+        <p class="lawtext lawtext-sm">وتبدأ إجراءات انتخاب رئيس الجمهورية قبل انتهاء مدة الرئاسة بمائة وعشرين يومًا على الأقل، ويجب أن تعلن النتيجة قبل نهاية هذه المدة بثلاثين يوما على الأقل.</p>
+        <p class="lawtext lawtext-sm">ولا يجوز لرئيس الجمهورية أن يشغل أى منصب حزبى طوال مدة الرئاسة.</p>
+        <div class="card" style="font-size:13px;margin-top:8px"><b>عدّلها:</b> استفتاء 20–22 أبريل 2019<br><span class="muted">سارية منذ 23 أبريل 2019 · مقارنةً بنص 18 يناير 2014</span></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="rv-state" data-state="off">
+    <div class="rv-frame" data-w="390" data-h="844"><div class="app">
+      <div class="phone-bar"><span>→</span><b>المادة 140</b><span class="spacer"></span><span class="badge">اليوم ▾</span></div>
+      <div style="padding:16px">
+        <p class="crumb" style="margin:0 0 8px">نظام الحكم › السلطة التنفيذية › رئيس الجمهورية</p>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span class="badge badge-amended">عُدّلت في 2019</span><span class="spacer"></span><span class="tabs"><span class="on">النص</span><span>التغييرات</span></span></div>
+        <p class="lawtext lawtext-sm">يُنتخب رئيس الجمهورية لمدة ست سنوات ميلادية، تبدأ من اليوم التالى لانتهاء مدة سلفه، ولا يجوز أن يتولي لأكثر من مدتين رئاسيتين متتاليتين.</p>
+        <p class="lawtext lawtext-sm">وتبدأ إجراءات انتخاب رئيس الجمهورية قبل انتهاء مدة الرئاسة بمائة وعشرين يومًا على الأقل، ويجب أن تعلن النتيجة قبل نهاية هذه المدة بثلاثين يوما على الأقل.</p>
+        <p class="lawtext lawtext-sm">ولا يجوز لرئيس الجمهورية أن يشغل أى منصب حزبى طوال مدة الرئاسة.</p>
+      </div>
+    </div></div>
+  </div>
+  <details><summary>Notes (2)</summary><ul class="rv-notes">
+    <li>Marks compare the version in force on the chosen date with the version before it. Articles with several amendments get a "compared with" picker.</li>
+    <li>The marks are git's word diff of the article file, so they need no extra data.</li>
+  </ul></details>
+</section>
+
+<!-- ============ 2B SWITCH ============ -->
+<section class="rv-view" id="2B" data-decision="2">
+  <p class="rv-lede"><b>2B Version switch</b> · a switch shows one whole version at a time · 1 day</p>
+  <div class="rv-states"><button data-state="v">2014 selected</button></div>
+  <div class="rv-state" data-state="v">
+    <div class="rv-frame" data-w="390" data-h="844" data-key data-crop="0,56,390,380"><div class="app">
+      <div class="phone-bar"><span>→</span><b>المادة 140</b><span class="spacer"></span><span class="badge">اليوم ▾</span></div>
+      <div style="padding:16px">
+        <p class="crumb" style="margin:0 0 8px">نظام الحكم › السلطة التنفيذية › رئيس الجمهورية</p>
+        <div class="tabs rv-diff" style="display:flex;margin-bottom:8px"><span class="on" style="flex:1;text-align:center">نص 2014</span><span style="flex:1;text-align:center">نص 2019 (الساري)</span></div>
+        <p class="faint" style="font-size:13px;margin:0 0 12px">ساري من 18 يناير 2014 إلى 22 أبريل 2019</p>
+        <p class="lawtext lawtext-sm">يُنتخب رئيس الجمهورية لمدة أربع سنوات ميلادية، تبدأ من اليوم التالى لانتهاء مدة سلفه، ولا يجوز إعادة انتخابه إلا لمرة واحدة.</p>
+        <p class="lawtext lawtext-sm">وتبدأ إجراءات انتخاب رئيس الجمهورية قبل انتهاء مدة الرئاسة بمائة وعشرين يومًا على الأقل، ويجب أن تعلن النتيجة قبل نهاية هذه المدة بثلاثين يوما على الأقل.</p>
+        <p class="lawtext lawtext-sm">ولا يجوز لرئيس الجمهورية أن يشغل أى منصب حزبى طوال مدة الرئاسة.</p>
+      </div>
+    </div></div>
+  </div>
+  <p class="rv-notes">Changes off: same as 2A with marks off.</p>
+</section>
+
+<!-- ============ 2C STACK ============ -->
+<section class="rv-view" id="2C" data-decision="2">
+  <p class="rv-lede"><b>2C Versions stacked</b> · every version as a card, newest first · ½ day</p>
+  <div class="rv-states"><button data-state="v">Stacked</button></div>
+  <div class="rv-state" data-state="v">
+    <div class="rv-frame" data-w="390" data-h="844" data-key data-crop="0,56,390,380"><div class="app">
+      <div class="phone-bar"><span>→</span><b>المادة 140</b><span class="spacer"></span><span class="badge">اليوم ▾</span></div>
+      <div style="padding:16px" class="rv-diff">
+        <div class="card" style="margin-bottom:12px"><div style="display:flex;gap:6px;margin-bottom:6px"><span class="badge badge-accent">الساري</span><span class="faint" style="font-size:13px">منذ 23 أبريل 2019</span></div>
+          <p class="lawtext lawtext-sm" style="margin:0">يُنتخب رئيس الجمهورية لمدة ست سنوات ميلادية، تبدأ من اليوم التالى لانتهاء مدة سلفه، ولا يجوز أن يتولي لأكثر من مدتين رئاسيتين متتاليتين. وتبدأ إجراءات انتخاب رئيس الجمهورية قبل انتهاء مدة الرئاسة بمائة وعشرين يومًا على الأقل…</p></div>
+        <div class="card" style="background:var(--surface-2)"><div style="display:flex;gap:6px;margin-bottom:6px"><span class="badge">سابق</span><span class="faint" style="font-size:13px">18 يناير 2014 – 22 أبريل 2019</span></div>
+          <p class="lawtext lawtext-sm muted" style="margin:0">يُنتخب رئيس الجمهورية لمدة أربع سنوات ميلادية، تبدأ من اليوم التالى لانتهاء مدة سلفه، ولا يجوز إعادة انتخابه إلا لمرة واحدة. وتبدأ إجراءات انتخاب رئيس الجمهورية قبل انتهاء مدة الرئاسة بمائة وعشرين يومًا على الأقل…</p></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section class="rv-view" id="appendix">
+  <details><summary>Design system used</summary><p class="rv-notes">No UI existed, so design/_kit/kit.css is a new proposal and every token in it is new. The surface is warm paper and the accent is deep green. Insertions are green, deletions red, and "amended" is amber. Fonts: Noto Naskh Arabic for the law text (19 px, line height 2, for long reading) and IBM Plex Sans Arabic for the interface. Neither is embedded; both are named first in the font stack. Right-to-left throughout, with light and dark themes.</p></details>
+  <details><summary>Regions and their limits</summary><ul class="rv-notes">
+    <li>Reading column: at most about 760 px (roughly 70 Arabic characters a line) at 1440 wide.</li>
+    <li>Contents list: 290 px. The longest part titles (Part Five's chapters) wrap to two lines.</li>
+    <li>Article history panel: 320 px; it scrolls after about 6 events.</li>
+  </ul></details>
+  <details><summary>For engineering</summary><ul class="rv-notes">
+    <li>Proposed: a static site generated from the git repository at build time (one page per article per version, plus JSON for the date control), with no server and free hosting. Search would come from a prebuilt index with Arabic letter normalization.</li>
+    <li>Date control: for each article, the version is found by commit date (in force on). Same logic as tools/on.py.</li>
+    <li>Later layers (asking questions with an AI, contradiction checks) can read the same JSON, so none of them is drawn here.</li>
+  </ul></details>
+</section>
+
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => [...r.querySelectorAll(s)];
+  const views = $(".rv-view"), links = $(".rv-nav a");
+
+  // Frames are drawn at real size and scaled to the width available.
+  const fit = (root = document, crop = false) => $(".rv-frame", root).forEach(f => {
+    const w = +f.dataset.w, h = +f.dataset.h, app = f.firstElementChild;
+    if (!f.clientWidth) return;
+    const [cx, cy, cw, ch] = crop && f.dataset.crop ? f.dataset.crop.split(",").map(Number) : [0, 0, w, h];
+    const k = Math.min(crop ? 2 : 1, f.clientWidth / cw);
+    app.style.width = w + "px"; app.style.height = h + "px";
+    app.style.transform = `translate(${-cx * k}px, ${-cy * k}px) scale(${k})`; f.style.height = ch * k + "px";
+  });
+
+  // #frame/1A: that variant's key frame alone (cropped to data-crop), for thumbs.py.
+  if (location.hash.startsWith("#frame/")) {
+    const key = document.getElementById(decodeURIComponent(location.hash.slice(7)))?.querySelector(".rv-frame[data-key]");
+    if (key) {
+      key.style.cssText = "border:0;border-radius:0"; document.body.style.margin = 0;
+      document.body.replaceChildren(key); fit(document, true);
+      document.title = key.getBoundingClientRect().height; return;
+    }
+  }
+
+  // Compare: clone each variant's key frame into its decision's strip.
+  $("[data-strip]").forEach(strip => {
+    $(`.rv-view[data-decision="${strip.dataset.strip}"]`).forEach(v => {
+      const key = v.querySelector(".rv-frame[data-key]"); if (!key) return;
+      const fig = document.createElement("figure"), a = document.createElement("a");
+      a.href = "#" + v.id; a.append(key.cloneNode(true));
+      const cap = document.createElement("figcaption");
+      cap.textContent = links.find(l => l.hash === "#" + v.id)?.textContent ?? v.id;
+      fig.append(a, cap); strip.append(fig);
+    });
+  });
+
+  // State switcher inside a variant.
+  views.forEach(v => {
+    const btns = $(".rv-states button", v), states = $(".rv-state", v);
+    const show = name => {
+      btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.state === name));
+      states.forEach(s => s.classList.toggle("on", s.dataset.state === name)); fit(v);
+    };
+    btns.forEach(b => b.onclick = () => show(b.dataset.state));
+    v.rvShow = show;
+    if (states[0]) show(states[0].dataset.state);
+  });
+
+  // Views by hash. Default: Decide. #all stacks everything (screenshots, print).
+  const route = () => {
+    const [id, state] = (decodeURIComponent(location.hash.slice(1)) || "decide").split("/");
+    document.body.classList.toggle("all", id === "all");
+    views.forEach(v => { v.classList.toggle("on", v.id === id); if (v.id === id && state) v.rvShow?.(state); });
+    links.forEach(l => l.hash === "#" + id ? l.setAttribute("aria-current", "page") : l.removeAttribute("aria-current"));
+    fit(); scrollTo(0, 0);
+  };
+  addEventListener("hashchange", route); addEventListener("resize", () => fit()); route();
+
+  // The answer line: what the owner pastes back into the chat.
+  const out = document.getElementById("rv-answer");
+  const compose = () => {
+    const parts = $(".rv-q").map(q => {
+      const c = q.querySelector("input:checked"); if (!c) return null;
+      return /^[A-Z]$/.test(c.value) ? q.dataset.q + c.value : `${q.dataset.q}:${c.value}`;
+    }).filter(Boolean);
+    if (parts.length) out.textContent = parts.join(" ");
+  };
+  $(".rv-q input").forEach(i => i.onchange = compose);
+  document.getElementById("rv-copy").onclick = e => {
+    navigator.clipboard?.writeText(out.textContent).then(() => { e.target.textContent = "Copied"; }, () => {});
+    getSelection().selectAllChildren(out);
+  };
+})();
+</script>
+</body>
+</html>
