@@ -1,0 +1,186 @@
+# Every constitutional text the history needs, as it stood at one moment.
+# Kinds and keys: src/egypt_law/pipelines/parse/compose.py and nodes.py.
+# Keys like "57..79" are ranges. Article keys: "150", "150-bis".
+
+documents:
+
+  # --- 1923 -----------------------------------------------------------------
+  ws_1923:
+    kind: wikisource
+    file: wikisource-constitution-1923
+    start_at: ["الباب الأول"]
+    stop_at: ["إصدار"]
+    renumber: {"411": "116"}     # Wikisource heads art. 116 "مادة 117" (two 117s)
+    expected: 170
+  ocr_1923:
+    kind: ocr
+    scan: EG-CON.1923-1
+  c1923:
+    kind: compose
+    base: ws_1923
+    expected: 170
+
+  # 1951: Law 176/1951 replaces arts. 159 and 160 (Sudan; the King's title).
+  # Text read off the scan (sources/umn/EG-CON.1951-1.pdf, p. 1); OCR agreed.
+  c1923_1951:
+    kind: compose
+    base: c1923
+    replace:
+      "159": "تجرى أحكام هذا الدستور على المملكة المصرية جميعها. ومع أن مصر والسودان وطن واحد، يقرر نظام الحكم فى السودان بقانون خاص."
+      "160": "الملك يلقب بملك مصر والسودان."
+    replace_source: "sources/umn/EG-CON.1951-1.pdf (Law 176/1951, read off the scan)"
+
+  # --- 1930 -----------------------------------------------------------------
+  ws_1930:
+    kind: wikisource
+    file: wikisource-constitution-1930
+    start_at: ["الباب الأول"]
+    stop_at: ["أمر ملكي رقم 67"]
+  ocr_1930:
+    kind: ocr
+    scan: EG-CON.1930
+    pages: [5, 32]
+  t1930_gap:
+    kind: transcribed
+    file: 1930-gap
+  c1930:
+    kind: compose
+    base: ws_1930
+    take:
+      - {from: t1930_gap, keys: ["57..79"]}   # missing from Wikisource
+    expected: 156
+
+  # --- 1956 -----------------------------------------------------------------
+  # Raw Tesseract OCR drops lines, so the text is read off the scan images
+  # (data/transcribed/); the OCR parse is kept as an independent check.
+  ocr_1956:
+    kind: ocr
+    scan: EG-CON.1956
+    pages: [2, 32]
+  c1956:
+    kind: transcribed
+    files: [1956-a, 1956-b]
+    expected: 196
+
+  # --- 1958 (United Arab Republic, provisional) -------------------------------
+  ws_1958:
+    kind: wikisource
+    file: wikisource-constitution-1958
+    start_at: ["الباب الأول"]
+    expected: 73
+  c1958:
+    kind: compose
+    base: ws_1958
+
+  # --- 1964 (provisional) ---------------------------------------------------
+  ocr_1964:
+    kind: ocr
+    scan: EG-CON.1964-1
+    pages: [3, 28]
+  c1964:
+    kind: transcribed
+    files: [1964-a, 1964-b]
+    expected: 169
+  # 1969: constitutional declaration of 7 Jan 1969 adds a provision to art. 94.
+  c1964_1969:
+    kind: compose
+    base: c1964
+    append:
+      "94": "وتنقضى العضوية بالنسبة لعضو مجلس الأمة الذى يفقد صفة العضو العامل فى الاتحاد الاشتراكى العربى."
+    append_source: "sources/umn/EG-CON.1964-2.pdf (declaration of 7 Jan 1969, read off the scan)"
+
+  # --- 1971 and its amendments ----------------------------------------------
+  # Wikisource's "1971" page mixes versions (art. 2 original, 76 as of 2005,
+  # 77 as of 1980), so the chain is built backwards from the clean 2007 text:
+  # every article no amendment touched is the 2007 text; the others are read
+  # off the Gazette scans (data/transcribed/).
+  c2007:
+    kind: wikisource
+    file: wikisource-constitution-1971-as-2007
+    start_at: ["الباب الأول"]
+    expected: 211
+  t1971:
+    kind: transcribed
+    file: 1971-original
+  t1980:
+    kind: transcribed
+    file: 1980-amendment
+  t2005:
+    kind: transcribed
+    file: 2005-amendment
+  c1971:
+    kind: compose
+    base: c2007
+    take:
+      - {from: t1971, keys: [1, 2, 4, 5, 12, 24, 30, 33, 37, 56, 59, 62, 73, 74, 76, 77, 78, 82, 84, 85, 88, 94, 115, 118, 127, 133, 136, 138, 141, 161, 173, 179, 180]}
+    drop: ["192-bis", "194..211"]
+    rename_crumbs:                # 2007 renamed Part Five, Chapter Six
+      "الفصل السادس مكافحة الإرهاب": "الفصل السادس المدعى العام الاشتراكى"
+    expected: 193
+  c1980:
+    kind: compose
+    base: c1971
+    take:
+      # Texts 2007 replaced again come from the 1980 Gazette; the rest of
+      # what 1980 wrote is unchanged in the 2007 text, so it is taken from there.
+      - {from: t1980, keys: [1, 4, 5]}
+      - {from: t1980, keys: [194, 195, 205], crumb_from: c2007}
+      - {from: c2007, keys: [2, 77, "196..204", "206..211"], keep_crumb: false}
+    expected: 211
+  c2005:
+    kind: compose
+    base: c1980
+    take:
+      - {from: t2005, keys: [76]}
+      - {from: c2007, keys: ["192-bis"], keep_crumb: false}
+    expected: 211
+
+  # --- 2012 -----------------------------------------------------------------
+  ws_2012:
+    kind: wikisource
+    file: wikisource-constitution-2012
+    start_at: ["ديباجة", "الباب الأول"]
+    preamble: "ديباجة"
+    stop_at: ["مصادر"]
+    expected: 236
+  c2012:
+    kind: compose
+    base: ws_2012
+
+  # --- 2014 and 2019 (as before: tools/build.py) ----------------------------
+  ws_2014:
+    kind: wikisource
+    file: wikisource-constitution-2014
+    preamble_line: "بسم الله"
+    stop_at: ["مصدر"]
+    drop_lines: ["1يتم إيداع االحكام في المضابط."]
+    expected: 247
+  ws_2019:
+    kind: wikisource
+    file: wikisource-constitution-2019
+    preamble_line: "بسم الله"
+    preamble: "ديباجة"
+    stop_at: ["مصدر"]
+    second_is_bis: true          # Wikisource gives 244 مكرر as a second "244"
+  c2014:
+    kind: compose
+    base: ws_2014
+  c2019:
+    kind: compose
+    base: ws_2014
+    take:
+      - {from: ws_2019, keys: [102, 140, 160, 185, 189, 190, 193, 200, 204, 234, 243, 244, "150-bis", "241-bis", "244-bis", "248..254"], keep_crumb: false}
+    drop_crumb_below: "الباب السادس"   # the amendment deleted Part Six's chapter titles
+    expected: 254
+
+# Final texts checked against an independent OCR parse of a scan
+# (data/crosscheck.json lists the articles that disagree most).
+crosscheck:
+  - {text: c1923, ocr: ocr_1923}
+  - {text: c1930, ocr: ocr_1930}
+  - {text: c1956, ocr: ocr_1956}
+  - {text: c1964, ocr: ocr_1964}
+
+crosscheck_settings:
+  window: 3          # OCR articles either side of the same position to try
+  flag_below: 0.9    # list articles whose best match is below this

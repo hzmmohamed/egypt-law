@@ -1,0 +1,174 @@
+# One entry per change in force, oldest first. Each becomes one commit dated
+# the day it took effect, authored by the act that made it.
+#   document:      the text in force from that day (parameters_documents.yml);
+#                  null = no constitution in force (constitution/ is emptied)
+#   constitution:  which constitution the text belongs to (commit trailer)
+#   changes:       for amendments, the articles the act says it changes; the
+#                  build checks the computed diff against this list
+#   date_note:     how the date was fixed, where it is not simply the act's own date
+
+timeline:
+  - date: "1923-04-19"
+    act: "الأمر الملكي رقم 42 لسنة 1923"
+    title: "دستور 1923"
+    document: c1923
+    constitution: "1923"
+    summary: "The Constitution of 1923, set by Royal Order 42 of 1923."
+    sources: ["https://ar.wikisource.org/wiki/دستور_الدولة_المصرية_(1923)", "https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1923-1.pdf"]
+    date_note: "Date of issue of the Royal Order."
+
+  - date: "1930-10-22"
+    act: "الأمر الملكي رقم 70 لسنة 1930"
+    title: "دستور 1930"
+    document: c1930
+    constitution: "1930"
+    summary: "The Constitution of 1930 replaces that of 1923 (Royal Order 70 of 1930)."
+    sources: ["https://ar.wikisource.org/wiki/دستور_الدولة_المصرية_(1930)", "https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1930.pdf"]
+    date_note: "Date of issue of the Royal Order."
+
+  - date: "1934-11-30"
+    act: "الأمر الملكي رقم 67 لسنة 1934"
+    title: "إلغاء دستور 1930"
+    document: null
+    summary: "Royal Order 67 of 1934 ends the 1930 system; the King holds legislative power by decree until a new system is set."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1934.pdf"]
+
+  - date: "1935-12-12"
+    act: "الأمر الملكي رقم 118 لسنة 1935"
+    title: "عودة دستور 1923"
+    document: c1923
+    constitution: "1923"
+    summary: "Royal Order 118 of 1935 restores the Constitution of 1923."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1935.pdf"]
+    date_note: "Date of the Royal Order. Its art. 2 puts the restored system in force from the date Parliament meets (1936); until then arts. 3-5 of Order 67/1934 continue."
+
+  - date: "1951-10-16"
+    act: "القانون رقم 176 لسنة 1951"
+    title: "تعديل المادتين 159 و160 من دستور 1923"
+    document: c1923_1951
+    constitution: "1923"
+    changes: ["159", "160"]
+    summary: "Law 176 of 1951 replaces arts. 159 and 160 (the constitutional status of Sudan; the King's title)."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1951-1.pdf"]
+    date_note: "Date of issue; the law is in force from its publication in the Official Gazette, not yet checked."
+
+  - date: "1952-12-10"
+    act: "إعلان دستوري 10 ديسمبر 1952"
+    title: "سقوط دستور 1923"
+    document: null
+    summary: "Constitutional declaration of the Commander-in-Chief: the 1923 Constitution falls. Constitutional declarations (10 Feb and 18 Jun 1953) govern the transition; they are not yet in this history."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1952.pdf"]
+
+  - date: "1956-06-23"
+    act: "استفتاء 23 يونيو 1956"
+    title: "دستور 1956"
+    document: c1956
+    constitution: "1956"
+    summary: "The Constitution of 1956 (proclaimed 16 Jan 1956), approved in the referendum of 23 June 1956."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1956.pdf"]
+    date_note: "Referendum date. Text from OCR of the scan, not yet proofread."
+
+  - date: "1958-03-05"
+    act: "الدستور المؤقت للجمهورية العربية المتحدة"
+    title: "دستور 1958 المؤقت"
+    document: c1958
+    constitution: "1958"
+    summary: "Provisional Constitution of the United Arab Republic (Egypt and Syria)."
+    sources: ["https://ar.wikisource.org/wiki/دستور_الجمهورية_العربية_المتحدة_1958", "https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1958.pdf"]
+
+  - date: "1964-03-24"
+    act: "الإعلان الدستوري 24 مارس 1964"
+    title: "دستور 1964 المؤقت"
+    document: c1964
+    constitution: "1964"
+    summary: "Provisional Constitution of 1964."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1964-1.pdf"]
+    date_note: "Date of issue as the 1969 declaration cites it ('اليوم الرابع والعشرين من شهر مارس سنة 1964'). Text from OCR of the scan, not yet proofread."
+
+  - date: "1969-01-07"
+    act: "إعلان دستوري 7 يناير 1969"
+    title: "إضافة حكم إلى المادة 94 من دستور 1964"
+    document: c1964_1969
+    constitution: "1964"
+    changes: ["94"]
+    summary: "A member of the National Assembly who loses working membership of the Arab Socialist Union loses his seat."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1964-2.pdf"]
+    date_note: "In force from its issue (18 Shawwal 1388, 7 Jan 1969)."
+
+  - date: "1971-09-11"
+    act: "استفتاء 11 سبتمبر 1971"
+    title: "دستور جمهورية مصر العربية 1971"
+    document: c1971
+    constitution: "1971"
+    summary: "The Constitution of 1971, approved in the referendum of 11 September 1971 (Official Gazette no. 36 bis (A), 12 Sep 1971)."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1971.pdf", "https://ar.wikisource.org/wiki/دستور_مصر_بعد_تعديلات_2007"]
+
+  - date: "1980-05-22"
+    act: "استفتاء 22 مايو 1980"
+    title: "تعديل دستور 1971 (1980)"
+    document: c1980
+    constitution: "1971"
+    changes: ["1", "2", "4", "5", "77", "194..211"]
+    summary: "Amends arts. 1, 2, 4, 5 and 77; adds Part Seven (Shura Council; Press Authority, arts. 194-211)."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.1980-Am.pdf"]
+    date_note: "Referendum and promulgation date; in force from the announcement of the result."
+
+  - date: "2005-05-26"
+    act: "استفتاء 25 مايو 2005"
+    title: "تعديل المادة 76 من دستور 1971 (2005)"
+    document: c2005
+    constitution: "1971"
+    changes: ["76", "192-bis"]
+    summary: "Replaces art. 76 (contested presidential elections) and adds art. 192 bis."
+    sources: ["https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.2005-Am.pdf"]
+    date_note: "Promulgation date; in force from the announcement of the result, not yet checked."
+
+  - date: "2007-03-27"
+    act: "استفتاء 26 مارس 2007"
+    title: "تعديلات دستور 1971 (2007)"
+    document: c2007
+    constitution: "1971"
+    changes: ["1", "4", "5", "12", "24", "30", "33", "37", "56", "59", "62", "73", "74", "76", "78", "82", "84", "85", "88", "94", "115", "118", "127", "133", "136", "138", "141", "161", "173", "179", "180", "194", "195", "205"]
+    summary: "Amends 34 articles and the title of Part Five, Chapter Six."
+    sources: ["https://ar.wikisource.org/wiki/دستور_مصر_بعد_تعديلات_2007", "https://hrlibrary.umn.edu/arabic/Egyptian_Constitution/EG-CON.2007-Am.pdf"]
+    date_note: "In force from the announcement of the result, the day after the referendum; promulgated 29 Mar 2007."
+
+  - date: "2011-02-13"
+    act: "الإعلان الدستوري 13 فبراير 2011"
+    title: "تعطيل دستور 1971"
+    document: null
+    summary: "The Supreme Council of the Armed Forces suspends the 1971 Constitution. The constitutional declaration of 30 March 2011 governs until 2012; it is not yet in this history."
+    sources: ["https://ar.wikisource.org/wiki/الإعلان_الدستوري_في_مصر_13_فبراير_2011"]
+
+  - date: "2012-12-25"
+    act: "استفتاء 15 و22 ديسمبر 2012"
+    title: "دستور جمهورية مصر العربية 2012"
+    document: c2012
+    constitution: "2012"
+    summary: "The Constitution of 2012, in force from the announcement of the referendum result."
+    sources: ["https://ar.wikisource.org/wiki/دستور_جمهورية_مصر_العربية_(2012)"]
+    date_note: "Result announced 25 Dec 2012."
+
+  - date: "2013-07-03"
+    act: "بيان القيادة العامة للقوات المسلحة 3 يوليو 2013"
+    title: "تعطيل دستور 2012"
+    document: null
+    summary: "The 2012 Constitution is suspended. The constitutional declaration of 8 July 2013 governs until 2014; it is not yet in this history."
+    sources: ["https://ar.wikisource.org/wiki/بيان_القيادة_العامة_للقوات_المسلحة_المصرية_(3_يوليو_2013)"]
+
+  - date: "2014-01-18"
+    act: "استفتاء 14-15 يناير 2014"
+    title: "دستور جمهورية مصر العربية 2014"
+    document: c2014
+    constitution: "2014"
+    summary: "The 2014 Constitution, in force from the announcement of the referendum result (art. 247). Text: the Committee of Fifty's final draft as put to the referendum of 14-15 January 2014."
+    sources: ["https://ar.wikisource.org/wiki/دستور_جمهورية_مصر_العربية_(2014)"]
+
+  - date: "2019-04-23"
+    act: "استفتاء 20-22 أبريل 2019"
+    title: "تعديلات دستور 2014 (استفتاء أبريل 2019)"
+    document: c2019
+    constitution: "2014"
+    changes: ["102", "140", "160", "185", "189", "190", "193", "200", "204", "234", "243", "244", "150-bis", "241-bis", "244-bis", "248..254"]
+    summary: "Amends arts. 102, 140, 160, 185, 189, 190, 193, 200, 204, 234, 243, 244; adds 150 bis, 241 bis, 244 bis and Part Seven (Senate, arts. 248-254); deletes the chapter titles of Part Six. In force from the National Election Authority's announcement of the result."
+    sources: ["https://ar.wikisource.org/wiki/دستور_مصر_بعد_تعديلات_2019"]

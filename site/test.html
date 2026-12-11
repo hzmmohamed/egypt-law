@@ -7,6 +7,7 @@ const ok = (name, cond) => log.push((cond ? "PASS " : "FAIL ") + name);
 f.onload = async () => {
   try {
   const w = f.contentWindow, d = f.contentDocument, $ = s => d.querySelector(s);
+  const go = async h => { w.location.hash = h; await wait(200); };
   await wait(200);
   ok("art 140 selected", $("#art-140.sel") !== null);
   $('[data-diff="140"]').click(); await wait(100);
@@ -17,21 +18,32 @@ f.onload = async () => {
   ok("date in hash", w.location.hash.includes("d=2016-06-01"));
   ok("old text on 2016", $("#art-140 .lawtext").textContent.includes("أربع سنوات"));
   ok("timebar amber + back button", $(".timebar.past") && [...d.querySelectorAll(".timebar a")].some(a => a.textContent.includes("العودة")));
-  w.location.hash = "#/a/248?d=2016-06-01"; await wait(200);
+  await go("#/a/248?d=2016-06-01");
   ok("art 248 not in force 2016 notice", $(".notice")?.textContent.includes("لم تكن موجودة"));
   const q = $("#search input"); q.value = "مجلس الشيوخ"; $("#search").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); await wait(200);
   ok("search keeps date", w.location.hash.includes("/search") && w.location.hash.includes("d=2016-06-01"));
   const n2016 = d.querySelectorAll(".results .card").length;
-  w.location.hash = "#/search?q=" + encodeURIComponent("مجلس الشيوخ"); await wait(200);
+  await go("#/search?q=" + encodeURIComponent("مجلس الشيوخ"));
   const nNow = d.querySelectorAll(".results .card").length;
   ok(`Senate hits grow after 2019 (${n2016} -> ${nNow})`, nNow > n2016);
-  w.location.hash = "#/search?q=150"; await wait(200);
+  await go("#/search?q=150");
   ok("number search finds art 150 first", d.querySelector(".results .card .art-num")?.textContent === "المادة 150");
-  w.location.hash = "#/changes"; await wait(200);
-  ok("changes lists 22 chips", d.querySelectorAll(".chips a").length === 22);
+  // Earlier constitutions
+  await go("#/?d=1925-01-01");
+  ok("1925 reads the 1923 Constitution", $(".read .crumb")?.textContent.includes("دستور 1923") && !!$("#art-1923\\.1"));
+  await go("#/?d=1954-01-01");
+  ok("1954: no constitution notice", $(".notice")?.textContent.includes("لم يكن هناك دستور"));
+  await go("#/a/1971.77?d=1975-06-01");
+  ok("1975: art. 77 of 1971 before 1980", $("#art-1971\\.77.sel") !== null && !$("#art-1971\\.77 .lawtext").textContent.includes("لمدد أخرى"));
+  await go("#/a/1971.77?d=1990-01-01");
+  ok("1990: art. 77 as amended 1980", $("#art-1971\\.77 .lawtext")?.textContent.includes("لمدد أخرى"));
+  await go("#/changes");
+  const chips = d.querySelectorAll(".chips a").length;
+  ok(`changes page lists amendment chips (${chips})`, chips > 22);
+  ok("changes page lists new constitutions", d.body.textContent.includes("دستور 1956") && d.body.textContent.includes("دستور 1923"));
   $("#theme").click(); await wait(50);
   ok("theme toggles", $("#app").classList.contains("dark") !== matchMedia("(prefers-color-scheme: dark)").matches);
-  w.location.hash = "#/a/999"; await wait(200);
+  await go("#/a/999");
   ok("unknown article notice", $(".notice")?.textContent.includes("لا توجد"));
   } catch (e) { log.push("ERROR " + e.message); }
   document.getElementById("out").textContent = log.join("\n");

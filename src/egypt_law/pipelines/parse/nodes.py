@@ -59,23 +59,29 @@ def parse_wikisource(text: str, spec: dict) -> dict:
     """Wikitext -> document.
 
     spec keys used here:
-      start_after:  heading title (prefix) after which the constitution body starts
+      start_at:     heading title prefixes where the body starts (that heading included)
       stop_at:      heading title prefixes that end the body
       preamble:     heading title prefix of the preamble, if any
       renumber:     {"<line no>": "<key>"} fixes for mislabelled article headings
       inline_articles: also read "مادة N: text" lines as articles
+      preamble_line: a plain line (prefix) that starts the body and the preamble
+      drop_lines:   exact lines to drop (PDF extraction artifacts)
+      second_is_bis: a repeated article number is the مكرر of the first
     """
     lines = text.splitlines()
-    start = spec.get("start_after")
+    starts = tuple(spec.get("start_at", ()))
     stops = tuple(spec.get("stop_at", ()))
     pre_title = spec.get("preamble")
     renumber = {int(k): v for k, v in (spec.get("renumber") or {}).items()}
     inline = spec.get("inline_articles", False)
+    pre_line = spec.get("preamble_line")
+    drop = set(spec.get("drop_lines", ()))
+    second_is_bis = spec.get("second_is_bis", False)
 
     doc = _doc()
     crumbs = {}
     cur, buf, pre, in_pre = None, [], [], False
-    started = start is None
+    started = not starts and not pre_line
 
     def crumb():
         return " › ".join(crumbs[k] for k in sorted(crumbs) if crumbs[k])
@@ -83,18 +89,23 @@ def parse_wikisource(text: str, spec: dict) -> dict:
     def flush():
         nonlocal cur, buf
         if cur is not None:
-            _add(doc, cur[0], cur[1], buf)
+            key = cur[0]
+            if second_is_bis and key in doc["articles"]:
+                key += "-bis"
+            _add(doc, key, cur[1], buf)
         cur, buf = None, []
 
     for no, raw in enumerate(lines, 1):
         line = raw.rstrip()
+        if line.strip() in drop:
+            continue
         m = HEADING.match(line)
         if m:
             level, title = len(m.group(1)), clean(m.group(2))
             if not started:
-                if title.startswith(start):
-                    started = True
-                continue
+                if not title.startswith(starts):
+                    continue
+                started = True
             if stops and title.startswith(stops):
                 flush()
                 break
@@ -116,7 +127,10 @@ def parse_wikisource(text: str, spec: dict) -> dict:
                 crumbs[deeper] = None
             continue
         if not started:
-            continue
+            if pre_line and line.startswith(pre_line):
+                started = in_pre = True
+            else:
+                continue
         c = clean(line)
         if inline:
             im = INLINE_ARTICLE.match(c)
@@ -226,9 +240,10 @@ def parse_ocr(text: str, spec: dict) -> dict:
 
     for ln in lines:
         if want_title:
-            crumbs[want_title] += " " + ln
-            want_title = None
-            continue
+            title_word, want_title = want_title, None
+            if not (is_ocr_heading(ln) or STRUCT_HEAD.match(ln)):
+                crumbs[title_word] += " " + ln
+                continue
         if is_ocr_heading(ln) or any(p.search(ln) for p in force):
             flush()
             bis = "مكرر" in ln
