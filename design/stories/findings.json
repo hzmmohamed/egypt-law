@@ -1,0 +1,2529 @@
+{
+ "normalisation": "Light Arabic normalisation before counting: diacritics and tatweel removed; أ إ آ ٱ→ا; ى→ي; ة→ه; ؤ→و; ئ→ي; Arabic-Indic digits→Western. Words = runs of Arabic letters/digits after normalisation.",
+ "generated": "2026-12-11",
+ "source": "data/documents.json, conf/base/parameters_timeline.yml, data/crosscheck.json",
+ "findings": [
+  {
+   "id": "length_by_text",
+   "description": "Articles, words (articles only), preamble words, mean words per article, longest article, top-level parts, per in-force text",
+   "value": {
+    "c1923": {
+     "articles": 170,
+     "article_words": 4432,
+     "preamble_words": 0,
+     "total_words": 4432,
+     "mean_words_per_article": 26.1,
+     "longest_article": [
+      "78",
+      132
+     ],
+     "n_parts": 7
+    },
+    "c1923_1951": {
+     "articles": 170,
+     "article_words": 4425,
+     "preamble_words": 0,
+     "total_words": 4425,
+     "mean_words_per_article": 26.0,
+     "longest_article": [
+      "78",
+      132
+     ],
+     "n_parts": 7
+    },
+    "c1930": {
+     "articles": 156,
+     "article_words": 4260,
+     "preamble_words": 0,
+     "total_words": 4260,
+     "mean_words_per_article": 27.3,
+     "longest_article": [
+      "76",
+      179
+     ],
+     "n_parts": 7
+    },
+    "c1956": {
+     "articles": 196,
+     "article_words": 4073,
+     "preamble_words": 296,
+     "total_words": 4369,
+     "mean_words_per_article": 20.8,
+     "longest_article": [
+      "189",
+      116
+     ],
+     "n_parts": 6
+    },
+    "c1958": {
+     "articles": 73,
+     "article_words": 1551,
+     "preamble_words": 0,
+     "total_words": 1551,
+     "mean_words_per_article": 21.2,
+     "longest_article": [
+      "56",
+      61
+     ],
+     "n_parts": 6
+    },
+    "c1964": {
+     "articles": 169,
+     "article_words": 3841,
+     "preamble_words": 258,
+     "total_words": 4099,
+     "mean_words_per_article": 22.7,
+     "longest_article": [
+      "165",
+      104
+     ],
+     "n_parts": 6
+    },
+    "c1964_1969": {
+     "articles": 169,
+     "article_words": 3856,
+     "preamble_words": 258,
+     "total_words": 4114,
+     "mean_words_per_article": 22.8,
+     "longest_article": [
+      "165",
+      104
+     ],
+     "n_parts": 6
+    },
+    "c1971": {
+     "articles": 193,
+     "article_words": 5651,
+     "preamble_words": 0,
+     "total_words": 5651,
+     "mean_words_per_article": 29.3,
+     "longest_article": [
+      "127",
+      124
+     ],
+     "n_parts": 6
+    },
+    "c1980": {
+     "articles": 211,
+     "article_words": 6202,
+     "preamble_words": 0,
+     "total_words": 6202,
+     "mean_words_per_article": 29.4,
+     "longest_article": [
+      "127",
+      124
+     ],
+     "n_parts": 7
+    },
+    "c2005": {
+     "articles": 212,
+     "article_words": 6771,
+     "preamble_words": 0,
+     "total_words": 6771,
+     "mean_words_per_article": 31.9,
+     "longest_article": [
+      "76",
+      654
+     ],
+     "n_parts": 7
+    },
+    "c2007": {
+     "articles": 212,
+     "article_words": 7320,
+     "preamble_words": 0,
+     "total_words": 7320,
+     "mean_words_per_article": 34.5,
+     "longest_article": [
+      "76",
+      687
+     ],
+     "n_parts": 7
+    },
+    "c2012": {
+     "articles": 236,
+     "article_words": 9439,
+     "preamble_words": 451,
+     "total_words": 9890,
+     "mean_words_per_article": 40.0,
+     "longest_article": [
+      "127",
+      123
+     ],
+     "n_parts": 5
+    },
+    "c2014": {
+     "articles": 247,
+     "article_words": 11956,
+     "preamble_words": 795,
+     "total_words": 12751,
+     "mean_words_per_article": 48.4,
+     "longest_article": [
+      "54",
+      162
+     ],
+     "n_parts": 6
+    },
+    "c2019": {
+     "articles": 257,
+     "article_words": 12539,
+     "preamble_words": 795,
+     "total_words": 13334,
+     "mean_words_per_article": 48.8,
+     "longest_article": [
+      "54",
+      162
+     ],
+     "n_parts": 7
+    }
+   },
+   "method": "data/documents.json; order list; word count per article text and preamble.",
+   "script": "stories-01-structure.py"
+  },
+  {
+   "id": "growth_1923_2019",
+   "description": "Total words grew from c1923 to c2019",
+   "value": {
+    "c1923": 4432,
+    "c2019": 13334,
+    "ratio": 3.01
+   },
+   "method": "total_words incl. preamble",
+   "script": "stories-01-structure.py"
+  },
+  {
+   "id": "mean_article_length",
+   "description": "Mean words per article roughly doubled: 26.1 (1923) to 48.8 (2019)",
+   "value": {
+    "c1923": 26.1,
+    "c1923_1951": 26.0,
+    "c1930": 27.3,
+    "c1956": 20.8,
+    "c1958": 21.2,
+    "c1964": 22.7,
+    "c1964_1969": 22.8,
+    "c1971": 29.3,
+    "c1980": 29.4,
+    "c2005": 31.9,
+    "c2007": 34.5,
+    "c2012": 40.0,
+    "c2014": 48.4,
+    "c2019": 48.8
+   },
+   "method": "article_words/articles",
+   "script": "stories-01-structure.py"
+  },
+  {
+   "id": "longest_article_ever",
+   "description": "Art. 76 (presidential elections) as replaced in 2005 is the longest article in any text: 654 words (687 after 2007); the previous longest in 1971-1980 was 124 words",
+   "value": {
+    "c2005_76": 654,
+    "c2007_76": 687,
+    "c1980_longest": [
+     "127",
+     124
+    ]
+   },
+   "method": "max words per article",
+   "script": "stories-01-structure.py"
+  },
+  {
+   "id": "days_in_force",
+   "description": "Days each text was in force (to 2026-12-11 for c2019)",
+   "value": {
+    "c1923": 8530,
+    "c1930": 1500,
+    "c1923_1951": 421,
+    "c1956": 620,
+    "c1958": 2211,
+    "c1964": 1750,
+    "c1964_1969": 977,
+    "c1971": 3176,
+    "c1980": 9135,
+    "c2005": 670,
+    "c2007": 1419,
+    "c2012": 190,
+    "c2014": 1921,
+    "c2019": 2789
+   },
+   "method": "timeline event dates, end = next event",
+   "script": "stories-01-structure.py"
+  },
+  {
+   "id": "gaps",
+   "description": "Periods with no constitution in force (days); total and share of 1923-04-19..2026-12-11",
+   "value": {
+    "gaps": [
+     [
+      "1934-11-30",
+      "1935-12-12",
+      377
+     ],
+     [
+      "1952-12-10",
+      "1956-06-23",
+      1291
+     ],
+     [
+      "2011-02-13",
+      "2012-12-25",
+      681
+     ],
+     [
+      "2013-07-03",
+      "2014-01-18",
+      199
+     ]
+    ],
+    "total_days": 2548,
+    "span_days": 37857,
+    "share_pct": 6.7
+   },
+   "method": "timeline events with document null",
+   "script": "stories-01-structure.py"
+  },
+  {
+   "id": "amendment_size",
+   "description": "Per amendment: articles changed, words removed/added (token diff), share of base text touched",
+   "value": {
+    "1951": {
+     "articles_changed": 2,
+     "words_removed": 22,
+     "words_added": 15,
+     "base_words": 4432,
+     "pct_touched": 0.8,
+     "top": [
+      [
+       "159",
+       8,
+       11
+      ],
+      [
+       "160",
+       14,
+       4
+      ]
+     ]
+    },
+    "1969": {
+     "articles_changed": 1,
+     "words_removed": 0,
+     "words_added": 15,
+     "base_words": 3841,
+     "pct_touched": 0.4,
+     "top": [
+      [
+       "94",
+       0,
+       15
+      ]
+     ]
+    },
+    "1980": {
+     "articles_changed": 23,
+     "words_removed": 108,
+     "words_added": 659,
+     "base_words": 5651,
+     "pct_touched": 13.6,
+     "top": [
+      [
+       "5",
+       99,
+       22
+      ],
+      [
+       "195",
+       0,
+       85
+      ],
+      [
+       "203",
+       0,
+       65
+      ],
+      [
+       "205",
+       0,
+       51
+      ],
+      [
+       "194",
+       0,
+       47
+      ],
+      [
+       "204",
+       0,
+       43
+      ]
+     ]
+    },
+    "2005": {
+     "articles_changed": 2,
+     "words_removed": 63,
+     "words_added": 632,
+     "base_words": 6202,
+     "pct_touched": 11.2,
+     "top": [
+      [
+       "76",
+       63,
+       618
+      ],
+      [
+       "192-bis",
+       0,
+       14
+      ]
+     ]
+    },
+    "2007": {
+     "articles_changed": 34,
+     "words_removed": 402,
+     "words_added": 951,
+     "base_words": 6771,
+     "pct_touched": 20.0,
+     "top": [
+      [
+       "194",
+       24,
+       213
+      ],
+      [
+       "179",
+       34,
+       68
+      ],
+      [
+       "76",
+       29,
+       62
+      ],
+      [
+       "133",
+       11,
+       79
+      ],
+      [
+       "88",
+       5,
+       78
+      ],
+      [
+       "127",
+       43,
+       28
+      ]
+     ]
+    },
+    "2019": {
+     "articles_changed": 22,
+     "words_removed": 89,
+     "words_added": 672,
+     "base_words": 11956,
+     "pct_touched": 6.4,
+     "top": [
+      [
+       "185",
+       19,
+       135
+      ],
+      [
+       "249",
+       0,
+       75
+      ],
+      [
+       "251",
+       0,
+       66
+      ],
+      [
+       "250",
+       0,
+       62
+      ],
+      [
+       "193",
+       16,
+       40
+      ],
+      [
+       "254",
+       0,
+       56
+      ]
+     ]
+    }
+   },
+   "method": "difflib.SequenceMatcher over normalised token lists per article; added/removed articles count fully",
+   "script": "stories-02-amend.py"
+  },
+  {
+   "id": "term_counts",
+   "description": "Occurrences of selected terms per text (counts and per 10k words); regexes in value.terms",
+   "value": {
+    "terms": {
+     "الملك (king)": "(?:ال)?ملك(?:ه|ا)?(?![ء-ي])",
+     "رئيس الجمهورية (president)": "رييس الجمهوريه",
+     "مجلس الشعب/النواب/الامة (lower house)": "مجلس (?:الشعب|النواب|الامه)",
+     "الشريعة (sharia)": "الشريعه",
+     "الاسلام (Islam)": "الاسلام",
+     "اشتراكي (socialism)": "اشتراكي",
+     "القوات المسلحة (armed forces)": "القوات المسلحه|الجيش|القوه المسلحه",
+     "المراة (woman)": "المراه|النساء|المواطنات",
+     "الشورى/الشيوخ (upper house)": "الشوري|مجلس الشيوخ",
+     "الارهاب (terrorism)": "ارهاب",
+     "الطوارئ (emergency)": "الطوارئ|الطواري",
+     "الحرية (freedom)": "حري(?:ه|ات)",
+     "حق (right)": "(?<![ء-ي])(?:ال|و|ل|ب|ف)?حق(?:وق)?(?![ء-ي])",
+     "القانون (the law)": "القانون",
+     "العمال والفلاحين (workers & peasants)": "العمال والفلاحين",
+     "العروبة/الامة العربية (Arab nation)": "الامه العربيه|العروبه|القوميه العربيه",
+     "السودان (Sudan)": "السودان",
+     "سوريا/الاقليم (Syria/region)": "سوريا|الاقليم",
+     "البيئة (environment)": "البييه",
+     "النيل (Nile)": "النيل",
+     "الشباب (youth)": "الشباب",
+     "الثورة (revolution)": "الثوره",
+     "الديمقراطية (democracy)": "الديمقراطي|الديموقراطي",
+     "القطاع العام (public sector)": "القطاع العام",
+     "الضرائب (taxes)": "ضريب|الضراي",
+     "الاستفتاء (referendum)": "استفتاء|الاستفتا",
+     "الكرامة (dignity)": "كرام",
+     "التعذيب (torture)": "تعذيب",
+     "المساواة (equality)": "مساو|متساو"
+    },
+    "counts": {
+     "الملك (king)": {
+      "c1923": {
+       "count": 55,
+       "per10k": 124.1
+      },
+      "c1930": {
+       "count": 57,
+       "per10k": 133.8
+      },
+      "c1956": {
+       "count": 4,
+       "per10k": 9.2
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 2,
+       "per10k": 4.9
+      },
+      "c1971": {
+       "count": 1,
+       "per10k": 1.8
+      },
+      "c1980": {
+       "count": 1,
+       "per10k": 1.6
+      },
+      "c2007": {
+       "count": 1,
+       "per10k": 1.4
+      },
+      "c2012": {
+       "count": 3,
+       "per10k": 3.0
+      },
+      "c2014": {
+       "count": 4,
+       "per10k": 3.1
+      },
+      "c2019": {
+       "count": 4,
+       "per10k": 3.0
+      }
+     },
+     "رئيس الجمهورية (president)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 39,
+       "per10k": 89.3
+      },
+      "c1958": {
+       "count": 25,
+       "per10k": 161.2
+      },
+      "c1964": {
+       "count": 50,
+       "per10k": 122.0
+      },
+      "c1971": {
+       "count": 70,
+       "per10k": 123.9
+      },
+      "c1980": {
+       "count": 77,
+       "per10k": 124.2
+      },
+      "c2007": {
+       "count": 85,
+       "per10k": 116.1
+      },
+      "c2012": {
+       "count": 65,
+       "per10k": 65.7
+      },
+      "c2014": {
+       "count": 76,
+       "per10k": 59.6
+      },
+      "c2019": {
+       "count": 94,
+       "per10k": 70.5
+      }
+     },
+     "مجلس الشعب/النواب/الامة (lower house)": {
+      "c1923": {
+       "count": 23,
+       "per10k": 51.9
+      },
+      "c1930": {
+       "count": 20,
+       "per10k": 46.9
+      },
+      "c1956": {
+       "count": 79,
+       "per10k": 180.8
+      },
+      "c1958": {
+       "count": 35,
+       "per10k": 225.7
+      },
+      "c1964": {
+       "count": 80,
+       "per10k": 195.2
+      },
+      "c1971": {
+       "count": 77,
+       "per10k": 136.3
+      },
+      "c1980": {
+       "count": 80,
+       "per10k": 129.0
+      },
+      "c2007": {
+       "count": 84,
+       "per10k": 114.8
+      },
+      "c2012": {
+       "count": 68,
+       "per10k": 68.8
+      },
+      "c2014": {
+       "count": 90,
+       "per10k": 70.6
+      },
+      "c2019": {
+       "count": 94,
+       "per10k": 70.5
+      }
+     },
+     "الشريعة (sharia)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 2,
+       "per10k": 3.5
+      },
+      "c1980": {
+       "count": 2,
+       "per10k": 3.2
+      },
+      "c2007": {
+       "count": 2,
+       "per10k": 2.7
+      },
+      "c2012": {
+       "count": 4,
+       "per10k": 4.0
+      },
+      "c2014": {
+       "count": 2,
+       "per10k": 1.6
+      },
+      "c2019": {
+       "count": 2,
+       "per10k": 1.5
+      }
+     },
+     "الاسلام (Islam)": {
+      "c1923": {
+       "count": 1,
+       "per10k": 2.3
+      },
+      "c1930": {
+       "count": 1,
+       "per10k": 2.3
+      },
+      "c1956": {
+       "count": 1,
+       "per10k": 2.3
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 1,
+       "per10k": 2.4
+      },
+      "c1971": {
+       "count": 3,
+       "per10k": 5.3
+      },
+      "c1980": {
+       "count": 3,
+       "per10k": 4.8
+      },
+      "c2007": {
+       "count": 3,
+       "per10k": 4.1
+      },
+      "c2012": {
+       "count": 8,
+       "per10k": 8.1
+      },
+      "c2014": {
+       "count": 8,
+       "per10k": 6.3
+      },
+      "c2019": {
+       "count": 8,
+       "per10k": 6.0
+      }
+     },
+     "اشتراكي (socialism)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 9,
+       "per10k": 22.0
+      },
+      "c1971": {
+       "count": 16,
+       "per10k": 28.3
+      },
+      "c1980": {
+       "count": 14,
+       "per10k": 22.6
+      },
+      "c2007": {
+       "count": 1,
+       "per10k": 1.4
+      },
+      "c2012": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2014": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2019": {
+       "count": 0,
+       "per10k": 0.0
+      }
+     },
+     "القوات المسلحة (armed forces)": {
+      "c1923": {
+       "count": 2,
+       "per10k": 4.5
+      },
+      "c1930": {
+       "count": 2,
+       "per10k": 4.7
+      },
+      "c1956": {
+       "count": 3,
+       "per10k": 6.9
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 3,
+       "per10k": 7.3
+      },
+      "c1971": {
+       "count": 2,
+       "per10k": 3.5
+      },
+      "c1980": {
+       "count": 2,
+       "per10k": 3.2
+      },
+      "c2007": {
+       "count": 2,
+       "per10k": 2.7
+      },
+      "c2012": {
+       "count": 11,
+       "per10k": 11.1
+      },
+      "c2014": {
+       "count": 10,
+       "per10k": 7.8
+      },
+      "c2019": {
+       "count": 10,
+       "per10k": 7.5
+      }
+     },
+     "المراة (woman)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 1,
+       "per10k": 1.8
+      },
+      "c1980": {
+       "count": 1,
+       "per10k": 1.6
+      },
+      "c2007": {
+       "count": 2,
+       "per10k": 2.7
+      },
+      "c2012": {
+       "count": 3,
+       "per10k": 3.0
+      },
+      "c2014": {
+       "count": 7,
+       "per10k": 5.5
+      },
+      "c2019": {
+       "count": 7,
+       "per10k": 5.2
+      }
+     },
+     "الشورى/الشيوخ (upper house)": {
+      "c1923": {
+       "count": 19,
+       "per10k": 42.9
+      },
+      "c1930": {
+       "count": 14,
+       "per10k": 32.9
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1980": {
+       "count": 16,
+       "per10k": 25.8
+      },
+      "c2007": {
+       "count": 27,
+       "per10k": 36.9
+      },
+      "c2012": {
+       "count": 42,
+       "per10k": 42.5
+      },
+      "c2014": {
+       "count": 2,
+       "per10k": 1.6
+      },
+      "c2019": {
+       "count": 13,
+       "per10k": 9.7
+      }
+     },
+     "الارهاب (terrorism)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1980": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2007": {
+       "count": 2,
+       "per10k": 2.7
+      },
+      "c2012": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2014": {
+       "count": 2,
+       "per10k": 1.6
+      },
+      "c2019": {
+       "count": 2,
+       "per10k": 1.5
+      }
+     },
+     "الطوارئ (emergency)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 1,
+       "per10k": 2.3
+      },
+      "c1958": {
+       "count": 1,
+       "per10k": 6.4
+      },
+      "c1964": {
+       "count": 1,
+       "per10k": 2.4
+      },
+      "c1971": {
+       "count": 3,
+       "per10k": 5.3
+      },
+      "c1980": {
+       "count": 3,
+       "per10k": 4.8
+      },
+      "c2007": {
+       "count": 3,
+       "per10k": 4.1
+      },
+      "c2012": {
+       "count": 4,
+       "per10k": 4.0
+      },
+      "c2014": {
+       "count": 4,
+       "per10k": 3.1
+      },
+      "c2019": {
+       "count": 4,
+       "per10k": 3.0
+      }
+     },
+     "الحرية (freedom)": {
+      "c1923": {
+       "count": 8,
+       "per10k": 18.1
+      },
+      "c1930": {
+       "count": 8,
+       "per10k": 18.8
+      },
+      "c1956": {
+       "count": 8,
+       "per10k": 18.3
+      },
+      "c1958": {
+       "count": 1,
+       "per10k": 6.4
+      },
+      "c1964": {
+       "count": 5,
+       "per10k": 12.2
+      },
+      "c1971": {
+       "count": 10,
+       "per10k": 17.7
+      },
+      "c1980": {
+       "count": 16,
+       "per10k": 25.8
+      },
+      "c2007": {
+       "count": 17,
+       "per10k": 23.2
+      },
+      "c2012": {
+       "count": 32,
+       "per10k": 32.4
+      },
+      "c2014": {
+       "count": 35,
+       "per10k": 27.4
+      },
+      "c2019": {
+       "count": 37,
+       "per10k": 27.7
+      }
+     },
+     "حق (right)": {
+      "c1923": {
+       "count": 27,
+       "per10k": 60.9
+      },
+      "c1930": {
+       "count": 19,
+       "per10k": 44.6
+      },
+      "c1956": {
+       "count": 19,
+       "per10k": 43.5
+      },
+      "c1958": {
+       "count": 6,
+       "per10k": 38.7
+      },
+      "c1964": {
+       "count": 20,
+       "per10k": 48.8
+      },
+      "c1971": {
+       "count": 35,
+       "per10k": 61.9
+      },
+      "c1980": {
+       "count": 37,
+       "per10k": 59.7
+      },
+      "c2007": {
+       "count": 40,
+       "per10k": 54.6
+      },
+      "c2012": {
+       "count": 64,
+       "per10k": 64.7
+      },
+      "c2014": {
+       "count": 97,
+       "per10k": 76.1
+      },
+      "c2019": {
+       "count": 99,
+       "per10k": 74.2
+      }
+     },
+     "القانون (the law)": {
+      "c1923": {
+       "count": 52,
+       "per10k": 117.3
+      },
+      "c1930": {
+       "count": 53,
+       "per10k": 124.4
+      },
+      "c1956": {
+       "count": 82,
+       "per10k": 187.7
+      },
+      "c1958": {
+       "count": 27,
+       "per10k": 174.1
+      },
+      "c1964": {
+       "count": 63,
+       "per10k": 153.7
+      },
+      "c1971": {
+       "count": 89,
+       "per10k": 157.5
+      },
+      "c1980": {
+       "count": 100,
+       "per10k": 161.2
+      },
+      "c2007": {
+       "count": 113,
+       "per10k": 154.4
+      },
+      "c2012": {
+       "count": 134,
+       "per10k": 135.5
+      },
+      "c2014": {
+       "count": 171,
+       "per10k": 134.1
+      },
+      "c2019": {
+       "count": 177,
+       "per10k": 132.7
+      }
+     },
+     "العمال والفلاحين (workers & peasants)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 1,
+       "per10k": 2.4
+      },
+      "c1971": {
+       "count": 2,
+       "per10k": 3.5
+      },
+      "c1980": {
+       "count": 3,
+       "per10k": 4.8
+      },
+      "c2007": {
+       "count": 3,
+       "per10k": 4.1
+      },
+      "c2012": {
+       "count": 1,
+       "per10k": 1.0
+      },
+      "c2014": {
+       "count": 2,
+       "per10k": 1.6
+      },
+      "c2019": {
+       "count": 2,
+       "per10k": 1.5
+      }
+     },
+     "العروبة/الامة العربية (Arab nation)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 2,
+       "per10k": 4.6
+      },
+      "c1958": {
+       "count": 1,
+       "per10k": 6.4
+      },
+      "c1964": {
+       "count": 1,
+       "per10k": 2.4
+      },
+      "c1971": {
+       "count": 1,
+       "per10k": 1.8
+      },
+      "c1980": {
+       "count": 1,
+       "per10k": 1.6
+      },
+      "c2007": {
+       "count": 1,
+       "per10k": 1.4
+      },
+      "c2012": {
+       "count": 1,
+       "per10k": 1.0
+      },
+      "c2014": {
+       "count": 1,
+       "per10k": 0.8
+      },
+      "c2019": {
+       "count": 1,
+       "per10k": 0.7
+      }
+     },
+     "السودان (Sudan)": {
+      "c1923": {
+       "count": 1,
+       "per10k": 2.3
+      },
+      "c1930": {
+       "count": 1,
+       "per10k": 2.3
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1980": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2007": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2012": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2014": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2019": {
+       "count": 0,
+       "per10k": 0.0
+      }
+     },
+     "سوريا/الاقليم (Syria/region)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 1,
+       "per10k": 2.3
+      },
+      "c1958": {
+       "count": 10,
+       "per10k": 64.5
+      },
+      "c1964": {
+       "count": 1,
+       "per10k": 2.4
+      },
+      "c1971": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1980": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2007": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2012": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2014": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2019": {
+       "count": 0,
+       "per10k": 0.0
+      }
+     },
+     "البيئة (environment)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1980": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2007": {
+       "count": 2,
+       "per10k": 2.7
+      },
+      "c2012": {
+       "count": 2,
+       "per10k": 2.0
+      },
+      "c2014": {
+       "count": 2,
+       "per10k": 1.6
+      },
+      "c2019": {
+       "count": 2,
+       "per10k": 1.5
+      }
+     },
+     "النيل (Nile)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1980": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2007": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2012": {
+       "count": 4,
+       "per10k": 4.0
+      },
+      "c2014": {
+       "count": 5,
+       "per10k": 3.9
+      },
+      "c2019": {
+       "count": 5,
+       "per10k": 3.7
+      }
+     },
+     "الشباب (youth)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 2,
+       "per10k": 4.6
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 2,
+       "per10k": 4.9
+      },
+      "c1971": {
+       "count": 1,
+       "per10k": 1.8
+      },
+      "c1980": {
+       "count": 1,
+       "per10k": 1.6
+      },
+      "c2007": {
+       "count": 1,
+       "per10k": 1.4
+      },
+      "c2012": {
+       "count": 1,
+       "per10k": 1.0
+      },
+      "c2014": {
+       "count": 2,
+       "per10k": 1.6
+      },
+      "c2019": {
+       "count": 2,
+       "per10k": 1.5
+      }
+     },
+     "الثورة (revolution)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 3,
+       "per10k": 6.9
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 2,
+       "per10k": 4.9
+      },
+      "c1971": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1980": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2007": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2012": {
+       "count": 1,
+       "per10k": 1.0
+      },
+      "c2014": {
+       "count": 5,
+       "per10k": 3.9
+      },
+      "c2019": {
+       "count": 5,
+       "per10k": 3.7
+      }
+     },
+     "الديمقراطية (democracy)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 2,
+       "per10k": 4.9
+      },
+      "c1971": {
+       "count": 3,
+       "per10k": 5.3
+      },
+      "c1980": {
+       "count": 2,
+       "per10k": 3.2
+      },
+      "c2007": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2012": {
+       "count": 1,
+       "per10k": 1.0
+      },
+      "c2014": {
+       "count": 3,
+       "per10k": 2.4
+      },
+      "c2019": {
+       "count": 6,
+       "per10k": 4.5
+      }
+     },
+     "القطاع العام (public sector)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 3,
+       "per10k": 5.3
+      },
+      "c1980": {
+       "count": 3,
+       "per10k": 4.8
+      },
+      "c2007": {
+       "count": 2,
+       "per10k": 2.7
+      },
+      "c2012": {
+       "count": 1,
+       "per10k": 1.0
+      },
+      "c2014": {
+       "count": 5,
+       "per10k": 3.9
+      },
+      "c2019": {
+       "count": 5,
+       "per10k": 3.7
+      }
+     },
+     "الضرائب (taxes)": {
+      "c1923": {
+       "count": 5,
+       "per10k": 11.3
+      },
+      "c1930": {
+       "count": 3,
+       "per10k": 7.0
+      },
+      "c1956": {
+       "count": 6,
+       "per10k": 13.7
+      },
+      "c1958": {
+       "count": 3,
+       "per10k": 19.3
+      },
+      "c1964": {
+       "count": 3,
+       "per10k": 7.3
+      },
+      "c1971": {
+       "count": 4,
+       "per10k": 7.1
+      },
+      "c1980": {
+       "count": 4,
+       "per10k": 6.4
+      },
+      "c2007": {
+       "count": 4,
+       "per10k": 5.5
+      },
+      "c2012": {
+       "count": 5,
+       "per10k": 5.1
+      },
+      "c2014": {
+       "count": 14,
+       "per10k": 11.0
+      },
+      "c2019": {
+       "count": 14,
+       "per10k": 10.5
+      }
+     },
+     "الاستفتاء (referendum)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 8,
+       "per10k": 18.3
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 4,
+       "per10k": 9.8
+      },
+      "c1971": {
+       "count": 12,
+       "per10k": 21.2
+      },
+      "c1980": {
+       "count": 12,
+       "per10k": 19.3
+      },
+      "c2007": {
+       "count": 6,
+       "per10k": 8.2
+      },
+      "c2012": {
+       "count": 20,
+       "per10k": 20.2
+      },
+      "c2014": {
+       "count": 21,
+       "per10k": 16.5
+      },
+      "c2019": {
+       "count": 21,
+       "per10k": 15.7
+      }
+     },
+     "الكرامة (dignity)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 2,
+       "per10k": 4.6
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 1,
+       "per10k": 1.8
+      },
+      "c1980": {
+       "count": 1,
+       "per10k": 1.6
+      },
+      "c2007": {
+       "count": 1,
+       "per10k": 1.4
+      },
+      "c2012": {
+       "count": 9,
+       "per10k": 9.1
+      },
+      "c2014": {
+       "count": 6,
+       "per10k": 4.7
+      },
+      "c2019": {
+       "count": 6,
+       "per10k": 4.5
+      }
+     },
+     "التعذيب (torture)": {
+      "c1923": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1930": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1956": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1958": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1964": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1971": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c1980": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2007": {
+       "count": 0,
+       "per10k": 0.0
+      },
+      "c2012": {
+       "count": 1,
+       "per10k": 1.0
+      },
+      "c2014": {
+       "count": 2,
+       "per10k": 1.6
+      },
+      "c2019": {
+       "count": 2,
+       "per10k": 1.5
+      }
+     },
+     "المساواة (equality)": {
+      "c1923": {
+       "count": 5,
+       "per10k": 11.3
+      },
+      "c1930": {
+       "count": 3,
+       "per10k": 7.0
+      },
+      "c1956": {
+       "count": 2,
+       "per10k": 4.6
+      },
+      "c1958": {
+       "count": 1,
+       "per10k": 6.4
+      },
+      "c1964": {
+       "count": 1,
+       "per10k": 2.4
+      },
+      "c1971": {
+       "count": 2,
+       "per10k": 3.5
+      },
+      "c1980": {
+       "count": 2,
+       "per10k": 3.2
+      },
+      "c2007": {
+       "count": 2,
+       "per10k": 2.7
+      },
+      "c2012": {
+       "count": 6,
+       "per10k": 6.1
+      },
+      "c2014": {
+       "count": 10,
+       "per10k": 7.8
+      },
+      "c2019": {
+       "count": 10,
+       "per10k": 7.5
+      }
+     }
+    }
+   },
+   "method": "regex over normalised full text incl. preamble; counts are matches, not articles. Regexes are crude (no morphological analysis).",
+   "script": "stories-03-terms.py"
+  },
+  {
+   "id": "king_refined",
+   "description": "الملك as a standalone word (with و/ف/ل proclitics) — 49 in 1923, 1 in 1956, 0 in 2014; the raw count in term_counts also catches ملك = property",
+   "value": {
+    "c1923": 49,
+    "c1956": 1,
+    "c2014": 0
+   },
+   "method": "regex (?<!letter)[وفل]?(?:ال|لل)ملك(?!letter)",
+   "script": "stories-04-probe.py"
+  },
+  {
+   "id": "presidential_term",
+   "description": "Presidential term and limits by text",
+   "value": {
+    "c1956": "6 years (art. 122); no re-election limit found",
+    "c1958": "no term article found",
+    "c1964": "6 years (art. 103); no limit found",
+    "c1971": "6 years, may be re-elected for one further consecutive term (art. 77)",
+    "c1980": "6 years, re-election \"for other terms\" (لمدد أخرى) — limit removed (art. 77)",
+    "c2012": "4 years, one re-election (art. 133)",
+    "c2014": "4 years, one re-election (art. 140)",
+    "c2019": "6 years, no more than two consecutive terms (art. 140); transitional art. 241 bis: current term ends six years from the 2018 election and he may be re-elected once more"
+   },
+   "method": "regex search for مدة الرياسة/الرئاسة and سنوات near رئيس الجمهورية; texts read",
+   "script": "stories-04-probe.py, stories-07-topics.py"
+  },
+  {
+   "id": "islam_article_migration",
+   "description": "\"Islam is the religion of the state\" moves: art. 149 (1923) → 138 (1930) → 3 (1956) → absent (1958) → 5 (1964) → 2 (1971 onward); sharia added as \"a principal source\" in 1971, \"the principal source\" in 1980",
+   "value": {
+    "c1923": [
+     "149"
+    ],
+    "c1930": [
+     "138"
+    ],
+    "c1956": [
+     "3"
+    ],
+    "c1958": [],
+    "c1964": [
+     "5"
+    ],
+    "c1971": [
+     "2"
+    ],
+    "c2012": [
+     "2"
+    ],
+    "c2014": [
+     "2"
+    ]
+   },
+   "method": "substring الاسلام دين الدوله in normalised article text",
+   "script": "stories-09-misc.py, stories-04-probe.py"
+  },
+  {
+   "id": "lineage_adjacent",
+   "description": "For each article of a new constitution, best token-similarity match in the predecessor: >=0.8 near-verbatim, 0.5-0.8 adapted, <0.5 new",
+   "value": {
+    "c1923->c1930": {
+     "near_verbatim_ge80": 118,
+     "adapted_50_80": 17,
+     "new_lt50": 21,
+     "n": 156,
+     "renumbered_verbatim": 46
+    },
+    "c1923_1951->c1956": {
+     "near_verbatim_ge80": 7,
+     "adapted_50_80": 19,
+     "new_lt50": 170,
+     "n": 196,
+     "renumbered_verbatim": 1
+    },
+    "c1956->c1958": {
+     "near_verbatim_ge80": 50,
+     "adapted_50_80": 9,
+     "new_lt50": 14,
+     "n": 73,
+     "renumbered_verbatim": 27
+    },
+    "c1958->c1964": {
+     "near_verbatim_ge80": 45,
+     "adapted_50_80": 10,
+     "new_lt50": 114,
+     "n": 169,
+     "renumbered_verbatim": 23
+    },
+    "c1964_1969->c1971": {
+     "near_verbatim_ge80": 42,
+     "adapted_50_80": 46,
+     "new_lt50": 105,
+     "n": 193,
+     "renumbered_verbatim": 9
+    },
+    "c2007->c2012": {
+     "near_verbatim_ge80": 15,
+     "adapted_50_80": 46,
+     "new_lt50": 175,
+     "n": 236,
+     "renumbered_verbatim": 2
+    },
+    "c2012->c2014": {
+     "near_verbatim_ge80": 58,
+     "adapted_50_80": 74,
+     "new_lt50": 115,
+     "n": 247,
+     "renumbered_verbatim": 12
+    },
+    "c2007->c2014": {
+     "near_verbatim_ge80": 15,
+     "adapted_50_80": 44,
+     "new_lt50": 188,
+     "n": 247,
+     "renumbered_verbatim": 3
+    }
+   },
+   "method": "Jaccard prefilter (top 12) then SequenceMatcher.ratio on token lists",
+   "script": "stories-05-lineage.py"
+  },
+  {
+   "id": "survival_1923",
+   "description": "How many of the 244 sentences (>=6 words) of 1923 survive at >=0.8 similarity in each later original text",
+   "value": {
+    "c1930": 132,
+    "c1956": 10,
+    "c1958": 1,
+    "c1964": 8,
+    "c1971": 1,
+    "c2007": 1,
+    "c2012": 1,
+    "c2014": 0,
+    "c2019": 1
+   },
+   "method": "sentences split on . newline ؛ :; Jaccard prefilter top 8, SequenceMatcher.ratio",
+   "script": "stories-09-misc.py"
+  },
+  {
+   "id": "closest_1923_sentence_in_2019",
+   "description": "Closest 1923 sentence in 2019: \"لا يجوز الجمع بين عضوية مجلس الشيوخ ومجلس النواب\" (1923 art. 92 → 2019 art. 252, 0.842), returning with the Senate",
+   "value": [
+    [
+     0.842,
+     "92",
+     "لا يجوز الجمع بين عضوية مجلس الشيوخ ومجلس النواب",
+     "252",
+     "لا يجوز الجمع بين عضوية مجلس الشيوخ وعضوية مجلس النواب"
+    ],
+    [
+     0.773,
+     "100",
+     "في غير الأحوال المشترط فيها أغلبية خاصة تصدر القرارات بالأغلبية المطلقة وعند تساوى الآراء يكون الأمر الذى حصلت المداولة بشأنه مرفوضا",
+     "121",
+     "وفى غير الأحوال المشترط فيها أغلبية خاصة، تصدر القرارات بالأغلبية المطلقة للحاضرين، وعند تساوى الآراء، يعتبر الأمر الذى جرت المداولة فى شأنه مرفوضًا"
+    ],
+    [
+     0.7,
+     "149",
+     "الإسلام دين الدولة واللغة العربية لغتها الرسمية",
+     "2",
+     "الإسلام دين الدولة، واللغة العربية لغتها الرسمية، ومبادئ الشريعة الإسلامية المصدر الرئيسى للتشريع"
+    ],
+    [
+     0.625,
+     "106",
+     "كل مشروع قانون اقترحه أحد الأعضاء ورفضه البرلمان لا يجوز تقديمه ثانية في دور الانعقاد نفسه",
+     "122",
+     "وكل مشروع قانون أو اقتراح بقانون رفضه المجلس، لا يجوز تقديمه ثانية فى دور الانعقاد نفسه"
+    ],
+    [
+     0.579,
+     "129",
+     "جلسات المحاكم علنية إلا إذا أمرت المحكمة بجعلها سرية مراعاة للنظام العام أو للمحافظة على الآداب",
+     "187",
+     "جلسات المحاكم علنية، إلا إذا قررت المحكمة سريتها مراعاة للنظام العام، أو الآداب، وفى جميع الأحوال يكون النطق بالحكم فى جلسة علنية"
+    ],
+    [
+     0.533,
+     "134",
+     "لا يجوز إنشاء ضريبة ولا تعديلها أو إلغاؤها إلا بقانون ولا يجوز تكليف الأهالي بتأدية شيء من الأموال أو الرسوم إلا في حدود القانون",
+     "38",
+     "لا يكون إنشاء الضرائب العامة، أو تعديلها، أو إلغاؤها، إلا بقانون، ولا يجوز الاعفاء منها إلا فى الأحوال المبينة فى القانون"
+    ]
+   ],
+   "method": "as above, against c2019",
+   "script": "stories-05-lineage.py"
+  },
+  {
+   "id": "topic_share",
+   "description": "Share of article words by structural part, crumb-based categories (executive = head of state + government + local administration)",
+   "value": {
+    "c1923": {
+     "legislature": 34.6,
+     "executive": 28.2,
+     "general_transitional": 18.4,
+     "rights": 8.8,
+     "finance": 6.8,
+     "judiciary": 2.2,
+     "security": 0.6,
+     "state_society": 0.5
+    },
+    "c1930": {
+     "executive": 32.9,
+     "legislature": 27.8,
+     "general_transitional": 19.1,
+     "rights": 9.0,
+     "finance": 7.7,
+     "judiciary": 2.3,
+     "security": 0.6,
+     "state_society": 0.5
+    },
+    "c1956": {
+     "executive": 32.3,
+     "legislature": 31.3,
+     "rights": 12.3,
+     "general_transitional": 10.5,
+     "state_society": 8.9,
+     "security": 2.4,
+     "judiciary": 2.3
+    },
+    "c1958": {
+     "legislature": 42.6,
+     "executive": 26.3,
+     "general_transitional": 17.2,
+     "state_society": 6.0,
+     "rights": 4.4,
+     "judiciary": 3.5
+    },
+    "c1964": {
+     "executive": 35.9,
+     "legislature": 33.9,
+     "state_society": 10.2,
+     "rights": 8.5,
+     "general_transitional": 7.1,
+     "judiciary": 2.6,
+     "security": 1.8
+    },
+    "c1971": {
+     "legislature": 32.3,
+     "executive": 25.3,
+     "state_society": 15.6,
+     "rights": 14.8,
+     "judiciary": 5.3,
+     "general_transitional": 4.7,
+     "security": 2.1
+    },
+    "c2007": {
+     "legislature": 35.4,
+     "executive": 29.8,
+     "rights": 12.0,
+     "state_society": 10.8,
+     "general_transitional": 3.8,
+     "judiciary": 3.5,
+     "security": 2.6,
+     "independent_bodies": 2.2
+    },
+    "c2012": {
+     "legislature": 23.3,
+     "executive": 21.1,
+     "rights": 19.6,
+     "general_transitional": 9.3,
+     "state_society": 9.0,
+     "independent_bodies": 7.1,
+     "judiciary": 6.3,
+     "security": 4.2
+    },
+    "c2014": {
+     "executive": 20.9,
+     "rights": 19.3,
+     "state_society": 18.4,
+     "legislature": 15.5,
+     "general_transitional": 9.2,
+     "independent_bodies": 7.2,
+     "judiciary": 6.2,
+     "security": 3.2
+    },
+    "c2019": {
+     "executive": 20.6,
+     "rights": 18.4,
+     "state_society": 17.6,
+     "legislature": 17.4,
+     "general_transitional": 9.8,
+     "independent_bodies": 6.9,
+     "judiciary": 6.1,
+     "security": 3.2
+    }
+   },
+   "method": "category from deepest matching crumb segment by keyword rules (in stories-09-misc.py). Crumb-dependent: inherits crumb errors (see c1930 note).",
+   "script": "stories-09-misc.py"
+  },
+  {
+   "id": "power_proxies",
+   "description": "Grants to head of state (للملك / لرئيس الجمهورية), articles naming head of state, articles naming parliament, and \"by law\" delegation phrases per article",
+   "value": {
+    "c1923": {
+     "grants_to_head_of_state": 9,
+     "articles_naming_head_of_state": 39,
+     "articles_naming_parliament": 79,
+     "n": 170,
+     "by_law_phrases": 31,
+     "by_law_per_article": 0.18
+    },
+    "c1930": {
+     "grants_to_head_of_state": 8,
+     "articles_naming_head_of_state": 41,
+     "articles_naming_parliament": 67,
+     "n": 156,
+     "by_law_phrases": 33,
+     "by_law_per_article": 0.21
+    },
+    "c1956": {
+     "grants_to_head_of_state": 10,
+     "articles_naming_head_of_state": 37,
+     "articles_naming_parliament": 64,
+     "n": 196,
+     "by_law_phrases": 63,
+     "by_law_per_article": 0.32
+    },
+    "c1958": {
+     "grants_to_head_of_state": 8,
+     "articles_naming_head_of_state": 22,
+     "articles_naming_parliament": 29,
+     "n": 73,
+     "by_law_phrases": 17,
+     "by_law_per_article": 0.23
+    },
+    "c1964": {
+     "grants_to_head_of_state": 15,
+     "articles_naming_head_of_state": 38,
+     "articles_naming_parliament": 61,
+     "n": 169,
+     "by_law_phrases": 44,
+     "by_law_per_article": 0.26
+    },
+    "c1971": {
+     "grants_to_head_of_state": 18,
+     "articles_naming_head_of_state": 49,
+     "articles_naming_parliament": 55,
+     "n": 193,
+     "by_law_phrases": 71,
+     "by_law_per_article": 0.37
+    },
+    "c1980": {
+     "grants_to_head_of_state": 20,
+     "articles_naming_head_of_state": 53,
+     "articles_naming_parliament": 67,
+     "n": 211,
+     "by_law_phrases": 78,
+     "by_law_per_article": 0.37
+    },
+    "c2007": {
+     "grants_to_head_of_state": 23,
+     "articles_naming_head_of_state": 56,
+     "articles_naming_parliament": 68,
+     "n": 212,
+     "by_law_phrases": 90,
+     "by_law_per_article": 0.42
+    },
+    "c2012": {
+     "grants_to_head_of_state": 12,
+     "articles_naming_head_of_state": 46,
+     "articles_naming_parliament": 59,
+     "n": 236,
+     "by_law_phrases": 115,
+     "by_law_per_article": 0.49
+    },
+    "c2014": {
+     "grants_to_head_of_state": 20,
+     "articles_naming_head_of_state": 44,
+     "articles_naming_parliament": 64,
+     "n": 247,
+     "by_law_phrases": 157,
+     "by_law_per_article": 0.64
+    },
+    "c2019": {
+     "grants_to_head_of_state": 23,
+     "articles_naming_head_of_state": 48,
+     "articles_naming_parliament": 72,
+     "n": 257,
+     "by_law_phrases": 162,
+     "by_law_per_article": 0.63
+    }
+   },
+   "method": "regex counts over normalised article text; proxies only, not a legal analysis",
+   "script": "stories-07-topics.py"
+  },
+  {
+   "id": "by_law_delegation",
+   "description": "\"By law\" delegation phrases (ينظمه القانون, وفقا للقانون, بقانون …) per article rose from 0.18 (1923) to 0.64 (2014)",
+   "value": {
+    "c1923": 0.18,
+    "c1930": 0.21,
+    "c1956": 0.32,
+    "c1958": 0.23,
+    "c1964": 0.26,
+    "c1971": 0.37,
+    "c1980": 0.37,
+    "c2007": 0.42,
+    "c2012": 0.49,
+    "c2014": 0.64,
+    "c2019": 0.63
+   },
+   "method": "see power_proxies",
+   "script": "stories-07-topics.py"
+  },
+  {
+   "id": "per_file_history",
+   "description": "Distinct texts held by each constitution/art-N.md file across the 18 in-force states; art-001 held 10 distinct texts; mean 5.82 over 258 file numbers; 73 numbers exist in all 8 original constitutions",
+   "value": {
+    "top": [
+     [
+      "1",
+      10
+     ],
+     [
+      "4",
+      9
+     ],
+     [
+      "5",
+      9
+     ],
+     [
+      "30",
+      9
+     ],
+     [
+      "33",
+      9
+     ],
+     [
+      "37",
+      9
+     ],
+     [
+      "56",
+      9
+     ],
+     [
+      "59",
+      9
+     ],
+     [
+      "62",
+      9
+     ],
+     [
+      "73",
+      9
+     ]
+    ],
+    "mean": 5.82,
+    "numbers": 258,
+    "in_all_8": 73
+   },
+   "method": "normalised text per event, set size",
+   "script": "stories-09-misc.py"
+  },
+  {
+   "id": "provenance_words",
+   "description": "Words per in-force text by source type (Wikisource vs AI transcription of scans)",
+   "value": {
+    "c1923": {
+     "Wikisource": 4432
+    },
+    "c1923_1951": {
+     "Wikisource": 4399,
+     "AI transcription of scan": 26
+    },
+    "c1930": {
+     "Wikisource": 3533,
+     "AI transcription of scan": 727
+    },
+    "c1956": {
+     "AI transcription of scan": 4073
+    },
+    "c1958": {
+     "Wikisource": 1551
+    },
+    "c1964": {
+     "AI transcription of scan": 3841
+    },
+    "c1964_1969": {
+     "AI transcription of scan": 3856
+    },
+    "c1971": {
+     "AI transcription of scan": 1297,
+     "Wikisource": 4354
+    },
+    "c1980": {
+     "AI transcription of scan": 1381,
+     "Wikisource": 4821
+    },
+    "c2005": {
+     "AI transcription of scan": 1936,
+     "Wikisource": 4835
+    },
+    "c2007": {
+     "Wikisource": 7320
+    },
+    "c2012": {
+     "Wikisource": 9439
+    },
+    "c2014": {
+     "Wikisource": 11956
+    },
+    "c2019": {
+     "Wikisource": 12539
+    }
+   },
+   "method": "documents.json provenance per article",
+   "script": "stories-09-misc.py"
+  },
+  {
+   "id": "crosscheck_summary",
+   "description": "Transcription-vs-OCR agreement: only c1923, c1930, c1956, c1964 are cross-checked; the 1971/1980/2005 scan transcriptions are not",
+   "value": {
+    "c1923": {
+     "against": "ocr_1923",
+     "articles": 170,
+     "median": 0.995,
+     "flagged": 14,
+     "worst": {
+      "article": "77",
+      "similarity": 0.324,
+      "ocr_article": "76"
+     }
+    },
+    "c1930": {
+     "against": "ocr_1930",
+     "articles": 156,
+     "median": 0.994,
+     "flagged": 10,
+     "worst": {
+      "article": "156",
+      "similarity": 0.239,
+      "ocr_article": "156"
+     }
+    },
+    "c1956": {
+     "against": "ocr_1956",
+     "articles": 196,
+     "median": 1.0,
+     "flagged": 5,
+     "worst": {
+      "article": "40",
+      "similarity": 0.321,
+      "ocr_article": "39"
+     }
+    },
+    "c1964": {
+     "against": "ocr_1964",
+     "articles": 169,
+     "median": 1.0,
+     "flagged": 11,
+     "worst": {
+      "article": "103",
+      "similarity": 0.305,
+      "ocr_article": "100"
+     }
+    }
+   },
+   "method": "data/crosscheck.json",
+   "script": "stories-09-misc.py"
+  },
+  {
+   "id": "firsts",
+   "description": "First appearances (by term regex): woman 1971 art. 11; environment 2007; Nile, torture 2012; terrorism 2007 art. 179 (dropped 2012, back 2014 art. 237); socialism peaks 1971 (16) and is gone after 2007",
+   "value": {
+    "woman": "c1971 art 11",
+    "environment": "c2007",
+    "nile": "c2012 (2014 art. 44)",
+    "torture": "c2012 art 36; c2014 arts 52, 55",
+    "terrorism": "c2007 art 179 (replaces the Socialist Prosecutor); c2012 none; c2014 art 237",
+    "socialism_counts": {
+     "c1923": {
+      "count": 0,
+      "per10k": 0.0
+     },
+     "c1930": {
+      "count": 0,
+      "per10k": 0.0
+     },
+     "c1956": {
+      "count": 0,
+      "per10k": 0.0
+     },
+     "c1958": {
+      "count": 0,
+      "per10k": 0.0
+     },
+     "c1964": {
+      "count": 9,
+      "per10k": 22.0
+     },
+     "c1971": {
+      "count": 16,
+      "per10k": 28.3
+     },
+     "c1980": {
+      "count": 14,
+      "per10k": 22.6
+     },
+     "c2007": {
+      "count": 1,
+      "per10k": 1.4
+     },
+     "c2012": {
+      "count": 0,
+      "per10k": 0.0
+     },
+     "c2014": {
+      "count": 0,
+      "per10k": 0.0
+     },
+     "c2019": {
+      "count": 0,
+      "per10k": 0.0
+     }
+    }
+   },
+   "method": "term_counts + article lookups",
+   "script": "stories-03-terms.py, stories-10-check.py"
+  },
+  {
+   "id": "upper_house",
+   "description": "Upper house mentions: 1923 Senate 19, gone 1956-1971, Shura 1980 (16) and 2012 (42), abolished 2014 (2), Senate revived 2019 (13)",
+   "value": {
+    "c1923": {
+     "count": 19,
+     "per10k": 42.9
+    },
+    "c1930": {
+     "count": 14,
+     "per10k": 32.9
+    },
+    "c1956": {
+     "count": 0,
+     "per10k": 0.0
+    },
+    "c1958": {
+     "count": 0,
+     "per10k": 0.0
+    },
+    "c1964": {
+     "count": 0,
+     "per10k": 0.0
+    },
+    "c1971": {
+     "count": 0,
+     "per10k": 0.0
+    },
+    "c1980": {
+     "count": 16,
+     "per10k": 25.8
+    },
+    "c2007": {
+     "count": 27,
+     "per10k": 36.9
+    },
+    "c2012": {
+     "count": 42,
+     "per10k": 42.5
+    },
+    "c2014": {
+     "count": 2,
+     "per10k": 1.6
+    },
+    "c2019": {
+     "count": 13,
+     "per10k": 9.7
+    }
+   },
+   "method": "regex الشوري|مجلس الشيوخ",
+   "script": "stories-03-terms.py"
+  },
+  {
+   "id": "data_anomalies",
+   "description": "Anomalies noticed while computing (for the owner to check)",
+   "value": [
+    "c1930 arts. 80-112 carry the crumb \"الفصل الثاني الملك والوزراء › الفرع الثاني مجلس النواب\" etc.; the Parliament chapter heading falls in the scan-filled gap (57-79), so the Wikisource chapter label is stale for 33 articles",
+    "c1958 has two parts numbered الباب الرابع (نظام الحكم and أحكام عامة); likely source numbering",
+    "c2019 art. 241 bis reads \"رئيس المهورية\" (typo in the Wikisource consolidation)",
+    "c1923 art. 1 reads \"ولا ينزل عن شيء ومنه\" where 1930 reads \"منه\" (likely Wikisource typo)",
+    "No preamble for c1923, c1930, c1958 or the 1971 chain (the 1971 constitution has a well-known preamble); preamble comparisons are therefore 1956/1964/2012/2014 only",
+    "c2019 preamble is identical to c2014 by construction (2019 changed only listed articles)",
+    "crosscheck flags in 1923 are mostly OCR article-number misalignment (e.g. art. 77 vs OCR 76), not necessarily text errors"
+   ],
+   "method": "manual inspection during analysis",
+   "script": "stories-06-crumbs.py, stories-08-probe.py, stories-10-check.py"
+  }
+ ]
+}
