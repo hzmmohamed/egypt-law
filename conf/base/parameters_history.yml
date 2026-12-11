@@ -1,0 +1,3 @@
+history:
+  path: data/history     # a fresh repository, rebuilt on every run
+  strict: true           # fail if an amendment's computed changes differ from its listed ones

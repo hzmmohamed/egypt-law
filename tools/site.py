@@ -8,6 +8,11 @@ Usage: python3 tools/site.py [--offline] [out=site/index.html]
 Reads every commit that touched constitution/, builds each article's
 versions (with word diffs against the previous version), and writes one
 self-contained HTML file: data, styles (design/_kit/kit.css) and script inline.
+
+Dates come from each commit's In-force: trailer (git cannot hold the pre-1970
+dates), the constitution from its Constitution: trailer. Articles are keyed
+per constitution ("1971.140"); the current constitution keeps bare keys
+("140") so existing links keep working.
 Design: design/reader/reader.html, decisions in design/reader/decision.md.
 """
 import difflib
@@ -23,35 +28,61 @@ KIT = ROOT / "design" / "_kit" / "kit.css"
 
 
 def git(*args, inp=None):
-    return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True,
-                          input=inp, text=inp is not None or None).stdout
+    return subprocess.run(
+        ["git", "-C", str(ROOT), *args],
+        check=True,
+        capture_output=True,
+        input=inp,
+        text=inp is not None or None,
+    ).stdout
 
 
 def commits():
-    out = git("log", "--reverse", "--format=%H%x00%ad%x00%an%x00%s%x00%b%x1e",
-              "--date=short", "--", "constitution/").decode()
+    out = git(
+        "log",
+        "--reverse",
+        "--format=%H%x00%ad%x00%an%x00%s%x00%b%x1e",
+        "--date=short",
+        "--",
+        "constitution/",
+    ).decode()
     for rec in out.split("\x1e"):
         rec = rec.strip("\n")
         if rec:
             sha, date, author, subject, body = rec.split("\x00")
-            yield {"sha": sha, "date": date, "author": author, "title": subject,
-                   "source": (re.search(r"^Source: (.+)$", body, re.M) or [None, ""])[1]}
+            trailer = lambda k: (re.search(rf"^{k}: (.+)$", body, re.M) or [None, ""])[
+                1
+            ].strip()
+            yield {
+                "sha": sha,
+                "date": trailer("In-force") or date,
+                "author": author,
+                "title": subject,
+                "source": trailer("Source"),
+                "constitution": trailer("Constitution") or "2014",
+            }
 
 
 def tree(sha):
     """{key: (label, crumb, text)} for constitution/ at a commit (one git call)."""
     names = git("ls-tree", "--name-only", sha, "constitution/").decode().split()
     batch = "".join(f"{sha}:{n}\n" for n in names).encode()
-    raw = subprocess.run(["git", "-C", str(ROOT), "cat-file", "--batch"], input=batch,
-                         capture_output=True, check=True).stdout
+    raw = subprocess.run(
+        ["git", "-C", str(ROOT), "cat-file", "--batch"],
+        input=batch,
+        capture_output=True,
+        check=True,
+    ).stdout
     files, pos = {}, 0
     for n in names:
         nl = raw.index(b"\n", pos)
         size = int(raw[pos:nl].split()[2])
-        body = raw[nl + 1:nl + 1 + size].decode()
+        body = raw[nl + 1 : nl + 1 + size].decode()
         pos = nl + 1 + size + 1
         stem = Path(n).stem
-        key = "preamble" if stem == "preamble" else stem.removeprefix("art-").lstrip("0")
+        key = (
+            "preamble" if stem == "preamble" else stem.removeprefix("art-").lstrip("0")
+        )
         lines = body.split("\n")
         label = lines[0].removeprefix("# ").strip()
         rest = lines[1:]
@@ -66,10 +97,11 @@ def tree(sha):
 
 
 def sort_key(k):
+    const, _, k = k.rpartition(".")
     if k == "preamble":
-        return (-1, 0)
+        return (const, -1, 0)
     num, _, bis = k.partition("-")
-    return (int(num), 1 if bis else 0)
+    return (const, int(num), 1 if bis else 0)
 
 
 def diff_paras(old, new):
@@ -83,7 +115,9 @@ def diff_paras(old, new):
         for w in words:
             if w == "\n":
                 if run:
-                    cur.append(f"<{tag}>{' '.join(run)}</{tag}>" if tag else " ".join(run))
+                    cur.append(
+                        f"<{tag}>{' '.join(run)}</{tag}>" if tag else " ".join(run)
+                    )
                     run = []
                 paras.append(" ".join(cur))
                 cur.clear()
@@ -92,12 +126,17 @@ def diff_paras(old, new):
         if run:
             cur.append(f"<{tag}>{' '.join(run)}</{tag}>" if tag else " ".join(run))
 
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(
+        None, a, b, autojunk=False
+    ).get_opcodes():
         if op == "equal":
             emit(a[i1:i2], "")
         else:
             if i2 > i1:
-                emit([w for w in a[i1:i2] if w != "\n"] if op == "replace" else a[i1:i2], "del")
+                emit(
+                    [w for w in a[i1:i2] if w != "\n"] if op == "replace" else a[i1:i2],
+                    "del",
+                )
             if j2 > j1:
                 emit(b[j1:j2], "ins")
     if cur:
@@ -106,10 +145,18 @@ def diff_paras(old, new):
 
 
 def build_data():
+    cs = list(commits())
+    latest = cs[-1]["constitution"]
     events, arts = [], {}
-    prev = {}
-    for i, c in enumerate(commits()):
-        files = tree(c["sha"])
+    prev, prev_const = {}, None
+    for i, c in enumerate(cs):
+        const = c["constitution"]
+        prefix = "" if const == latest else f"{const}."
+        files = (
+            {}
+            if const == "none"
+            else {prefix + k: v for k, v in tree(c["sha"]).items()}
+        )
         changed = {"amended": [], "added": [], "removed": []}
         for key, (label, crumb, text) in files.items():
             old = prev.get(key)
@@ -123,18 +170,29 @@ def build_data():
                 changed["amended"].append(key)
             elif old:
                 v["moved"] = True  # only its place in the structure changed
-            elif i > 0:
+            elif i > 0 and const == prev_const:
                 changed["added"].append(key)
             entry["versions"].append(v)
         for key in prev.keys() - files.keys():
             arts[key]["versions"].append({"e": i, "removed": True})
-            changed["removed"].append(key)
+            if const == prev_const:
+                changed["removed"].append(key)
         for k in changed:
             changed[k].sort(key=sort_key)
-        events.append({"date": c["date"], "author": c["author"], "title": c["title"],
-                       "source": c["source"], "count": len(files) - ("preamble" in files),
-                       **changed})
-        prev = files
+        kind = "none" if const == "none" else "new" if const != prev_const else "amend"
+        events.append(
+            {
+                "date": c["date"],
+                "author": c["author"],
+                "title": c["title"],
+                "source": c["source"],
+                "constitution": const,
+                "kind": kind,
+                "count": len([k for k in files if not k.endswith("preamble")]),
+                **changed,
+            }
+        )
+        prev, prev_const = files, const
     order = sorted(arts, key=sort_key)
     return {"events": events, "order": order, "arts": arts}
 
@@ -145,12 +203,21 @@ def main():
     args = [a for a in args if a != "--offline"]
     out = Path(args[0]) if args else ROOT / "site" / "index.html"
     data = build_data()
-    tpl = re.sub(r'<link rel="(preconnect|stylesheet)"[^>]*fonts\.g[^>]*>\n', "", TEMPLATE) if offline else TEMPLATE
-    page = (tpl.replace("/*KIT*/", KIT.read_text(encoding="utf-8"))
-            .replace("/*DATA*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
+    tpl = (
+        re.sub(
+            r'<link rel="(preconnect|stylesheet)"[^>]*fonts\.g[^>]*>\n', "", TEMPLATE
+        )
+        if offline
+        else TEMPLATE
+    )
+    page = tpl.replace("/*KIT*/", KIT.read_text(encoding="utf-8")).replace(
+        "/*DATA*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
-    print(f"{out}: {len(data['events'])} events, {len(data['order'])} articles, {len(page) // 1024} KB")
+    print(
+        f"{out}: {len(data['events'])} events, {len(data['order'])} articles, {len(page) // 1024} KB"
+    )
 
 
 TEMPLATE = r"""<!doctype html>
@@ -266,14 +333,16 @@ const href = (path, extra = {}) => {
 const eventAt = d => { let i = -1; E.forEach((e, k) => { if (e.date <= d) i = k; }); return i; };
 const verIdx = (key, ei) => { const vs = A[key].versions; let j = -1; vs.forEach((v, k) => { if (v.e <= ei) j = k; }); return j; };
 const current = (key, ei) => { const j = verIdx(key, ei); const v = j >= 0 ? A[key].versions[j] : null; return v && !v.removed ? { v, j } : null; };
-const textChanges = (key, ei) => A[key].versions.filter(v => v.e <= ei && (v.diff || (v.e > 0 && !v.moved && !v.removed))).length;
+const isNew = e => E[e].kind === "new";  // the event that put a whole constitution in force
+const isPre = k => k.endsWith("preamble");
+const textChanges = (key, ei) => A[key].versions.filter(v => v.e <= ei && (v.diff || (!isNew(v.e) && !v.moved && !v.removed))).length;
 const crumbParts = c => (c || "").split(" › ");
 
 function groups(ei) {
   const gs = [];
   for (const key of ORDER) {
     const c = current(key, ei); if (!c) continue;
-    const [part, chapter, section] = key === "preamble" ? ["الديباجة"] : crumbParts(c.v.crumb);
+    const [part, chapter, section] = isPre(key) ? ["الديباجة"] : crumbParts(c.v.crumb);
     const id = part + "|" + (chapter || "");
     let g = gs[gs.length - 1];
     if (!g || g.id !== id) gs.push(g = { id, part, chapter, keys: [] });
@@ -283,8 +352,8 @@ function groups(ei) {
 }
 const short = s => s ? s.replace(/^(الباب|الفصل|الفرع)\s+\S+\s+/, "") : s;
 const partName = s => { const m = s.match(/^(الباب\s+\S+)\s+(.*)$/); return m ? `${m[1]} · ${m[2]}` : s; };
-const num = k => k === "preamble" ? "" : k.replace("-bis", " مكرر");
-const range = g => { const ks = g.keys.map(x => x.key).filter(k => k !== "preamble"); return ks.length ? (ks.length > 1 ? `${num(ks[0])}–${num(ks[ks.length - 1])}` : num(ks[0])) : ""; };
+const num = k => isPre(k) ? "" : k.replace(/^\d{4}\./, "").replace("-bis", " مكرر");
+const range = g => { const ks = g.keys.map(x => x.key).filter(k => !isPre(k)); return ks.length ? (ks.length > 1 ? `${num(ks[0])}–${num(ks[ks.length - 1])}` : num(ks[0])) : ""; };
 
 // ---- normalized search
 const NORM = { "أ":"ا","إ":"ا","آ":"ا","ٱ":"ا","ى":"ي","ة":"ه","ؤ":"و","ئ":"ي" };
@@ -319,7 +388,15 @@ function topbar(q = "") {
 function timebar(d) {
   const t0 = Date.parse(FIRST), t1 = Date.parse(TODAY), pos = x => Math.max(0, Math.min(100, (Date.parse(x) - t0) / (t1 - t0) * 100));
   const sel = d || TODAY;
-  const marks = E.map((e, i) => `<span class="mark ${e.date <= sel ? "on" : ""}" data-date="${e.date}" title="${esc(e.title)}" style="inset-inline-start:${pos(e.date)}%"></span><span class="tick" style="inset-inline-start:${pos(e.date)}%;transform:translateX(${pos(e.date) < 8 ? 0 : pos(e.date) > 92 ? 100 : 50}%)">${fmt(e.date)}</span>`).join("");
+  // Every event gets a mark; labels only where they don't crowd (years, new constitutions first).
+  let lastTick = -99;
+  const marks = E.map((e, i) => {
+    const p = pos(e.date), label = E.length > 6 ? e.date.slice(0, 4) : fmt(e.date);
+    const tick = (e.kind !== "amend" || E.length <= 6) && p - lastTick >= 6;
+    if (tick) lastTick = p;
+    return `<span class="mark ${e.date <= sel ? "on" : ""}" data-date="${e.date}" title="${esc(fmt(e.date) + " · " + e.title)}" style="inset-inline-start:${p}%"></span>` +
+      (tick ? `<span class="tick" style="inset-inline-start:${p}%;transform:translateX(${p < 8 ? 0 : p > 92 ? 100 : 50}%)">${label}</span>` : "");
+  }).join("");
   return `<div class="timebar ${d ? "past" : ""}">
     <span class="label">النص الساري في</span><span class="date">${d ? fmt(d) : "اليوم · " + fmt(TODAY)}</span>
     <div class="track"><div class="fill" style="inset-inline-start:0;width:${pos(sel)}%"></div>${marks}${d ? `<span class="now" style="inset-inline-start:${pos(d)}%"></span>` : ""}</div>
@@ -329,10 +406,10 @@ function timebar(d) {
 }
 
 function badge(key, c) {
-  if (key === "preamble") return "";
+  if (isPre(key)) return "";
   const v = c.v, e = E[v.e];
   if (c.j > 0 && v.diff) return `<span class="badge badge-amended">عُدّلت في ${e.date.slice(0, 4)}</span>`;
-  if (v.e > 0 && c.j === 0) return `<span class="badge badge-new">أُضيفت في ${e.date.slice(0, 4)}</span>`;
+  if (!isNew(v.e) && c.j === 0) return `<span class="badge badge-new">أُضيفت في ${e.date.slice(0, 4)}</span>`;
   const amended = A[key].versions.slice(0, c.j + 1).some(x => x.diff);
   return amended ? `<span class="badge badge-amended">عُدّلت</span>` : "";
 }
@@ -341,7 +418,7 @@ function article(key, c, selected) {
   const v = c.v, showDiff = v.diff && diffOn.has(key);
   const paras = showDiff ? v.diff : v.text.split("\n").map(esc);
   return `<div class="art ${selected ? "sel" : ""}" id="art-${key}">
-    <div class="art-head" ${key === "preamble" ? 'style="display:none"' : ""}><a class="art-num" href="${href("/a/" + key)}">${esc(A[key].label)}</a>${badge(key, c)}<span class="spacer"></span>
+    <div class="art-head" ${isPre(key) ? 'style="display:none"' : ""}><a class="art-num" href="${href("/a/" + key)}">${esc(A[key].label)}</a>${badge(key, c)}<span class="spacer"></span>
       ${v.diff ? `<button class="btn btn-sm btn-ghost" data-diff="${key}" aria-pressed="${!!showDiff}">التغييرات</button>` : ""}</div>
     ${paras.map(p => `<p class="lawtext">${p}</p>`).join("")}
     ${showDiff ? `<p class="faint" style="font-size:13px;margin:4px 0 0">مقارنةً بالنص السابق · عدّلها: ${esc(E[v.e].author)} · سارية منذ ${fmt(E[v.e].date)}</p>` : ""}
@@ -352,17 +429,26 @@ function history(key, ei) {
   const vs = A[key].versions, cj = verIdx(key, ei);
   const rows = vs.map((v, j) => {
     const e = E[v.e];
-    const what = v.removed ? "أُلغيت" : j === 0 ? (v.e === 0 ? "النص الأصلي" : "أُضيفت") : v.diff ? "تعديل" : "تغيّر موضعها";
+    const what = v.removed ? (E[v.e].kind === "amend" ? "أُلغيت" : "انتهى العمل بالدستور") : j === 0 ? (isNew(v.e) ? "النص الأصلي" : "أُضيفت") : v.diff ? "تعديل" : "تغيّر موضعها";
     const cls = j === cj ? "cur" : j > cj ? "later" : "";
     return { j, html: `<div class="event ${cls}"><span class="when">${fmt(e.date)}</span><span class="rail"><i ${j === cj ? "" : 'style="background:var(--ink-3)"'}></i></span><div><h4>${what}</h4><p>${esc(e.author)}</p></div></div>` };
   }).reverse().map(r => r.html).join("");
   return `<div class="muted" style="font-size:13px;margin-bottom:12px">تاريخ ${esc(A[key].label)}</div>${rows}
-    <div class="card" style="margin-top:16px;font-size:13px"><div class="muted">المصدر</div>ويكي مصدر · لم يُطابَق بعد مع الجريدة الرسمية</div>`;
+    <div class="card" style="margin-top:16px;font-size:13px"><div class="muted">المصدر</div>ويكي مصدر، ومسح ضوئي لمكتبة حقوق الإنسان بجامعة مينيسوتا · لم يُطابَق بعد مع الجريدة الرسمية</div>`;
 }
 
 // ---- views
+function noConstitution(d, ei) {
+  const e = E[ei];
+  const msg = ei < 0 ? `لا نصوص في هذا الموقع قبل ${fmt(FIRST)}.`
+    : `لم يكن هناك دستور ساري في هذا التاريخ. منذ ${fmt(e.date)}: ${esc(e.title)} (${esc(e.author)}).`;
+  return `<div class="head">${topbar()}${timebar(d)}</div><div class="page"><div class="notice">${msg}</div>
+    <p><a class="btn btn-sm" href="${href("/changes")}">كل التغييرات</a></p></div>`;
+}
+
 function reader(r) {
   const d = r.d, ei = eventAt(d || TODAY), gs = groups(ei);
+  if (!gs.length) return noConstitution(d, ei);
   let key = r.parts[0] === "a" ? r.parts[1] : null;
   let notice = "";
   if (key && !A[key]) { notice = `لا توجد مادة بهذا الرقم.`; key = null; }
@@ -390,7 +476,8 @@ function reader(r) {
     return sub + article(k, c, k === sel);
   }).join("");
   const title = g.chapter ? short(g.chapter) : (g.part === "الديباجة" ? "الديباجة" : short(g.part));
-  const crumb = g.chapter ? esc(partName(g.part)) : "";
+  const cname = `دستور ${E[ei].constitution}`;
+  const crumb = esc(cname) + (g.chapter ? " · " + esc(partName(g.part)) : "");
   return `<div class="head">${topbar()}${timebar(d)}</div><div class="layout">
     <nav class="toc" id="toc">${toc}</nav>
     <main class="read">${notice ? `<div class="notice">${notice}</div>` : ""}
@@ -400,7 +487,9 @@ function reader(r) {
 
 function changes(r) {
   const list = E.map((e, i) => ({ e, i })).reverse().map(({ e, i }) => {
-    if (i === 0) return `<div class="event"><span class="when">${fmt(e.date)}</span><span class="rail"><i style="background:var(--ink-3)"></i></span><div class="card" style="margin-bottom:20px">
+    if (e.kind === "none") return `<div class="event"><span class="when">${fmt(e.date)}</span><span class="rail"><i style="background:var(--ink-3)"></i></span><div class="card" style="margin-bottom:20px">
+      <h4>${esc(e.title)} <span class="badge">${esc(e.author)}</span></h4><p class="muted">لا دستور ساري بعد هذا التاريخ حتى التغيير التالي.</p></div></div>`;
+    if (e.kind === "new") return `<div class="event"><span class="when">${fmt(e.date)}</span><span class="rail"><i style="background:var(--ink-3)"></i></span><div class="card" style="margin-bottom:20px">
       <h4>${esc(e.title)} <span class="badge">${esc(e.author)}</span></h4><p>${e.count} مادة</p><a class="btn btn-sm" href="${href("/", { d: e.date })}">قراءة النص الأصلي</a></div></div>`;
     const chip = (k, cls) => `<a class="badge ${cls}" href="${href("/a/" + k, { d: e.date })}">${num(k)}</a>`;
     const det = [...e.amended.map(k => {
@@ -415,12 +504,12 @@ function changes(r) {
       <div class="chips">${e.amended.map(k => chip(k, "badge-amended")).join("")}${e.added.map(k => chip(k, "badge-new")).join("")}</div>
       ${det}</div></div>`;
   }).join("");
-  const n = ORDER.filter(k => k !== "preamble" && current(k, E.length - 1)).length;
+  const n = ORDER.filter(k => !isPre(k) && current(k, E.length - 1)).length;
   return `<div class="head">${topbar()}</div><div class="page changes-grid">
-    <div><h1 style="font-size:28px;margin:0 0 4px">كيف تغيّر الدستور</h1><p class="muted" style="margin:0 0 28px">كل تعديل منذ صدور دستور 2014، بتاريخ سريانه.</p>${list}</div>
+    <div><h1 style="font-size:28px;margin:0 0 4px">كيف تغيّر الدستور</h1><p class="muted" style="margin:0 0 28px">كل دستور وكل تعديل منذ دستور 1923، بتاريخ سريانه.</p>${list}</div>
     <aside><div class="card"><div class="muted" style="font-size:13px">اليوم</div><div style="font-size:28px;font-weight:600">${n} مادة سارية</div>
       <p class="muted" style="margin:4px 0 0;font-size:14px">آخر تغيير: ${fmt(E[E.length - 1].date)}</p></div>
-      <div class="card" style="margin-top:12px;font-size:13px"><div class="muted">المصدر</div>ويكي مصدر · لم يُطابَق بعد مع الجريدة الرسمية</div></aside></div>`;
+      <div class="card" style="margin-top:12px;font-size:13px"><div class="muted">المصدر</div>ويكي مصدر، ومسح ضوئي لمكتبة حقوق الإنسان بجامعة مينيسوتا · لم يُطابَق بعد مع الجريدة الرسمية</div></aside></div>`;
 }
 
 function search(r) {

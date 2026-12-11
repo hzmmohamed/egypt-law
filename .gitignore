@@ -4,6 +4,6 @@ __pycache__/
 .pre-commit-config.yaml
 .direnv/
 # Built history (kedro run writes it here)
-data/history/
+data/history*/
 conf/local/*
 !conf/local/.gitkeep

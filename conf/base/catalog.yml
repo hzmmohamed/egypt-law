@@ -6,6 +6,13 @@ umn_scans:
   dataset:
     type: egypt_law.datasets.BytesDataset
 
+wikisource:
+  type: partitions.PartitionedDataset
+  path: sources
+  filename_suffix: .wiki
+  dataset:
+    type: text.TextDataset
+
 # OCR output is committed too: OCR is slow, and its text is what gets proofread.
 umn_ocr:
   type: partitions.PartitionedDataset
@@ -13,3 +20,33 @@ umn_ocr:
   filename_suffix: .txt
   dataset:
     type: text.TextDataset
+
+# Articles read off the scan images where OCR is unusable (see each file's note).
+transcribed:
+  type: partitions.PartitionedDataset
+  path: data/transcribed
+  filename_suffix: .yml
+  dataset:
+    type: yaml.YAMLDataset
+
+# Every constitutional text as parsed: input to the history and to analysis.
+documents:
+  type: json.JSONDataset
+  filepath: data/documents.json
+  save_args:
+    ensure_ascii: false
+    indent: 1
+
+history_report:
+  type: json.JSONDataset
+  filepath: data/history-report.json
+  save_args:
+    ensure_ascii: false
+    indent: 1
+
+crosscheck_report:
+  type: json.JSONDataset
+  filepath: data/crosscheck.json
+  save_args:
+    ensure_ascii: false
+    indent: 1
