@@ -209,11 +209,23 @@ def _span(text: str, pattern: str) -> tuple[int, int] | None:
     return idx[m.start()], idx[m.end() - 1] + 1
 
 
+def _tokens(text: str) -> list[str]:
+    """Whitespace tokens; punctuation-only tokens stick to the word before them."""
+    out = []
+    for w in text.split():
+        if out and not words(w):
+            out[-1] += " " + w
+        else:
+            out.append(w)
+    return out
+
+
 def diff_ops(old: str, new: str) -> list[list]:
     """Word diff of two texts as [[op, text], ...]; op 0 same, -1 removed, 1 added.
-    Words are compared in normalised form, shown as written in the new (or old) text."""
-    a, b = old.split(), new.split()
-    na, nb = [norm(w) for w in a], [norm(w) for w in b]
+    Words are compared in normalised form without punctuation (a stray "،" or
+    "." is not a change), and shown as written in the new (or old) text."""
+    a, b = _tokens(old), _tokens(new)
+    na, nb = [" ".join(words(w)) for w in a], [" ".join(words(w)) for w in b]
     ops = []
 
     def add(op, ws):
