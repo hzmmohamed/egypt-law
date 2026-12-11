@@ -1,0 +1,5 @@
+ocr:
+  dpi: 300
+  lang: ara
+  psm: 4        # a single column of text of variable sizes
+  workers: 16

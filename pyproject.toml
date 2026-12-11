@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egypt_law"
+version = "0.1.0"
+description = "Egyptian constitutions (1923-2019) as a version history, built by a Kedro pipeline"
+requires-python = ">=3.11"
+# Dependencies come from the Nix dev shell (flake.nix), not pip.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.kedro]
+package_name = "egypt_law"
+project_name = "egypt_law"
+kedro_init_version = "1.9.0"
+tools = ""
+example_pipeline = "false"
+source_dir = "src"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
