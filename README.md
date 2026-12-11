@@ -93,6 +93,27 @@ chromium --headless --allow-file-access-from-files --virtual-time-budget=6000 \
 
 Design and decisions: `design/reader/` (mockups `reader.html`, `decision.md`).
 
+### Story views (draft)
+
+`site/stories.html` holds five story views: the century strip, the presidential
+term as each text states it, words that come and go, borrowing between
+constitutions, and the constitution on a given date. **They are AI-generated
+drafts that no person has reviewed yet**, and every view says so on screen. Every
+number comes from `data/stories.json`, which the Kedro pipeline `stories` computes
+from `data/documents.json` and the timelines. The choices that need a human
+reading are in `conf/base/parameters_stories.yml`: which article sets the term,
+which words are counted and how, and the similarity thresholds.
+
+```sh
+nix develop -c kedro run --pipeline stories        # data/stories.json only
+python3 tools/stories.py                           # writes site/stories.html
+python3 tools/stories.py --offline site/stories-test-build.html
+chromium --headless --allow-file-access-from-files --virtual-time-budget=8000 \
+  --dump-dom "file://$PWD/site/stories-test.html" | grep -E 'PASS|FAIL'
+```
+
+Design and decisions: `design/stories/` (mockups `stories.html`, `decision.md`).
+
 ## Rebuilding the history
 
 The history is built by a [Kedro](https://kedro.org) pipeline from the saved
@@ -115,6 +136,8 @@ nix develop -c kedro run                  # parse every source, build data/histo
 - `data/crosscheck.json`: each text transcribed off a scan, compared article by
   article with an independent OCR reading of the same scan; the articles that
   disagree most are the ones to proofread first.
+- `data/stories.json`: the numbers behind the story views (strip, presidency
+  rows, word counts, borrowing, date-card topics).
 
 What goes where: `conf/base/parameters_documents.yml` says how each text is
 read or composed, `conf/base/parameters_timeline.yml` lists the changes in

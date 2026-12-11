@@ -30,9 +30,12 @@ jobs:
           git -C data/history archive HEAD constitution laws | tar -x -C "$RUNNER_TEMP"
           diff -r constitution "$RUNNER_TEMP/constitution"
           diff -r laws "$RUNNER_TEMP/laws"
-          git diff --exit-code -- data/documents.json data/history-report.json data/crosscheck.json
+          git diff --exit-code -- data/documents.json data/history-report.json data/crosscheck.json data/stories.json
       - name: Build the site
-        run: python3 tools/site.py _site/index.html
+        # stories.html: AI-generated draft story views (design/stories/decision.md)
+        run: |
+          python3 tools/site.py _site/index.html
+          python3 tools/stories.py _site/stories.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

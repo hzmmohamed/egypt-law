@@ -7,3 +7,4 @@ __pycache__/
 data/history*/
 conf/local/*
 !conf/local/.gitkeep
+site/stories-test-build.html
