@@ -1,0 +1,15 @@
+# Raw sources are committed under sources/.
+umn_scans:
+  type: partitions.PartitionedDataset
+  path: sources/umn
+  filename_suffix: .pdf
+  dataset:
+    type: egypt_law.datasets.BytesDataset
+
+# OCR output is committed too: OCR is slow, and its text is what gets proofread.
+umn_ocr:
+  type: partitions.PartitionedDataset
+  path: data/ocr
+  filename_suffix: .txt
+  dataset:
+    type: text.TextDataset

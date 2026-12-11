@@ -1,0 +1,252 @@
+"""Parse each source into the same shape: a document of articles.
+
+    {"preamble": str, "articles": {key: {"crumb": str, "text": str}}, "order": [key]}
+
+key is the article number as a string, with "-bis" for مكرر ("150-bis").
+crumb is the article's place in the structure ("الباب الأول › الفصل الثاني").
+
+Two readers: Wikisource wikitext (articles are headings) and OCR text
+(articles are short "(مادة N)" lines; Tesseract misreads the Arabic-Indic
+numbers, so OCR articles are numbered by their order and the count is checked).
+"""
+
+import re
+import unicodedata
+
+ORDINALS = {"الأولى": 1, "الاولى": 1, "الأولي": 1}
+
+HEADING = re.compile(r"^(=+)\s*(.*?)\s*=+\s*$")
+WS_ARTICLE = re.compile(
+    r"^(?:ال)?مادة\s*\(?\s*([0-9]+|الأولى|الاولى|الأولي)\s*\)?\s*(مكرر(?:ة)?)?\s*(?:\(?\s*([أ-ي])\s*\)?)?$"
+)
+STRUCT = re.compile(r"^(الباب|الفصل|الفرع|القسم)\b")
+INLINE_ARTICLE = re.compile(r"^(?:ال)?مادة\s*([0-9]+)\s*[:：]\s*(.*)$")
+
+
+def clean(s: str) -> str:
+    s = re.sub(r"<br\s*/?>", " ", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    s = s.replace("'''", "").replace("''", "")
+    s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)  # [[link|text]] -> text
+    s = re.sub(r"\{\{[^{}]*\}\}", "", s)  # templates
+    return re.sub(r"[ \t]+", " ", s).strip()
+
+
+def _key(num, bis, letter=None) -> str:
+    n = ORDINALS.get(num) or int(num)
+    k = str(n)
+    if bis:
+        k += "-bis"
+    if letter:
+        k += "-" + letter
+    return k
+
+
+def _doc():
+    return {"preamble": "", "articles": {}, "order": []}
+
+
+def _add(doc, key, crumb, lines):
+    body = "\n".join(lines).strip()
+    body = re.sub(r"\n{2,}", "\n", body)
+    if key in doc["articles"]:
+        raise ValueError(f"duplicate article {key}")
+    doc["articles"][key] = {"crumb": crumb, "text": body}
+    doc["order"].append(key)
+
+
+def parse_wikisource(text: str, spec: dict) -> dict:
+    """Wikitext -> document.
+
+    spec keys used here:
+      start_after:  heading title (prefix) after which the constitution body starts
+      stop_at:      heading title prefixes that end the body
+      preamble:     heading title prefix of the preamble, if any
+      renumber:     {"<line no>": "<key>"} fixes for mislabelled article headings
+      inline_articles: also read "مادة N: text" lines as articles
+    """
+    lines = text.splitlines()
+    start = spec.get("start_after")
+    stops = tuple(spec.get("stop_at", ()))
+    pre_title = spec.get("preamble")
+    renumber = {int(k): v for k, v in (spec.get("renumber") or {}).items()}
+    inline = spec.get("inline_articles", False)
+
+    doc = _doc()
+    crumbs = {}
+    cur, buf, pre, in_pre = None, [], [], False
+    started = start is None
+
+    def crumb():
+        return " › ".join(crumbs[k] for k in sorted(crumbs) if crumbs[k])
+
+    def flush():
+        nonlocal cur, buf
+        if cur is not None:
+            _add(doc, cur[0], cur[1], buf)
+        cur, buf = None, []
+
+    for no, raw in enumerate(lines, 1):
+        line = raw.rstrip()
+        m = HEADING.match(line)
+        if m:
+            level, title = len(m.group(1)), clean(m.group(2))
+            if not started:
+                if title.startswith(start):
+                    started = True
+                continue
+            if stops and title.startswith(stops):
+                flush()
+                break
+            a = WS_ARTICLE.match(title)
+            if a:
+                flush()
+                in_pre = False
+                key = renumber.get(no) or _key(*a.groups())
+                cur, buf = (key, crumb()), []
+                continue
+            flush()
+            if pre_title and title.startswith(pre_title):
+                in_pre = True
+                continue
+            in_pre = False
+            title = re.sub(r"\s*[-–:]\s*", " ", title, count=1).strip()
+            crumbs[level] = title
+            for deeper in [k for k in crumbs if k > level]:
+                crumbs[deeper] = None
+            continue
+        if not started:
+            continue
+        c = clean(line)
+        if inline:
+            im = INLINE_ARTICLE.match(c)
+            if im:
+                flush()
+                key = renumber.get(no) or _key(im.group(1), None)
+                cur, buf = (key, crumb()), [im.group(2)]
+                continue
+        if in_pre and cur is None:
+            pre.append(c)
+        elif cur is not None:
+            buf.append(c)
+    flush()
+    doc["preamble"] = re.sub(r"\n{2,}", "\n", "\n".join(pre).strip())
+    return doc
+
+
+# --- OCR ---------------------------------------------------------------------
+
+PAGE = re.compile(r"^=== page (\d+) \((ocr|text-layer)\) ===$")
+OCR_ARTICLE = re.compile(
+    r"^[\(\)\[\]{}«»\s]*(?:ال)?ماد[ةه][^ء-ي]{0,12}(مكرر)?[^ء-ي]{0,6}$"
+)
+SENTENCE_END = (".", ":", "؛", "؟", "!", "»")
+
+
+def _ocr_lines(text: str, pages: list | None):
+    page = 0
+    for raw in text.splitlines():
+        m = PAGE.match(raw)
+        if m:
+            page = int(m.group(1))
+            continue
+        if pages and not (pages[0] <= page <= pages[1]):
+            continue
+        line = unicodedata.normalize("NFC", raw).strip()
+        if not line:
+            continue
+        # page numbers and stray marks
+        if re.fullmatch(r"[\W\d٠-٩_]{0,6}", line):
+            continue
+        yield line
+
+
+def _paragraphs(lines: list[str]) -> str:
+    """OCR gives visual lines; a paragraph ends at a line ending a sentence."""
+    out, cur = [], []
+    for ln in lines:
+        cur.append(ln)
+        if ln.endswith(SENTENCE_END):
+            out.append(" ".join(cur))
+            cur = []
+    if cur:
+        out.append(" ".join(cur))
+    text = "\n".join(re.sub(r"\s+", " ", p).strip() for p in out)
+    return re.sub(r"\s+([.،؛:])", r"\1", text)
+
+
+def parse_ocr(text: str, spec: dict) -> dict:
+    """OCR text -> document. Articles are numbered in order of appearance.
+
+    spec keys used here:
+      pages:        [first, last] page range holding the constitution body
+      expected:     number of articles; a mismatch is an error
+      first_article: number of the first article (default 1)
+      skip_lines:   regexes of lines to drop (running heads etc.)
+    """
+    skip = [re.compile(p) for p in spec.get("skip_lines", ())]
+    lines = [
+        ln
+        for ln in _ocr_lines(text, spec.get("pages"))
+        if not any(p.search(ln) for p in skip)
+    ]
+    doc = _doc()
+    crumbs = {"الباب": None, "الفصل": None, "الفرع": None}
+    order = list(crumbs)
+    n = spec.get("first_article", 1) - 1
+    cur, buf, pre = None, [], []
+    pending_struct = None  # a structure word waiting for its title on the next line
+
+    def crumb():
+        return " › ".join(crumbs[k] for k in order if crumbs[k])
+
+    def flush():
+        nonlocal cur, buf
+        if cur is not None:
+            _add(doc, cur[0], cur[1], [_paragraphs(buf)])
+        cur, buf = None, []
+
+    for ln in lines:
+        if pending_struct:
+            word, head = pending_struct
+            crumbs[word] = f"{head} {ln}".strip()
+            for deeper in order[order.index(word) + 1 :]:
+                crumbs[deeper] = None
+            pending_struct = None
+            continue
+        if OCR_ARTICLE.match(ln):
+            flush()
+            n += 1
+            bis = "مكرر" in ln
+            if bis:
+                n -= 1
+            cur = (f"{n}-bis" if bis else str(n), crumb())
+            continue
+        s = STRUCT.match(ln)
+        if s and len(ln.split()) <= 4:
+            flush()
+            pending_struct = (s.group(1), ln)
+            continue
+        if (
+            s
+            and len(ln.split()) <= 12
+            and cur is None
+            or (s and not buf and cur is None)
+        ):
+            flush()
+            word = s.group(1)
+            crumbs[word] = ln
+            for deeper in order[order.index(word) + 1 :]:
+                crumbs[deeper] = None
+            continue
+        if cur is None:
+            pre.append(ln)
+        else:
+            buf.append(ln)
+    flush()
+    doc["preamble"] = _paragraphs(pre)
+    exp = spec.get("expected")
+    got = sum(1 for k in doc["order"] if "-" not in k)
+    if exp and got != exp:
+        raise ValueError(f"OCR parse found {got} articles, expected {exp}")
+    return doc
