@@ -1,1 +1,9 @@
 site/test-build.html
+__pycache__/
+*.pyc
+.pre-commit-config.yaml
+.direnv/
+# Built history (kedro run writes it here)
+data/history/
+conf/local/*
+!conf/local/.gitkeep
