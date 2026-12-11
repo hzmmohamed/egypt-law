@@ -1,0 +1,193 @@
+{
+  "generated": "2026-12-11",
+  "notes": [
+    "Gazette citations marked 'verified' were read off the page header of the scanned Gazette page in the Manshurat PDF; others are Manshurat's publication date only (no issue number) or come from secondary sources, as marked.",
+    "text_available: 'scan' = Manshurat PDF of the Gazette pages (image only, no text layer, needs OCR); 'html' = Manshurat or Wikisource HTML text; 'none-found' = not located in a free source during this research.",
+    "Manshurat 'relations' lists are incomplete: they miss repeals (73/1956 by 45/2014) and may miss amendments. Each list must be checked against the amending acts' own preambles and the in-force texts."
+  ],
+  "candidates": [
+    {
+      "law": "Law regulating the right to public meetings, processions and peaceful demonstrations (protest law)",
+      "law_ar": "قانون تنظيم الحق في الاجتماعات العامة والمواكب والتظاهرات السلمية",
+      "number_year": "107/2013",
+      "rank": 1,
+      "original": {
+        "act": "Decree-law 107/2013 (interim President Adly Mansour)",
+        "issued": "2013-11-24",
+        "in_force": "2013-11-25",
+        "gazette": "al-Jarida al-Rasmiya no. 47 (mukarrar), 24 Nov 2013 (verified)",
+        "source_url": "https://manshurat.org/node/6547",
+        "pdf_url": "https://manshurat.org/file/11883/download?token=mWBVJ9SY",
+        "text_available": "scan (7 pages, clean typeset); also html on Wikisource but that copy has errors in the preamble (349 for 394/1954, 13 for 113/2008)",
+        "alt_urls": ["https://ar.wikisource.org/wiki/قانون_رقم_107_لسنة_2013_بشأن_التظاهر_(مصر)"]
+      },
+      "amendments": [
+        {
+          "act": "Supreme Constitutional Court ruling, case 160 of judicial year 36: art. 10 para. 1 unconstitutional, para. 2 falls with it",
+          "date": "2016-12-03 (ruling); published 2016-12-15 per Manshurat",
+          "gazette": "al-Jarida al-Rasmiya, issue number not verified",
+          "source_url": "https://manshurat.org/node/65830",
+          "text_available": "scan on Manshurat (not downloaded); news summaries at https://gate.ahram.org.eg/News/1336291.aspx"
+        },
+        {
+          "act": "Law 14/2017 amending Law 107/2013 (new art. 10)",
+          "date": "issued 2017-04-30; in force 2017-05-01",
+          "gazette": "al-Jarida al-Rasmiya no. 17 mukarrar (a), 30 Apr 2017 (verified)",
+          "source_url": "https://manshurat.org/node/20939",
+          "pdf_url": "https://manshurat.org/file/29650/download?token=HpNXms1o",
+          "text_available": "scan (1 page)"
+        }
+      ],
+      "all_texts_free": true,
+      "needs_ocr": "yes, about 8 clean pages; Wikisource text usable as a cross-check"
+    },
+    {
+      "law": "Law regulating presidential elections",
+      "law_ar": "قانون تنظيم الانتخابات الرئاسية",
+      "number_year": "174/2005",
+      "rank": 2,
+      "original": {
+        "act": "Law 174/2005 (President Mubarak)",
+        "issued": "2005-07-02",
+        "in_force": "2005-07-03",
+        "gazette": "al-Jarida al-Rasmiya, 2 Jul 2005 per Manshurat (issue number not verified)",
+        "source_url": "https://manshurat.org/node/36",
+        "pdf_url": "https://manshurat.org/file/64/download?token=-XxxYvab",
+        "text_available": "scan (2.7 MB, not downloaded); html on Wikisource (original text, unsourced)",
+        "alt_urls": ["https://ar.wikisource.org/wiki/القانون_رقم_174_لسنة_2005_بتنظيم_الانتخابات_الرئاسية"]
+      },
+      "amendments": [
+        {
+          "act": "SCAF Decree-law 12/2012 amending Law 174/2005",
+          "date": "issued 2012-01-19; in force 2012-01-20",
+          "gazette": "al-Jarida al-Rasmiya no. 3 (tabi'), 19 Jan 2012 (verified)",
+          "source_url": "https://manshurat.org/node/4255",
+          "pdf_url": "https://manshurat.org/file/7408/download?token=GwuXoPQc",
+          "text_available": "scan (7 pages)"
+        },
+        {
+          "act": "Law 15/2012 amending Law 174/2005 as amended by Decree-law 12/2012",
+          "date": "issued 2012-03-25; in force 2012-03-27",
+          "gazette": "al-Jarida al-Rasmiya no. 13 (mukarrar), 26 Mar 2012 (verified)",
+          "source_url": "https://manshurat.org/node/3618",
+          "pdf_url": "https://manshurat.org/file/6315/download?token=BpII6mLt",
+          "text_available": "scan (2 pages)"
+        },
+        {
+          "act": "Law 22/2012 amending Law 174/2005 (and, per Manshurat's title, the nationality law)",
+          "date": "issued 2012-05-20; in force 2012-05-21",
+          "gazette": "al-Jarida al-Rasmiya no. 20 (mukarrar), 20 May 2012 (verified)",
+          "source_url": "https://manshurat.org/node/3619",
+          "pdf_url": "https://manshurat.org/file/6317/download?token=6BKTswJ1",
+          "text_available": "scan (2 pages)"
+        },
+        {
+          "act": "Decree-law 22/2014 regulating presidential elections (replaces 174/2005; express repeal clause NOT verified)",
+          "date": "issued 2014-03-08; in force 2014-03-09",
+          "gazette": "not verified",
+          "source_url": "https://manshurat.org/node/4222",
+          "pdf_url": "https://manshurat.org/file/7342/download?token=fGuYx-d6",
+          "text_available": "scan (411 KB)"
+        }
+      ],
+      "all_texts_free": true,
+      "needs_ocr": "yes; Wikisource text of the original as a cross-check. Open question: any 2005-2011 amendments Manshurat does not list"
+    },
+    {
+      "law": "Personal Status Law (decree-law) 25/1929",
+      "law_ar": "قانون الأحوال الشخصية رقم 25 لسنة 1929",
+      "number_year": "25/1929",
+      "rank": 3,
+      "original": {
+        "act": "Decree-law 25/1929 (King Fuad I)",
+        "issued": "1929-03-10",
+        "in_force": "not given by Manshurat",
+        "gazette": "al-Waqa'i' al-Misriyya, 25 Mar 1929 per Manshurat (issue number not verified)",
+        "source_url": "https://manshurat.org/node/12369",
+        "pdf_url": "https://manshurat.org/file/22993/download?token=y6hu--1y",
+        "text_available": "scan (195 KB, not downloaded; 1929 typography, OCR harder)"
+      },
+      "amendments": [
+        {"act": "Law 103/1958 (missing persons)", "date": "1958", "gazette": "not verified", "source_url": "https://manshurat.org/node/12371", "text_available": "scan (not checked)"},
+        {"act": "Law 44/1979 (struck down by the SCC in 1985; from memory, not verified)", "date": "1979", "gazette": "not verified", "source_url": "https://manshurat.org/node/12464", "text_available": "scan (not checked)"},
+        {"act": "Law 100/1985", "date": "1985", "gazette": "not verified", "source_url": "https://manshurat.org/node/12372", "text_available": "scan (not checked)"},
+        {"act": "Law 33/1992 (missing persons; armed forces pensions)", "date": "1992", "gazette": "not verified", "source_url": "https://manshurat.org/node/12375", "text_available": "scan (not checked)"},
+        {"act": "Amendment of art. 20 (custody of minors), act number not given", "date": "not verified", "gazette": "not verified", "source_url": "https://manshurat.org/node/12474", "text_available": "scan (not checked)"},
+        {"act": "Law 2/2006 (missing persons)", "date": "2006", "gazette": "not verified", "source_url": "https://manshurat.org/node/12478", "text_available": "scan (not checked)"},
+        {"act": "Law 140/2017 (missing persons)", "date": "2017", "gazette": "not verified", "source_url": "https://manshurat.org/node/24999", "text_available": "scan (not checked)"}
+      ],
+      "all_texts_free": "probably (all on Manshurat as PDFs); not checked one by one",
+      "needs_ocr": "yes, 1929-1985 scans of mixed quality; companion law 25/1920 (https://manshurat.org/node/879) shares amending acts 44/1979 and 100/1985"
+    },
+    {
+      "law": "Law regulating the exercise of political rights",
+      "law_ar": "قانون تنظيم مباشرة الحقوق السياسية",
+      "number_year": "73/1956",
+      "rank": 4,
+      "original": {
+        "act": "Law 73/1956",
+        "issued": "1956-03-03",
+        "in_force": "1956-03-04",
+        "gazette": "al-Waqa'i' al-Misriyya no. 18 bis (a), Mar 1956 per mohamah.net (not verified)",
+        "source_url": "https://manshurat.org/node/1560",
+        "pdf_url": "https://manshurat.org/file/2487/download?token=zZOWNk_p",
+        "text_available": "scan (418 KB, not downloaded)"
+      },
+      "amendments": [
+        {"act": "Law 23/1972", "date": "1972", "gazette": "not verified", "source_url": "https://manshurat.org/node/1569", "text_available": "scan (not checked)"},
+        {"act": "Law 76/1976", "date": "1976", "gazette": "not verified", "source_url": "https://manshurat.org/node/34", "text_available": "scan (not checked)"},
+        {"act": "Law 46/1984", "date": "1984", "gazette": "not verified", "source_url": "https://manshurat.org/node/33", "text_available": "scan (not checked)"},
+        {"act": "Amendment of 1990 (number not given)", "date": "1990", "gazette": "not verified", "source_url": "https://manshurat.org/node/77", "text_available": "scan (not checked)"},
+        {"act": "Amendment of 1994 (number not given)", "date": "1994", "gazette": "not verified", "source_url": "https://manshurat.org/node/78", "text_available": "scan (not checked)"},
+        {"act": "Law 13/2000", "date": "2000", "gazette": "not verified", "source_url": "https://manshurat.org/node/14", "text_available": "scan (not checked); also listed again as node 27330"},
+        {"act": "Law 167/2000 (judicial supervision)", "date": "2000", "gazette": "not verified", "source_url": "https://manshurat.org/node/27665", "text_available": "scan (not checked)"},
+        {"act": "Law 1/2002 (art. 24)", "date": "2002", "gazette": "not verified", "source_url": "https://manshurat.org/node/26871", "text_available": "scan (not checked)"},
+        {"act": "Law 18/2007 (Part One bis, Supreme Elections Committee)", "date": "2007", "gazette": "not verified", "source_url": "https://manshurat.org/node/28340", "text_available": "scan (not checked)"},
+        {"act": "Law 110/2010", "date": "2010", "gazette": "not verified", "source_url": "https://manshurat.org/node/26867", "text_available": "scan (not checked)"},
+        {"act": "Decree-law 46/2011", "date": "2011", "gazette": "not verified", "source_url": "https://manshurat.org/node/3008", "text_available": "scan (not checked); duplicate entry node 3043"},
+        {"act": "Decree-law 110/2011", "date": "2011", "gazette": "not verified", "source_url": "https://manshurat.org/node/3044", "text_available": "scan (not checked)"},
+        {"act": "Decree-law 124/2011", "date": "2011", "gazette": "not verified", "source_url": "https://manshurat.org/node/3047", "text_available": "scan (not checked)"},
+        {"act": "Decree-law 132/2011", "date": "2011", "gazette": "not verified", "source_url": "https://manshurat.org/node/3053", "text_available": "scan (not checked)"},
+        {"act": "Decree-law 241/2011", "date": "2011", "gazette": "not verified", "source_url": "https://manshurat.org/node/3006", "text_available": "scan (not checked)"},
+        {"act": "Law 17/2012", "date": "2012", "gazette": "not verified", "source_url": "https://manshurat.org/node/3563", "text_available": "scan (not checked)"},
+        {"act": "Law 108/2012", "date": "2012", "gazette": "not verified", "source_url": "https://manshurat.org/node/3616", "text_available": "scan (not checked)"},
+        {"act": "Law 2/2013", "date": "2013", "gazette": "not verified", "source_url": "https://manshurat.org/node/3264", "text_available": "scan (not checked)"},
+        {"act": "Law 161/2013", "date": "2013", "gazette": "not verified", "source_url": "https://manshurat.org/node/3260", "text_available": "scan (not checked)"},
+        {"act": "Law 8/2014 (expatriate-voter committees)", "date": "2014", "gazette": "not verified", "source_url": "https://manshurat.org/node/4228", "text_available": "scan (not checked)"},
+        {"act": "Law 9/2014", "date": "2014", "gazette": "not verified", "source_url": "https://manshurat.org/node/4227", "text_available": "scan (not checked)"},
+        {"act": "Law 45/2014 repeals Law 73/1956 (art. 2 of the issuing law)", "date": "issued 2014-06-05; in force 2014-06-06", "gazette": "al-Jarida al-Rasmiya no. 23 (tabi'), 5 Jun 2014 per alberonsy.com (not verified from the scan)", "source_url": "https://manshurat.org/node/4220", "text_available": "scan (578 KB); NOT listed in Manshurat's relations for 73/1956"}
+      ],
+      "all_texts_free": "probably; about 22 acts, not checked one by one",
+      "needs_ocr": "yes, about 22 acts across 1956-2014"
+    },
+    {
+      "law": "Labour Law",
+      "law_ar": "قانون العمل",
+      "number_year": "14/2025",
+      "rank": 5,
+      "original": {
+        "act": "Law 14/2025",
+        "issued": "2025-05-03",
+        "in_force": "2025-09-01",
+        "gazette": "al-Jarida al-Rasmiya, 3 May 2025 per Manshurat (issue number not verified)",
+        "source_url": "https://manshurat.org/node/76603",
+        "pdf_url": "https://manshurat.org/file/89254/download?token=aN3Nv2Ig",
+        "text_available": "scan (957 KB, not downloaded); html on Wikisource",
+        "alt_urls": ["https://ar.wikisource.org/wiki/قانون_العمل_14_لسنة_2025_-_مصر", "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=118430"]
+      },
+      "amendments": [],
+      "all_texts_free": true,
+      "needs_ocr": "optional (Wikisource text exists). No amendments found, so it makes a one-commit history; useful only to test scale (about 300 articles)"
+    }
+  ],
+  "rejected_for_pilot": [
+    {
+      "law": "Penal Code 58/1937",
+      "reason": "Manshurat lists 60+ amending acts (1946-2021) and that list is still incomplete. Manshurat has an HTML consolidation 'last amended 15 Aug 2021 by Law 141/2021' (https://manshurat.org/node/14677) but no per-article history. Scan of original: https://manshurat.org/node/23881. WIPO Lex has consolidations to 2003 and to 2 Apr 2018. Too large for a pilot."
+    },
+    {
+      "law": "Civil Code 131/1948",
+      "reason": "Few amendments (WIPO Lex consolidation 'amended up to Law No. 55 of 1970'), but about 1,149 articles and a 1948 typeset original. Amendment list not checked on Manshurat. A good second phase, not a pilot."
+    }
+  ]
+}
