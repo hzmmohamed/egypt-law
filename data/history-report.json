@@ -1,0 +1,288 @@
+{
+ "commits": [
+  {
+   "date": "1923-04-19",
+   "title": "دستور 1923",
+   "constitution": "1923",
+   "articles": 170,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1930-10-22",
+   "title": "دستور 1930",
+   "constitution": "1930",
+   "articles": 156,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1934-11-30",
+   "title": "إلغاء دستور 1930",
+   "constitution": null,
+   "articles": 0,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1935-12-12",
+   "title": "عودة دستور 1923",
+   "constitution": "1923",
+   "articles": 170,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1951-10-16",
+   "title": "تعديل المادتين 159 و160 من دستور 1923",
+   "constitution": "1923",
+   "articles": 170,
+   "amended": [
+    "159",
+    "160"
+   ],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1952-12-10",
+   "title": "سقوط دستور 1923",
+   "constitution": null,
+   "articles": 0,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1956-06-23",
+   "title": "دستور 1956",
+   "constitution": "1956",
+   "articles": 196,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1958-03-05",
+   "title": "دستور 1958 المؤقت",
+   "constitution": "1958",
+   "articles": 73,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1964-03-24",
+   "title": "دستور 1964 المؤقت",
+   "constitution": "1964",
+   "articles": 169,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1969-01-07",
+   "title": "إضافة حكم إلى المادة 94 من دستور 1964",
+   "constitution": "1964",
+   "articles": 169,
+   "amended": [
+    "94"
+   ],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1971-09-11",
+   "title": "دستور جمهورية مصر العربية 1971",
+   "constitution": "1971",
+   "articles": 193,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "1980-05-22",
+   "title": "تعديل دستور 1971 (1980)",
+   "constitution": "1971",
+   "articles": 211,
+   "amended": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "77"
+   ],
+   "added": [
+    "194",
+    "195",
+    "196",
+    "197",
+    "198",
+    "199",
+    "200",
+    "201",
+    "202",
+    "203",
+    "204",
+    "205",
+    "206",
+    "207",
+    "208",
+    "209",
+    "210",
+    "211"
+   ],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "2005-05-26",
+   "title": "تعديل المادة 76 من دستور 1971 (2005)",
+   "constitution": "1971",
+   "articles": 212,
+   "amended": [
+    "76"
+   ],
+   "added": [
+    "192-bis"
+   ],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "2007-03-27",
+   "title": "تعديلات دستور 1971 (2007)",
+   "constitution": "1971",
+   "articles": 212,
+   "amended": [
+    "1",
+    "4",
+    "5",
+    "12",
+    "24",
+    "30",
+    "33",
+    "37",
+    "56",
+    "59",
+    "62",
+    "73",
+    "74",
+    "76",
+    "78",
+    "82",
+    "84",
+    "85",
+    "88",
+    "94",
+    "115",
+    "118",
+    "127",
+    "133",
+    "136",
+    "138",
+    "141",
+    "161",
+    "173",
+    "179",
+    "180",
+    "194",
+    "195",
+    "205"
+   ],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "2011-02-13",
+   "title": "تعطيل دستور 1971",
+   "constitution": null,
+   "articles": 0,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "2012-12-25",
+   "title": "دستور جمهورية مصر العربية 2012",
+   "constitution": "2012",
+   "articles": 236,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "2013-07-03",
+   "title": "تعطيل دستور 2012",
+   "constitution": null,
+   "articles": 0,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "2014-01-18",
+   "title": "دستور جمهورية مصر العربية 2014",
+   "constitution": "2014",
+   "articles": 247,
+   "amended": [],
+   "added": [],
+   "removed": [],
+   "problems": []
+  },
+  {
+   "date": "2019-04-23",
+   "title": "تعديلات دستور 2014 (استفتاء أبريل 2019)",
+   "constitution": "2014",
+   "articles": 257,
+   "amended": [
+    "102",
+    "140",
+    "160",
+    "185",
+    "189",
+    "190",
+    "193",
+    "200",
+    "204",
+    "234",
+    "243",
+    "244"
+   ],
+   "added": [
+    "150-bis",
+    "241-bis",
+    "244-bis",
+    "248",
+    "249",
+    "250",
+    "251",
+    "252",
+    "253",
+    "254"
+   ],
+   "removed": [],
+   "problems": []
+  }
+ ],
+ "problems": []
+}

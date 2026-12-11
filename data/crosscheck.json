@@ -1,0 +1,230 @@
+{
+ "c1923": {
+  "against": "ocr_1923",
+  "articles": 170,
+  "median": 0.995,
+  "flagged": [
+   {
+    "article": "77",
+    "similarity": 0.324,
+    "ocr_article": "76"
+   },
+   {
+    "article": "12",
+    "similarity": 0.327,
+    "ocr_article": "10"
+   },
+   {
+    "article": "99",
+    "similarity": 0.484,
+    "ocr_article": "98"
+   },
+   {
+    "article": "1",
+    "similarity": 0.614,
+    "ocr_article": "1"
+   },
+   {
+    "article": "170",
+    "similarity": 0.691,
+    "ocr_article": "168"
+   },
+   {
+    "article": "119",
+    "similarity": 0.71,
+    "ocr_article": "117"
+   },
+   {
+    "article": "81",
+    "similarity": 0.764,
+    "ocr_article": "80"
+   },
+   {
+    "article": "161",
+    "similarity": 0.791,
+    "ocr_article": "159"
+   },
+   {
+    "article": "100",
+    "similarity": 0.797,
+    "ocr_article": "98"
+   },
+   {
+    "article": "73",
+    "similarity": 0.808,
+    "ocr_article": "73"
+   },
+   {
+    "article": "93",
+    "similarity": 0.836,
+    "ocr_article": "92"
+   },
+   {
+    "article": "56",
+    "similarity": 0.873,
+    "ocr_article": "56"
+   },
+   {
+    "article": "76",
+    "similarity": 0.874,
+    "ocr_article": "76"
+   },
+   {
+    "article": "58",
+    "similarity": 0.895,
+    "ocr_article": "58"
+   }
+  ]
+ },
+ "c1930": {
+  "against": "ocr_1930",
+  "articles": 156,
+  "median": 0.994,
+  "flagged": [
+   {
+    "article": "156",
+    "similarity": 0.239,
+    "ocr_article": "156"
+   },
+   {
+    "article": "31",
+    "similarity": 0.768,
+    "ocr_article": "31"
+   },
+   {
+    "article": "152",
+    "similarity": 0.772,
+    "ocr_article": "152"
+   },
+   {
+    "article": "109",
+    "similarity": 0.778,
+    "ocr_article": "109"
+   },
+   {
+    "article": "88",
+    "similarity": 0.818,
+    "ocr_article": "88"
+   },
+   {
+    "article": "135",
+    "similarity": 0.821,
+    "ocr_article": "135"
+   },
+   {
+    "article": "108",
+    "similarity": 0.828,
+    "ocr_article": "108"
+   },
+   {
+    "article": "68",
+    "similarity": 0.849,
+    "ocr_article": "68"
+   },
+   {
+    "article": "73",
+    "similarity": 0.875,
+    "ocr_article": "73"
+   },
+   {
+    "article": "22",
+    "similarity": 0.878,
+    "ocr_article": "22"
+   }
+  ]
+ },
+ "c1956": {
+  "against": "ocr_1956",
+  "articles": 196,
+  "median": 1.0,
+  "flagged": [
+   {
+    "article": "40",
+    "similarity": 0.321,
+    "ocr_article": "39"
+   },
+   {
+    "article": "173",
+    "similarity": 0.422,
+    "ocr_article": "172"
+   },
+   {
+    "article": "150",
+    "similarity": 0.797,
+    "ocr_article": "150"
+   },
+   {
+    "article": "119",
+    "similarity": 0.826,
+    "ocr_article": "119"
+   },
+   {
+    "article": "100",
+    "similarity": 0.894,
+    "ocr_article": "100"
+   }
+  ]
+ },
+ "c1964": {
+  "against": "ocr_1964",
+  "articles": 169,
+  "median": 1.0,
+  "flagged": [
+   {
+    "article": "103",
+    "similarity": 0.305,
+    "ocr_article": "100"
+   },
+   {
+    "article": "32",
+    "similarity": 0.319,
+    "ocr_article": "31"
+   },
+   {
+    "article": "26",
+    "similarity": 0.34,
+    "ocr_article": "28"
+   },
+   {
+    "article": "168",
+    "similarity": 0.431,
+    "ocr_article": "166"
+   },
+   {
+    "article": "101",
+    "similarity": 0.558,
+    "ocr_article": "101"
+   },
+   {
+    "article": "6",
+    "similarity": 0.6,
+    "ocr_article": "6"
+   },
+   {
+    "article": "99",
+    "similarity": 0.743,
+    "ocr_article": "99"
+   },
+   {
+    "article": "143",
+    "similarity": 0.774,
+    "ocr_article": "142"
+   },
+   {
+    "article": "46",
+    "similarity": 0.835,
+    "ocr_article": "46"
+   },
+   {
+    "article": "167",
+    "similarity": 0.84,
+    "ocr_article": "166"
+   },
+   {
+    "article": "45",
+    "similarity": 0.86,
+    "ocr_article": "45"
+   }
+  ]
+ }
+}
