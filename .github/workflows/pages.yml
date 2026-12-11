@@ -24,11 +24,12 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Check the history rebuilds from the saved sources
         # The Kedro pipeline (flake dev shell) rebuilds the history in data/history;
-        # its final text must equal constitution/, and its outputs the committed ones.
+        # its final texts must equal constitution/ and laws/, and its outputs the committed ones.
         run: |
           nix develop -c kedro run
-          git -C data/history archive HEAD constitution | tar -x -C "$RUNNER_TEMP"
+          git -C data/history archive HEAD constitution laws | tar -x -C "$RUNNER_TEMP"
           diff -r constitution "$RUNNER_TEMP/constitution"
+          diff -r laws "$RUNNER_TEMP/laws"
           git diff --exit-code -- data/documents.json data/history-report.json data/crosscheck.json
       - name: Build the site
         run: python3 tools/site.py _site/index.html
