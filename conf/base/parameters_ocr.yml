@@ -1,5 +1,14 @@
 ocr:
-  dpi: 300
-  lang: ara
-  psm: 4        # a single column of text of variable sizes
   workers: 16
+  defaults:
+    dpi: 400      # the book scans are ~520 dpi; 400 with psm 6 drops no lines in tests, 300 with psm 4 did
+    lang: ara
+    psm: 6        # one uniform block of text
+  documents:
+    # Official Gazette facsimiles: low-resolution black-and-white images.
+    EG-CON.1971:
+      dpi: 216    # page is 1696 pt for a 1696 px image: 3x
+      columns: 2
+    EG-CON.1980-Am: {dpi: 216}
+    EG-CON.2005-Am: {dpi: 216}
+    EG-CON.2007-Am: {dpi: 216}

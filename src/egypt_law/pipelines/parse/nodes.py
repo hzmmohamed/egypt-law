@@ -137,9 +137,6 @@ def parse_wikisource(text: str, spec: dict) -> dict:
 # --- OCR ---------------------------------------------------------------------
 
 PAGE = re.compile(r"^=== page (\d+) \((ocr|text-layer)\) ===$")
-OCR_ARTICLE = re.compile(
-    r"^[\(\)\[\]{}«»\s]*(?:ال)?ماد[ةه][^ء-ي]{0,12}(مكرر)?[^ء-ي]{0,6}$"
-)
 SENTENCE_END = (".", ":", "؛", "؟", "!", "»")
 
 
@@ -175,30 +172,51 @@ def _paragraphs(lines: list[str]) -> str:
     return re.sub(r"\s+([.،؛:])", r"\1", text)
 
 
+LETTER = re.compile(r"[\u0621-\u064a]")
+HEAD_WORD = re.compile(r"\(?\s*(?:ال)?ماد[ةه]")
+STRUCT_HEAD = re.compile(
+    r"^(الباب|الفصل|الفرع|القسم)\s+(ال[\u0621-\u064a]+|[0-9٠-٩]+)(?:\s*[-–ـ:]+\s*|\s+)?(.*)$"
+)
+
+
+def is_ocr_heading(line: str) -> bool:
+    """'(مادة ٥)' as OCR reads it: the word plus at most a few stray letters
+    (Tesseract often reads Arabic-Indic digits as letters)."""
+    if len(line) > 24:
+        return False
+    m = HEAD_WORD.search(line)
+    if not m:
+        return False
+    rest = (line[: m.start()] + line[m.end() :]).replace("مكرر", "")
+    return len(LETTER.findall(rest)) <= 3
+
+
 def parse_ocr(text: str, spec: dict) -> dict:
     """OCR text -> document. Articles are numbered in order of appearance.
 
     spec keys used here:
-      pages:        [first, last] page range holding the constitution body
-      expected:     number of articles; a mismatch is an error
+      pages:         [first, last] page range holding the constitution body
+      expected:      number of articles; a mismatch is an error
       first_article: number of the first article (default 1)
-      skip_lines:   regexes of lines to drop (running heads etc.)
+      skip_lines:    regexes of lines to drop (running heads etc.)
+      force_heading: regexes of lines that are article headings OCR mangled
     """
     skip = [re.compile(p) for p in spec.get("skip_lines", ())]
+    force = [re.compile(p) for p in spec.get("force_heading", ())]
     lines = [
         ln
         for ln in _ocr_lines(text, spec.get("pages"))
         if not any(p.search(ln) for p in skip)
     ]
     doc = _doc()
-    crumbs = {"الباب": None, "الفصل": None, "الفرع": None}
-    order = list(crumbs)
+    levels = ["الباب", "الفصل", "الفرع", "القسم"]
+    crumbs = dict.fromkeys(levels)
     n = spec.get("first_article", 1) - 1
     cur, buf, pre = None, [], []
-    pending_struct = None  # a structure word waiting for its title on the next line
+    want_title = None  # structure heading whose title is on the next line
 
     def crumb():
-        return " › ".join(crumbs[k] for k in order if crumbs[k])
+        return " › ".join(crumbs[k] for k in levels if crumbs[k])
 
     def flush():
         nonlocal cur, buf
@@ -207,37 +225,26 @@ def parse_ocr(text: str, spec: dict) -> dict:
         cur, buf = None, []
 
     for ln in lines:
-        if pending_struct:
-            word, head = pending_struct
-            crumbs[word] = f"{head} {ln}".strip()
-            for deeper in order[order.index(word) + 1 :]:
-                crumbs[deeper] = None
-            pending_struct = None
+        if want_title:
+            crumbs[want_title] += " " + ln
+            want_title = None
             continue
-        if OCR_ARTICLE.match(ln):
+        if is_ocr_heading(ln) or any(p.search(ln) for p in force):
             flush()
-            n += 1
             bis = "مكرر" in ln
-            if bis:
-                n -= 1
+            if not bis:
+                n += 1
             cur = (f"{n}-bis" if bis else str(n), crumb())
             continue
-        s = STRUCT.match(ln)
-        if s and len(ln.split()) <= 4:
+        s = STRUCT_HEAD.match(ln)
+        if s and len(ln.split()) <= 10 and not ln.endswith(SENTENCE_END[:1]):
             flush()
-            pending_struct = (s.group(1), ln)
-            continue
-        if (
-            s
-            and len(ln.split()) <= 12
-            and cur is None
-            or (s and not buf and cur is None)
-        ):
-            flush()
-            word = s.group(1)
-            crumbs[word] = ln
-            for deeper in order[order.index(word) + 1 :]:
+            word, title = s.group(1), s.group(3).strip()
+            crumbs[word] = f"{word} {s.group(2)}" + (f" {title}" if title else "")
+            for deeper in levels[levels.index(word) + 1 :]:
                 crumbs[deeper] = None
+            if not title:
+                want_title = word
             continue
         if cur is None:
             pre.append(ln)
