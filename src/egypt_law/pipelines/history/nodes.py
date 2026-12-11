@@ -51,8 +51,8 @@ def render(key: str, crumb: str, text: str) -> str:
     return head + text.strip() + "\n"
 
 
-def write_state(repo: Path, doc: dict | None) -> None:
-    d = repo / "constitution"
+def write_state(repo: Path, doc: dict | None, target: str = "constitution") -> None:
+    d = repo / target
     if d.exists():
         shutil.rmtree(d)
     if doc is None:
@@ -114,7 +114,10 @@ def _message(ev: dict, diff: dict, prov: dict) -> str:
     if ev.get("date_note"):
         lines += ["", _wrap("Date: " + ev["date_note"])]
     lines += ["", f"In-force: {ev['date']}"]
-    lines.append(f"Constitution: {ev.get('constitution') or 'none'}")
+    if ev.get("law"):
+        lines.append(f"Law: {ev['law']}")
+    else:
+        lines.append(f"Constitution: {ev.get('constitution') or 'none'}")
     lines += [f"Source: {s}" for s in ev.get("sources", [])]
     files = sorted({m for src in prov for m in LOCAL.findall(src)})
     lines += [f"Source-sha256: {_sha(f)} {f}" for f in files if Path(f).exists()]
@@ -130,18 +133,30 @@ def _sort(keys):
     return sorted(keys, key=k)
 
 
-def build_history(documents: dict, timeline: list, params: dict) -> dict:
+def merge_timelines(*timelines: list) -> list:
+    """One timeline in date order; on the same day, constitutional events first."""
+    events = [ev for t in timelines for ev in (t or [])]
+    return sorted(events, key=lambda ev: (ev["date"], 1 if ev.get("law") else 0))
+
+
+def build_history(
+    documents: dict, timeline: list, laws_timeline: list, params: dict
+) -> dict:
+    timeline = merge_timelines(timeline, laws_timeline)
     repo = Path(params["path"])
     if repo.exists():
         shutil.rmtree(repo)
     repo.mkdir(parents=True)
     _git(repo, "init", "-q", "-b", "main")
 
-    prev_doc, prev_const = None, None
+    prev: dict[str, tuple] = {}  # target -> (doc, series) of its last event
     report = []
     for i, ev in enumerate(timeline):
         doc = documents[ev["document"]] if ev.get("document") else None
-        const = ev.get("constitution")
+        target = ev.get("target", "constitution")
+        # A series is one text and its amendments: a constitution, or a law.
+        const = ev.get("law") or ev.get("constitution")
+        prev_doc, prev_const = prev.get(target, (None, None))
         before = prev_doc["articles"] if prev_doc and prev_const == const else {}
         now = doc["articles"] if doc else {}
         diff = {
@@ -166,7 +181,7 @@ def build_history(documents: dict, timeline: list, params: dict) -> dict:
         if doc:
             for k in doc["order"]:
                 prov[doc["provenance"][k]] = prov.get(doc["provenance"][k], 0) + 1
-        write_state(repo, doc)
+        write_state(repo, doc, target)
         when = git_date(ev["date"], i)
         env = {
             "GIT_AUTHOR_NAME": ev["act"],
@@ -190,13 +205,14 @@ def build_history(documents: dict, timeline: list, params: dict) -> dict:
             {
                 "date": ev["date"],
                 "title": ev["title"],
+                "target": target,
                 "constitution": const,
                 "articles": len(now),
                 **diff,
                 "problems": problems,
             }
         )
-        prev_doc, prev_const = doc, const
+        prev[target] = (doc, const)
     bad = [r for r in report if r["problems"]]
     if bad and params.get("strict", True):
         raise ValueError(f"amendment checks failed: {bad}")

@@ -1,0 +1,36 @@
+# Ordinary laws: one entry per change in force, merged into the history by
+# date. Each law lives in its own folder (target); the trailer is Law:.
+# Pilot: Law 107/2013 (design/laws/feasibility.md).
+
+laws_timeline:
+  - date: "2013-11-25"
+    act: "قرار رئيس الجمهورية بالقانون رقم 107 لسنة 2013"
+    title: "قانون تنظيم الحق في الاجتماعات العامة والمواكب والتظاهرات السلمية"
+    law: "107/2013"
+    target: laws/107-2013
+    document: l107_2013
+    summary: "Decree-law 107 of 2013 regulating the right to public meetings, processions and peaceful demonstrations, issued by the interim President (Official Gazette no. 47 bis, 24 Nov 2013)."
+    sources: ["https://manshurat.org/node/6547"]
+    date_note: "In force the day after publication in the Gazette (24 Nov 2013)."
+
+  - date: "2016-12-16"
+    act: "المحكمة الدستورية العليا، القضية 160 لسنة 36 قضائية دستورية"
+    title: "عدم دستورية الفقرة الأولى من المادة 10 من القانون 107 لسنة 2013"
+    law: "107/2013"
+    target: laws/107-2013
+    document: l107_2016
+    changes: ["10"]
+    summary: "The Supreme Constitutional Court (ruling of 3 Dec 2016) holds art. 10, para. 1 unconstitutional (the Interior Minister's power to cancel, postpone or move a notified demonstration); para. 2 falls with it. Article 10 is removed."
+    sources: ["https://manshurat.org/node/65830"]
+    date_note: "A ruling of unconstitutionality bars applying the provision from the day after its publication in the Gazette (SCC Law 48/1979, art. 49); publication 15 Dec 2016 per Manshurat, not yet checked against the Gazette."
+
+  - date: "2017-05-01"
+    act: "القانون رقم 14 لسنة 2017"
+    title: "تعديل المادة 10 من القانون 107 لسنة 2013"
+    law: "107/2013"
+    target: laws/107-2013
+    document: l107_2017
+    changes: ["10"]
+    summary: "Law 14 of 2017 enacts a new art. 10: the Interior Minister or security director may ask the urgent-matters judge to cancel, postpone or move a demonstration."
+    sources: ["https://manshurat.org/node/20939"]
+    date_note: "In force the day after publication in the Gazette (no. 17 bis (a), 30 Apr 2017)."

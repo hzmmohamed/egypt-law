@@ -8,7 +8,12 @@ def create_pipeline(**kwargs) -> Pipeline:
         [
             node(
                 build_history,
-                inputs=["documents", "params:timeline", "params:history"],
+                inputs=[
+                    "documents",
+                    "params:timeline",
+                    "params:laws_timeline",
+                    "params:history",
+                ],
                 outputs="history_report",
                 name="build_history",
             )

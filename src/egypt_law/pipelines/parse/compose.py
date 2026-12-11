@@ -45,12 +45,19 @@ def _lines(s) -> str:
     )
 
 
-def _transcribed(files: list[tuple[str, dict]]) -> dict:
-    """One document from one or more transcription files (in order)."""
+def _transcribed(files: list[tuple[str, dict]], field: str = "articles") -> dict:
+    """One document from one or more transcription files (in order).
+
+    field: which mapping holds the articles; "replaces" reads an amending
+    law's new texts ({key: text}) instead of its own articles.
+    """
     arts, prov, pre = {}, {}, []
     for name, data in files:
-        pre.append(_lines(data.get("preamble")))
-        for k, a in (data.get("articles") or {}).items():
+        if field == "articles":
+            pre.append(_lines(data.get("preamble")))
+        for k, a in (data.get(field) or {}).items():
+            if not isinstance(a, dict):
+                a = {"text": a}
             key = re.sub(r"^(\d+)\s*مكرر[اًا]*$", r"\1-bis", str(k).strip())
             if key in arts:
                 raise ValueError(f"{name}: article {key} transcribed twice")
@@ -88,7 +95,9 @@ def builder(wikisource: dict, ocr: dict, transcribed: dict, specs: dict):
             doc = _normalise(doc, f"data/ocr/{spec['scan']}.txt (OCR)")
         elif kind == "transcribed":
             files = spec.get("files") or [spec["file"]]
-            doc = _transcribed([(f, transcribed[f]()) for f in files])
+            doc = _transcribed(
+                [(f, transcribed[f]()) for f in files], spec.get("field", "articles")
+            )
             doc = _normalise(doc, "")
         elif kind == "compose":
             doc = _compose(spec, get)

@@ -12,3 +12,10 @@ ocr:
     EG-CON.1980-Am: {dpi: 216}
     EG-CON.2005-Am: {dpi: 216}
     EG-CON.2007-Am: {dpi: 216}
+
+ocr_manshurat:
+  workers: 16
+  defaults:
+    dpi: 216      # Gazette page images at 1340 px per 1340 pt page: 3x
+    lang: ara
+    psm: 6

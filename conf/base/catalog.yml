@@ -50,3 +50,18 @@ crosscheck_report:
   save_args:
     ensure_ascii: false
     indent: 1
+
+# Gazette page scans from Manshurat (laws pilot), OCR'd like the UMN scans.
+manshurat_scans:
+  type: partitions.PartitionedDataset
+  path: sources/manshurat
+  filename_suffix: .pdf
+  dataset:
+    type: egypt_law.datasets.BytesDataset
+
+manshurat_ocr:
+  type: partitions.PartitionedDataset
+  path: data/ocr/manshurat
+  filename_suffix: .txt
+  dataset:
+    type: text.TextDataset

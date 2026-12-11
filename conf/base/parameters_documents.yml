@@ -185,6 +185,28 @@ documents:
     drop_crumb_below: "الباب السادس"   # the amendment deleted Part Six's chapter titles
     expected: 254
 
+  # --- Laws (pilot): Law 107/2013 on public meetings, processions and
+  # demonstrations. Gazette scans from manshurat.org, read off the images.
+  l107_2013:
+    kind: transcribed
+    file: law-107-2013
+  # 2016: the Supreme Constitutional Court holds art. 10 para. 1
+  # unconstitutional; para. 2 falls with it. The whole article lapses.
+  l107_2016:
+    kind: compose
+    base: l107_2013
+    drop: ["10"]
+  t14_2017:
+    kind: transcribed
+    file: law-14-2017
+    field: replaces              # the new text of art. 10
+  # 2017: Law 14/2017 enacts a new art. 10.
+  l107_2017:
+    kind: compose
+    base: l107_2016
+    take:
+      - {from: t14_2017, keys: ["10"], crumb_from: l107_2013}
+
 # Final texts checked against an independent OCR parse of a scan
 # (data/crosscheck.json lists the articles that disagree most).
 crosscheck:
