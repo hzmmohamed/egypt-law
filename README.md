@@ -34,6 +34,18 @@ Every Egyptian constitution from 1923 to today, with their amendments:
 | 2014-01-18 | Referendum of 14-15 Jan 2014 | Constitution of 2014: preamble and arts. 1-247 |
 | 2019-04-23 | Referendum of 20-22 Apr 2019 | Amends arts. 102, 140, 160, 185, 189, 190, 193, 200, 204, 234, 243, 244; adds 150 bis, 241 bis, 244 bis and Part Seven (Senate, arts. 248-254); deletes the chapter titles of Part Six |
 
+And the first law (a pilot, in `laws/107-2013/`):
+
+| In force | Author (the act) | What changed |
+|---|---|---|
+| 2013-11-25 | Decree-law 107/2013 | Law on public meetings, processions and peaceful demonstrations: preamble and arts. 1-25 |
+| 2016-12-16 | Supreme Constitutional Court, case 160/36 | Art. 10 para. 1 unconstitutional, para. 2 falls: art. 10 removed |
+| 2017-05-01 | Law 14/2017 | New art. 10 (the urgent-matters judge decides on cancelling or moving a demonstration) |
+
+Its texts were read off Official Gazette page scans from [Manshurat](https://manshurat.org)
+(`sources/manshurat/`, OCR in `data/ocr/manshurat/`). Law commits carry a `Law:` trailer
+instead of `Constitution:`. Which laws to add next, and from where: `design/laws/feasibility.md`.
+
 The constitutional declarations that governed the gaps (1953, 2011, 2013) are
 not in the history yet: in those periods `constitution/` is empty.
 
@@ -137,7 +149,7 @@ force, and `src/egypt_law/` holds the code.
   Law 176/1951 (in force on Gazette publication), 2005 (promulgation date used).
 - **Not yet checked against the Official Gazette (الجريدة الرسمية).** That is the authoritative
   text and the next step.
-- Only the constitutions so far: no laws, decrees or rulings.
+- Only the constitutions and one pilot law so far (Law 107/2013); the rest of the laws, decrees and rulings are not in yet.
 
 ## License
 

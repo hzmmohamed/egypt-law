@@ -1,0 +1,55 @@
+source: sources/manshurat/scc-160-36-2016.pdf
+note: Transcribed from the page images by an AI model (Claude), using Tesseract OCR as a draft; not yet checked by a person.
+gazette: "الجريدة الرسمية - العدد ٥٠ (تابع) فى ١٥ ديسمبر سنة ٢٠١٦"
+gazette_pages: "١٣–٢٧"
+court: المحكمة الدستورية العليا
+case: "160 لسنة 36 قضائية دستورية"
+case_as_printed: "القضية المقيدة بجدول المحكمة الدستورية العليا برقم ١٦٠ لسنة ٣٦ قضائية \" دستورية \" ."
+parties:
+  claimant: طارق محمد العوضى
+  respondents:
+    - رئيس الجمهورية
+    - رئيس مجلس الوزراء
+    - وزير الداخلية
+    - محافظ القاهرة
+    - مأمور قسم شرطة حدائق القبة
+session_date:
+  printed: "بالجلسة العلنية المنعقدة يوم السبت الثالث من ديسمبر سنة ٢٠١٦م، الموافق الرابع من ربيع الأول سنة ١٤٣٨ هـ."
+  iso: "2016-12-03"
+bench:
+  president: عبد الوهاب عبد الرازق
+operative_part: |
+  فلهذه الأسباب
+  حكمت المحكمة بعدم دستورية نص الفقرة الأولى من المادة العاشرة من قرار رئيس الجمهورية بالقانون رقم ١٠٧ لسنة ٢٠١٣ بتنظيم الحق فى الاجتماعات العامة والمواكب والتظاهرات السلمية، وسقوط نص الفقرة الثانية من هذه المادة، ورفض ما عدا ذلك من الطلبات، مع إلزام الحكومة المصروفات ومبلغ مائتى جنيه مقابل أتعاب المحاماة.
+operative_page: 15
+provisions_affected:
+  - {article: "10", paragraph: "1", effect: unconstitutional}
+  - {article: "10", paragraph: "2", effect: falls with it}
+  - {article: "8", paragraph: whole, effect: "challenge rejected (held consistent with the Constitution)"}
+constitution_articles_cited_for_art_10: "(١/١، ١/٧٣، ٢/٩٢، ٩٤) من الدستور"
+summary_en: >-
+  The claimant, whose planned march in Hadayek al-Qubba was blocked by the police, challenged articles 8 and 10 of decree-law 107/2013.
+  The Court rejected the formal challenge, holding that the interim President held original (not emergency) legislative power under the 8 July 2013 Constitutional Declaration, subject only to consulting the Cabinet, which the decree-law did.
+  It upheld article 8, finding that the notification requirements (the police station as recipient, the 3-to-15-working-day window, and the required details including subject, demands and slogans) fall within the legislature's discretion under article 73 of the 2014 Constitution.
+  It held article 10(1) unconstitutional because, by letting the Interior Minister or security director ban, postpone or move a notified assembly, it turned notification into a permit; any such restriction must instead be decided by the judiciary on evidence the administration presents, case by case.
+  Article 10(2), the grievance route against such a ban, fell with it as inseparable, and the remaining requests were dismissed.
+text_of_article_10_as_quoted:
+  page: 7
+  gazette_page: "١٩"
+  text: |
+    يجوز لوزير الداخلية أو مدير الأمن المختص فى حالة حصول جهات الأمن – وقبل الميعاد المحدد لبدء الاجتماع العام أو الموكب أو التظاهرة – على معلومات جدية أو دلائل عن وجود ما يهدد الأمن والسلم، أن يُصدر قرارًا مسببًا بمنع الاجتماع العام أو الموكب أو التظاهرة أو إرجائها أو نقلها إلى مكان آخر أو تغيير مسارها، على أن يُبلغ مقدمى الإخطار بذلك القرار قبل الميعاد المحدد بأربع وعشرين ساعة على الأقل.
+    ومع عدم الإخلال باختصاص محكمة القضاء الإدارى، يجوز لمقدمى الإخطار التظلم من قرار المنع أو الإرجاء إلى قاضى الأمور الوقتية بالمحكمة الابتدائية المختصة على أن يُصدر قراره على وجه السرعة.
+  differences_from_law_107_print:
+    - "Ruling « أن يُصدر قرارًا مسببًا »; Gazette 2013 « أن يصدر قرار مسببًا » (tanween/accusative ending added in the ruling)."
+    - "Ruling adds damma in « يُصدر » (twice) and « يُبلغ »; the 2013 print has no diacritics there."
+    - "Punctuation and typography only: the ruling sets « ، » and « . » without a preceding space and uses an en dash « – » for the parenthetical; the 2013 print uses spaced « ، » / « . » and « - »."
+    - "No other wording differences."
+pages_read: [1, 7, 15]
+pages_from_ocr_only: [2, 5, 6, 9, 10, 11, 12, 13, 14]
+illegible: []
+notes:
+  - "PDF pages 1-15 correspond to Gazette pages ١٣-٢٧."
+  - "pages_read lists pages checked line by line against the image (header and parties, art. 10 quotation, operative part). The summary draws on the OCR draft of the reasoning pages listed under pages_from_ocr_only, which were not proofread."
+  - "In the art. 10 quotation, the line beginning « ومع عدم الإخلال » starts at the margin without indentation, so the ruling's typesetting does not itself mark a paragraph break; it is split here to match the law's two paragraphs, which the ruling itself calls الفقرة الأولى and الفقرة الثانية."
+  - "The Tesseract draft of p. 7 dropped the line « ومع عدم الإخلال ... يجوز لمقدمى الإخطار », and the draft of p. 15 dropped « ورفض ما عدا ذلك من الطلبات، مع إلزام الحكومة المصروفات ومبلغ مائتى جنيه »; both restored from the image."
+  - "Opening quotation mark of the art. 10 quote is printed as a single straight mark, closing as « \" »; quotation marks are not reproduced in the text field."
