@@ -1,0 +1,131 @@
+# Story views (design/stories/decision.md): what the `stories` pipeline reads
+# beyond the texts and the timelines. Everything the page shows is computed from
+# these choices plus data/documents.json; nothing is typed into the page.
+#
+# Normalisation (src/egypt_law/pipelines/stories/nodes.py, norm()): diacritics
+# and tatweel removed; أ إ آ ٱ → ا; ى → ي; ة → ه; ؤ → و; ئ → ي; Arabic-Indic
+# digits → Western; runs of whitespace → one space. A word is a run of Arabic
+# letters or digits after that. Patterns below are regular expressions over the
+# normalised text, so they are written in normalised spelling (ه for ة, ي for ى).
+
+stories:
+  # A first year drawn dotted on the strip: the act's date is known, the day the
+  # text actually took effect is not.
+  uncertain_starts:
+    - date: "1935-12-12"
+      span_days: 365
+      note: "سرى فعليًا عند انعقاد البرلمان في 1936"
+
+  # ---- The presidency (decision 3B). Per document: the article that sets the
+  # term. null = the text has no such article (the row says so).
+  presidency:
+    articles:
+      c1956: "122"
+      c1958: null
+      c1964: "103"
+      c1964_1969: "103"
+      c1971: "77"
+      c1980: "77"
+      c2005: "77"
+      c2007: "77"
+      c2012: "133"
+      c2014: "140"
+      c2019: "140"
+    # Transitional provisions shown inside a row, apart from the general rule.
+    transitional:
+      c2019: ["241-bis"]
+    # Term length: the number word before "سنوات" in the article.
+    term_pattern: "(ست|اربع|خمس|سبع) سنوات"
+    numbers: {"ست": 6, "اربع": 4, "خمس": 5, "سبع": 7}
+    # Re-election: the first phrase found in the article decides. terms = how many
+    # terms in all the text allows (null: the text sets no number).
+    limits:
+      - phrase: "لمده تاليه ومتصله"
+        terms: 2
+        gloss: "مدة واحدة أخرى متصلة"
+      - phrase: "لمدد اخري"
+        terms: null
+        gloss: "«لمدد أخرى»: النص لا يحدد عدد المرات"
+      - phrase: "الا لمره واحده"
+        terms: 2
+        gloss: "مرة واحدة أخرى"
+      - phrase: "لاكثر من مدتين"
+        terms: 2
+        gloss: "مدتان متتاليتان على الأكثر"
+    no_limit_gloss: "النص لا يحدد عدد المرات"
+    no_article_gloss: "لا مادة تحدد مدة الرئاسة في هذا النص"
+    monarchy_note: "الملكية 1923–1952 بلا رئاسة"
+
+  # ---- Words that come and go (decision 4A). Rows are drawn in order of first
+  # appearance. Counts are matches over the whole normalised text (preamble
+  # included), not lemmas: no stemming, so each pattern is published under its row.
+  terms:
+    - label: "الملك"
+      pattern: "(?<![ء-ي])(?:[وفب]?الملك|للملك)(?![ء-ي])"
+      note: "الكلمة وحدها، مع و/ف/ب/ل في أولها؛ لا تُعدّ «ملك» بمعنى الملكية"
+    - label: "حق · حقوق"
+      pattern: "(?<![ء-ي])(?:[وفبل]|وال|فال|بال|لل|ال)?حق(?:وق)?(?![ء-ي])"
+      note: "حق وحقوق وحدهما، مع ال وو/ف/ب/ل"
+    - label: "رئيس الجمهورية"
+      pattern: "رييس الجمهوريه"
+      note: ""
+    - label: "اشتراكي"
+      pattern: "اشتراكي"
+      note: "يشمل الاشتراكية والاشتراكيين"
+    - label: "المرأة"
+      pattern: "(?:ال|لل)مراه|النساء"
+      note: "المرأة وللمرأة والنساء"
+    - label: "الشريعة"
+      pattern: "الشريعه"
+      note: ""
+    - label: "الإرهاب"
+      pattern: "ارهاب"
+      note: "يشمل الإرهابية"
+    - label: "البيئة"
+      pattern: "(?:ال|لل)بييه"
+      note: ""
+    - label: "النيل"
+      pattern: "(?<![ء-ي])(?:[وفب]?ال|لل)نيل(?![ء-ي])"
+      note: "الكلمة وحدها، لا «نيل» بمعنى الحصول"
+    - label: "التعذيب"
+      pattern: "تعذيب"
+      note: ""
+
+  # ---- Borrowing between constitutions (decision 5B). Each new constitution is
+  # compared with the text in force just before it (restorations are skipped).
+  # For every article of the new text, its most similar article in the older one:
+  # Jaccard overlap of word sets picks `candidates` articles, then
+  # difflib.SequenceMatcher.ratio() on the normalised word lists scores them.
+  lineage:
+    near: 0.8      # ≥ near: near-verbatim
+    adapted: 0.5   # ≥ adapted: adapted; below: new
+    candidates: 12
+    extra_pairs:   # rows added on top of the consecutive pairs
+      - [c2007, c2014]
+
+  # ---- The constitution on your date (decision 6A): topics, not article
+  # numbers. Per document, the article for each topic; null = no such article.
+  topics:
+    - id: article1
+      label: "المادة الأولى"
+      default: "1"
+    - id: presidency
+      label: "مدة الرئاسة"
+      from: presidency
+    - id: religion
+      label: "دين الدولة"
+      articles:
+        c1923: "149"
+        c1923_1951: "149"
+        c1930: "138"
+        c1956: "3"
+        c1958: null
+        c1964: "5"
+        c1964_1969: "5"
+        c1971: "2"
+        c1980: "2"
+        c2005: "2"
+        c2007: "2"
+        c2012: "2"
+        c2014: "2"
+        c2019: "2"

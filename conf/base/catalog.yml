@@ -65,3 +65,11 @@ manshurat_ocr:
   filename_suffix: .txt
   dataset:
     type: text.TextDataset
+
+# Numbers for the story views (site/stories.html), from documents and the timelines.
+stories:
+  type: json.JSONDataset
+  filepath: data/stories.json
+  save_args:
+    ensure_ascii: false
+    indent: 1
