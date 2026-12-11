@@ -399,7 +399,7 @@ const page = (view, body) => `${topbar(view)}<main class="story" data-view="${vi
 
 // ---- views
 const STORIES = [
-  { id: "strip", kicker: "شريط القرن", title: "الدساتير على خط واحد", text: "كل دستور وكل فترة بلا دستور وكل تعديل منذ 1923، بطول مدته." },
+  { id: "strip", kicker: "شريط القرن", title: "الدساتير على خط واحد", text: `كل دستور وكل فترة بلا دستور وكل تعديل منذ ${yr(FIRST)}، بطول مدته.` },
   { id: "presidency", kicker: "مدة الرئاسة", title: "مدة الرئاسة في نصوص الدساتير", text: "كم سنة مدة الرئاسة وكم مرة يجوز تجديدها، كما وردت في كل نص." },
   { id: "words", kicker: "كلمات تأتي وتذهب", title: "كلمات في النصوص عبر القرن", text: "كم مرة ترد كلمات مختارة في النص الساري، وابحث عن أي كلمة." },
   { id: "lineage", kicker: "النقل بين الدساتير", title: "ما أخذه كل دستور من سلفه", text: "لكل دستور جديد: كم مادة جاءت شبه حرفية من الدستور السابق، وكم مادة جديدة." },
@@ -441,7 +441,7 @@ function stripView() {
   }).join("");
   return page("strip", `<div class="kicker">شريط القرن</div>
     <h1 class="st">${F.constitutions} دساتير، و${F.gaps} فترات بلا دستور</h1>
-    <p class="lede">منذ ${fmt(FIRST)} عرفت مصر ${F.constitutions} دساتير، ${F.provisional} منها مؤقتة، وتخللتها ${F.gaps} فترات لم يكن فيها دستور ساري. الزمن يجري من اليمين (1923) إلى اليسار (اليوم).</p>
+    <p class="lede">منذ ${fmt(FIRST)} عرفت مصر ${F.constitutions} دساتير، ${F.provisional} منها مؤقتة، وتخللتها ${F.gaps} فترات لم يكن فيها دستور ساري. الزمن يجري من اليمين (${yr(FIRST)}) إلى اليسار (اليوم).</p>
     <div class="card pad0"><div class="cardhead"><b>شريط القرن</b><span class="faint">من ${yr(FIRST)} إلى اليوم · اضغط على جزء لتفاصيله</span></div>${strip({ full: true, h: 40, top: 20, years: true, click: true, sel: selPeriod })}</div>
     ${legend()}
     <div class="grid2">${periodCard(selPeriod)}
@@ -492,6 +492,7 @@ function presidencyView() {
 // ---- words (4A)
 let measure = "per10k", query = "";
 const textDocs = ST.filter(s => s.document);
+const FIRSTDOC = textDocs[0].document, LASTDOC = textDocs[textDocs.length - 1].document;
 function wordRow(label, sub, vals, cls = "", tip = "") {
   const max = Math.max(...Object.values(vals));
   const gaps = PER.filter(p => p.kind === "gap").map(p => `<div class="cs-gap" style="inset-inline-start:${pct(pos(p.start))};width:${pct(pos(p.end) - pos(p.start))}"></div>`).join("");
@@ -538,7 +539,7 @@ function wordsView() {
       <div class="tabs" role="tablist"><button data-m="per10k" class="${measure === "per10k" ? "on" : ""}">لكل 10 آلاف كلمة</button><button data-m="count" class="${measure === "count" ? "on" : ""}">العدد</button></div></div>
     <div class="tl wd" dir="rtl" style="--labw:170px"><div class="wd-row wd-axis"><div class="wd-lab"><span class="faint">شريط القرن</span></div><div>${strip({ h: 14, ticks: false, years: true })}</div><div></div></div><div id="wrows">${wordRows()}</div></div>
     ${aiNote(textDocs.map(s => s.document))}
-    <p class="caveat">العدد يتبع طول النص: نص 2014 أطول من نص 1923 بنحو ثلاث مرات، لذلك القيمة الافتراضية لكل 10 آلاف كلمة. وعدد مرات ورود كلمة لا يقيس أهميتها ولا تطبيقها.</p>
+    <p class="caveat">العدد يتبع طول النص: في ${docName(LASTDOC)} ${n(W.words[LASTDOC])} كلمة، وفي ${docName(FIRSTDOC)} ${n(W.words[FIRSTDOC])}، لذلك القيمة الافتراضية لكل 10 آلاف كلمة. وعدد مرات ورود كلمة لا يقيس أهميتها ولا تطبيقها.</p>
     <details><summary>كيف عددنا</summary><div class="patterns"><p class="muted">${esc("قبل العد يُطبَّع النص تطبيعًا خفيفًا: تُحذف الحركات والتطويل، وتصير أ إ آ ٱ ألفًا، وى ياءً، وة هاءً، وؤ واوًا، وئ ياءً، والأرقام الهندية أرقامًا عربية. العد مطابقات للنمط في النص كله مع الديباجة، لا جذور كلمات. بحثك يعدّ كل ظهور للكلمة، ولو جزءًا من كلمة أطول.")}</p><ul>${pats}</ul></div></details>`);
 }
 
@@ -583,7 +584,7 @@ function age(a, b) {
 }
 function dateResult(d) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return `<div class="dc6-res" id="dc-res"><div class="muted">اكتب تاريخًا كاملًا.</div></div>`;
-  if (d < FIRST) return `<div class="dc6-res" id="dc-res" data-const="before"><div class="kicker">في ${fmt(d)}</div><div class="dc6-big" id="dc-big">قبل أول دستور في هذا الموقع</div><div class="muted">أول نص هنا دستور 1923، الساري من ${fmt(FIRST)}.</div></div>`;
+  if (d < FIRST) return `<div class="dc6-res" id="dc-res" data-const="before"><div class="kicker">في ${fmt(d)}</div><div class="dc6-big" id="dc-big">قبل أول دستور في هذا الموقع</div><div class="muted">أول نص هنا ${docName(ST[0].document)}، الساري من ${fmt(FIRST)}.</div></div>`;
   const i = stateAt(d), s = ST[i];
   const marker = `<div style="margin:10px 0 4px">${strip({ h: 14, mark: d })}</div>`;
   if (!s.document) {
