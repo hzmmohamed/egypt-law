@@ -11,3 +11,5 @@
 | 2026-12-13 | 5 | Owner asked for the storyboard before approving the script, to comment on both together. |
 | 2026-12-13 | 3+5 | Script and storyboard approved as they are. |
 | 2026-12-13 | 4 | Look: **1A Lamp & Gazette** (`style/decision.md`). |
+| 2026-12-13 | 6 | Animatic locked at 2:47 as it is. Owner asked for more transitions between scenes in production. |
+| 2026-12-13 | 7-9 | **v4 approved as the final** (2:48). Delivery: `out/egypt-constitution-film.mp4` (63 MB, H.264 CRF 24, faststart) plus `captions/` SRT/VTT in Arabic and English. Renders stay out of git. |
