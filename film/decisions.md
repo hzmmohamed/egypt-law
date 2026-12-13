@@ -9,3 +9,5 @@
 | 2026-12-13 | 2 | **Website first, 16:9**, 1920×1080, about 2:30. A 9:16 cut may follow. |
 | 2026-12-13 | 3 | Arabic voices failed: Supertonic 3 judged not good enough by the owner; Chatterbox's Arabic crashes in corte 0.1.2 (token id 2353 out of range 2352). Per the owner: **English narration (Kokoro), Arabic captions**. |
 | 2026-12-13 | 5 | Owner asked for the storyboard before approving the script, to comment on both together. |
+| 2026-12-13 | 3+5 | Script and storyboard approved as they are. |
+| 2026-12-13 | 4 | Look: **1A Lamp & Gazette** (`style/decision.md`). |
