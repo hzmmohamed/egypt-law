@@ -43,6 +43,16 @@ const shot = (name: string, draw: (h: H, now: Now, p: ShotProps) => Video.Conten
         .children(draw(h, h.reads.time, p)),
   })
 
+/**
+ * Where the pencil's tip is while it strikes a phrase (x, y, w), then writes in a box (x, y, w):
+ * Arabic runs right to left, so both move leftward, and the pencil's body trails up and to the
+ * left of its tip (rotation -150), off the ink it has just put down.
+ */
+const pen = (strike: { x: number; y: number; w: number; p: number }, write: { x: number; y: number; w: number; p: number }) =>
+  write.p > 0
+    ? { x: write.x + write.w * (1 - write.p), y: write.y }
+    : { x: strike.x + strike.w * (1 - strike.p), y: strike.y }
+
 const plateSpot = (i: number) => ({ x: 160 + (i % 10) * 165, y: 610 + Math.floor(i / 10) * 72, r: ((i * 37) % 9) - 4 })
 
 /** S01 Belgium, 1831: one line lifts off the page; a stamp lands as the line ends. */
@@ -215,7 +225,8 @@ export const S10 = shot("S10", (h, now, p) => {
 export const S11 = shot("S11", (h, now, p) => {
   const strike = after(now, lineStart(p, 0), 1.2, 0.6)
   const write = after(now, lineStart(p, 0), 2.2, 0.9)
-  const tipX = 860 - 180 * strike + (write > 0 ? -40 * write : 0)
+  const tip = pen({ x: 1035, y: 486, w: 150, p: strike }, { x: 980, y: 390, w: 260, p: write })
+  const hold = after(now, lineStart(p, 0), 0.6, 0.5) * (1 - after(now, lineStart(p, 0), 3.4, 0.5))
   return Table(h, 0, [
     Sheet(h, 260, 200, 1400, 560, { lines: 8 },
       At(h, 0, 40, 300, 60).children(Mono(h, "1964", 44, color.ink)),
@@ -227,9 +238,9 @@ export const S11 = shot("S11", (h, now, p) => {
         ),
       ),
     ),
-    Strike(h, 690, 470, 200, strike),
-    Written(h, 640, 320, 300, 130, "للشعب", 80, write),
-    Pencil(h, tipX, 470 - 120 * write, -25, after(now, lineStart(p, 0), 0.6, 0.5)),
+    Strike(h, 1035, 482, 150, strike),
+    Written(h, 960, 290, 300, 130, "للشعب", 80, write),
+    Pencil(h, tip.x, tip.y, -150, hold),
   ])
 })
 
@@ -244,7 +255,7 @@ export const S12 = shot("S12", (h, now, p) => {
       ),
     ),
     Written(h, 880, 400, 200, 140, "وحده", 84, write),
-    Pencil(h, 900 + 160 * (1 - write), 520, 30, after(now, lineStart(p, 0), 0.8, 0.5)),
+    Pencil(h, 890 + 180 * (1 - write), 500, -150, after(now, lineStart(p, 0), 0.8, 0.5) * (1 - after(now, lineStart(p, 0), 2.6, 0.5))),
   ])
 })
 
@@ -283,7 +294,10 @@ export const S14 = shot("S14", (h, now, p) => {
     ),
     Strike(h, 330, 430, 330, strike),
     Written(h, 480, 230, 640, 130, "لمدد أخرى", 88, write),
-    Pencil(h, 1190 - 500 * strike + 120 * write, 300 + 140 * strike - 120 * write, -20, reach),
+    (() => {
+      const tip = pen({ x: 330, y: 434, w: 330, p: strike }, { x: 520, y: 330, w: 560, p: write })
+      return Pencil(h, tip.x, tip.y, -150, reach * (1 - after(now, lineStart(p, 1), 0, 0.4)))
+    })(),
     h.group
       .geometry({ at: { x: 1640, y: 820 + 900 * fall * fall }, width: 90, height: 90 })
       .overlap({ align: "center" })
@@ -367,12 +381,15 @@ export const S19 = shot("S19", (h, now, p) => {
         ),
       ),
     ),
-    Strike(h, 470, 352, 290, strike),
-    Strike(h, 980, 352, 290, strike),
+    Strike(h, 570, 356, 281, strike),
+    Strike(h, 949, 356, 281, strike),
     h.group.geometry({ at: { x: 160, y: 460 }, width: 1600, height: 130 }).overlap({ align: "center" }).style({ clip: { x: 1600 * (1 - write), y: -50, width: 1600 * write, height: 210 } }).children(
       h.group.row({ gap: 24, align: "center" }).children(Ar(h, "مدتين متتاليتين", 64, color.red, font.hand), Ar(h, "…", 60, color.faint), Ar(h, "ست سنوات", 64, color.red, font.hand), Mono(h, "2019", 40, color.red)),
     ),
-    Pencil(h, 1420 - 900 * write, 600, 28, strike > 0 ? 1 - after(now, lineEnd(p, 1), 0, 0.4) : 0),
+    (() => {
+      const tip = pen({ x: 949, y: 360, w: 281, p: strike }, { x: 455, y: 560, w: 1010, p: write })
+      return Pencil(h, tip.x, tip.y, -150, after(now, lineStart(p, 1), 0.2, 0.4) * (1 - after(now, lineEnd(p, 1), 0, 0.4)))
+    })(),
   ])
 })
 
