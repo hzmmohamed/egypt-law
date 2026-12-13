@@ -88,7 +88,7 @@ const Table = (h: H, dark: number, ...children: ReadonlyArray<Video.Content>) =>
   )
 
 /** The shot's number and time, top left: what we'll refer to in notes. */
-const Slate = (h: H, n: number, time: string) =>
+export const Slate = (h: H, n: number, time: string) =>
   h.group.geometry({ at: { x: 40, y: 32 } }).row({ gap: 14, padding: { x: 14, y: 6 } }).style({ fill: "#000000", radius: 4 }).children(
     Tag(h, `S${String(n).padStart(2, "0")}`, 30, c.lamp),
     Tag(h, time, 30, c.note),
@@ -104,7 +104,7 @@ const Plates = (h: H, n: number) =>
       .children(Ar(h, "الملك", 30, c.tableDark, true)),
   )
 
-const shots: ReadonlyArray<(h: H) => Video.Content> = [
+export const shots: ReadonlyArray<(h: H) => Video.Content> = [
   // S01 Belgium, 1831: the line lifts off the page.
   (h) =>
     Table(h, 0,
@@ -375,6 +375,10 @@ const Board = Video.view({
     return h.group.children(shot(h), Slate(h, i + 1, times[i] ?? ""))
   },
 })
+
+/** What the board draws with, for any film that shows its stills (the animatic). */
+export const boardFonts = [Naskh, NaskhBold, Serif, Mono]
+export const boardImages = [Gazette1971]
 
 export default Film.composition({
   video: { width: 1920, height: 1080, fps: 2 },
