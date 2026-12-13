@@ -44,3 +44,8 @@ Renders go to `out/` (ignored by git).
   So: for an animated phrase (a word struck out, a word replaced), build a **row of one label per
   word, laid out right to left**, and animate each label; draw strikes and highlights as shapes.
 - Check glyphs with `bunx corte check`: Noto Kufi Arabic has no `←`.
+- **The isolate wrapper makes corte measure a label too narrow**, so a pure-Arabic label wrapped
+  in RLI…PDI breaks onto two lines inside a row. Use the isolate only for lines that mix in
+  Latin letters or digits.
+- Voices: Supertonic 3 speaks Arabic but wasn't good enough; Chatterbox's Arabic fails in 0.1.2
+  ("indices element out of data bounds", token 2353 of 2352). The film narrates in English.

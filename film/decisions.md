@@ -7,3 +7,5 @@
 | 2026-12-13 | 2 | Narration in **Arabic**, English captions. Test local Arabic TTS (Supertonic 3) first; fall back if poor. |
 | 2026-12-13 | 2 | Comedy on **process and text only**: no people, religion or victims as targets; no real faces; changes shown side by side without saying who wanted them. |
 | 2026-12-13 | 2 | **Website first, 16:9**, 1920×1080, about 2:30. A 9:16 cut may follow. |
+| 2026-12-13 | 3 | Arabic voices failed: Supertonic 3 judged not good enough by the owner; Chatterbox's Arabic crashes in corte 0.1.2 (token id 2353 out of range 2352). Per the owner: **English narration (Kokoro), Arabic captions**. |
+| 2026-12-13 | 5 | Owner asked for the storyboard before approving the script, to comment on both together. |
