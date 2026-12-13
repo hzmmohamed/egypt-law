@@ -6,7 +6,8 @@ import { Effect } from "effect"
 class Narrator extends Speech.Voice<Narrator>()("audition/Chatterbox", { speaker: "Chatterbox", acts: ["intensity"] }) {}
 
 const line =
-  "سنةَ ألفٍ وتسعمئةٍ وثمانين، صارت ثلاثُ كلماتٍ كلمتين: «لمددٍ أخرى»… واختفى الحد."
+  // Plain letters: Chatterbox's tokenizer has no ids for tashkeel, «» or … (it failed on them).
+  "سنة ألف وتسعمئة وثمانين، صارت ثلاث كلمات كلمتين: لمدد أخرى. واختفى الحد."
 const caption = 'In 1980, three words became two: "for further terms"… and the limit was gone.'
 
 const Blank = Video.view({ name: "Blank", view: (h) => h.group.style({ fill: "#F3ECDC" }) })
