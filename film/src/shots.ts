@@ -35,12 +35,21 @@ const shot = (name: string, draw: (h: H, now: Now, p: ShotProps) => Video.Conten
     name,
     props: ShotProps,
     reads: { time: Video.Time },
-    // Every shot through the same film grain, moving with the frame.
+    // Every shot through the same film grain. It holds still (one seed): grain that changes every
+    // frame is noise the encoder cannot compress (2 GB for the film), and the push in moves the
+    // picture under it anyway.
     view: (h, p) =>
       h.layer
         .geometry({ width: "fill", height: "fill" })
-        .style({ filters: [Scene.Filter.Grain({ amount: 0.06, seed: h.reads.time.frame })] })
-        .children(draw(h, h.reads.time, p)),
+        .style({ filters: [Scene.Filter.Grain({ amount: 0.06, seed: 7 })] })
+        .children(
+          // A slow push in on every shot, the documentary camera's drift: 4% over 12 seconds,
+          // so no hold reads as a frozen frame.
+          h.group
+            .geometry({ width: "fill", height: "fill" })
+            .style({ transform: { scale: 1 + 0.04 * Math.min(1, Math.max(0, secs(h.reads.time, p.start)) / 12) } })
+            .children(draw(h, h.reads.time, p)),
+        ),
   })
 
 /**
