@@ -8,6 +8,7 @@ import { Effect } from "effect"
 import { lines } from "../animatic/lines.ts"
 import { font, Gazette1971, rtl } from "./look.ts"
 import { shots } from "./shots.ts"
+import { cues, roomTone } from "./sound.ts"
 
 class Narrator extends Speech.Voice<Narrator>()("film/Narrator", { speaker: "NARRATOR" }) {}
 
@@ -47,10 +48,16 @@ const enters: ReadonlyArray<readonly [Kind, number] | null> = [
 const program = (index: number) =>
   Effect.gen(function* () {
     const start = yield* Film.now
+    const sheet = cues[index] ?? []
+    const at = (match: (c: (typeof sheet)[number]) => boolean) => Effect.forEach(sheet.filter(match), (c) => c.play, { discard: true })
+    yield* roomTone
+    yield* at((c) => c.anchor.from === "start")
     const said = []
-    for (const line of lines[index] ?? []) {
+    for (const [i, line] of (lines[index] ?? []).entries()) {
+      yield* at((c) => c.anchor.from === "line" && c.anchor.line === i)
       const { start: s, end } = yield* Narrator.say(line.say, { caption: rtl(line.caption) })
       said.push({ start: s, end })
+      yield* at((c) => c.anchor.from === "end" && c.anchor.line === i)
       yield* Effect.sleep(line.after ?? "0.25 seconds")
     }
     if (index === lines.length) yield* Effect.sleep("6 seconds")
