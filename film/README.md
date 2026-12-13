@@ -20,13 +20,18 @@ Renders go to `out/` (ignored by git).
 | Stage | Folder | State |
 |---|---|---|
 | 0 Setup and Arabic spike | `spike/` | done |
-| 1 Research and fact sheet | `research/` | in progress |
-| 2 Premise and treatments | `treatments/` | |
-| 3 Script | `script/` | |
-| 4 Style frames | `style/` | |
-| 5 Storyboard | `storyboard/` | |
-| 6 Animatic | | |
-| 7-9 Production, sound, captions | `src/` | |
+| 1 Research and fact sheet | `research/` | done |
+| 2 Premise and treatments | `treatments/` | done: A in B's tabletop world |
+| 3 Script | `script/`, `animatic/lines.ts` | approved |
+| 4 Style frames | `style/` | done: 1A Lamp & Gazette |
+| 5 Storyboard | `storyboard/` | approved |
+| 6 Animatic | `animatic/` | locked at 2:47 |
+| 7 Production | `src/shots.ts`, `src/look.ts`, `src/Film.ts` | built |
+| 8 Sound | `src/sound.ts` | built: -14 LUFS, -1.5 dBTP |
+| 9 Captions | `captions/` | Arabic burned in; SRT/VTT in Arabic and English |
+
+Render the film: `bunx corte render src/Film.ts --output out/film.mp4 --loudness -14 --processes 4`.
+Decisions and why: `decisions.md`. What every frame may claim: `research/facts.md`.
 
 ## Arabic in corte 0.1.2: what the spike found
 
